@@ -6,7 +6,7 @@ It is based on official firmware **6.0.8**. This is a community project, not an 
 
 ## Download
 
-- [Download the custom firmware](OXI_ONE_MkI_6.0.8-custom.11.syx)
+- [Download the custom firmware](OXI_ONE_MkI_6.0.8-custom.12.syx)
 - [Download the file checksum](SHA256SUMS)
 
 If GitHub opens a file page, click **Download raw file** to save the `.syx` file.
@@ -83,10 +83,10 @@ You need your MkI, a USB data cable and [OXI App](https://github.com/OXI-Instrum
 2. **Get both firmware files.** Download the custom file at the top of this page. Also save **`oxi_one_6_0_8.syx`** from the [official 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8). Keep that file in case you want to go back.
 3. **Prepare the OXI.** Stop playback. Unplug CV/Gate and MIDI cables, but leave USB connected. Keep power on. If the app cannot find the OXI, close other apps that use its MIDI ports.
 4. **Open the file update menu.** In OXI App, choose **OXI ONE**, then **Firmware**. Click **⋯ beside the installed version**. Choose **Update Firmware from File**.
-5. **Choose the custom file.** Select **`OXI_ONE_MkI_6.0.8-custom.11.syx`**. Follow the app's prompts. Leave power and USB connected until the update and restart are done.
+5. **Choose the custom file.** Select **`OXI_ONE_MkI_6.0.8-custom.12.syx`**. Follow the app's prompts. Leave power and USB connected until the update and restart are done.
 6. **Try the new controls.** Open a fresh Domino project. Check for **Voice: Mono/Poly** on Setup 3/3. Try the new step pages. Once the OXI starts and works as expected, reconnect your instruments.
 
-To check the installed version, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**. The OXI should show **SW: 6.0.8 Custom 11**. OXI App still shows the base version, **6.0.8**.
+To check the installed version, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**. The OXI should show **SW: 6.0.8-custom.12** and the date **Oct 04 2026**. In OXI App's Firmware tab, check the **Installed** field. It should also show **6.0.8-custom.12**.
 
 ### Optional: check the download on a Mac
 
