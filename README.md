@@ -86,7 +86,7 @@ You need your MkI, a USB data cable and [OXI App](https://github.com/OXI-Instrum
 5. **Choose the custom file.** Select **`OXI_ONE_MkI_6.0.8-custom.12.syx`**. Follow the app's prompts. Leave power and USB connected until the update and restart are done.
 6. **Try the new controls.** Open a fresh Domino project. Check for **Voice: Mono/Poly** on Setup 3/3. Try the new step pages. Once the OXI starts and works as expected, reconnect your instruments.
 
-To check the installed version, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**. The OXI should show **SW: 6.0.8-custom.12** and the date **Oct 04 2026**. In OXI App's Firmware tab, check the **Installed** field. It should also show **6.0.8-custom.12**.
+To check the installed version, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**. The OXI should show **SW: 6.0.8-custom.12** and the date **Oct 04 2026**. **OXI App 2.1.0 shows only 6.0.8** in its Installed field. It drops the custom name, so use the OXI's own screen to check this build.
 
 ### Optional: check the download on a Mac
 
