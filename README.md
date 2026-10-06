@@ -38,7 +38,7 @@ The new settings are saved with your patterns. They also work with copy, paste, 
 
 ## Fixes to official 6.0.8
 
-- **Domino chords over CV/Gate.** Official 6.0.8 sent the full chord over MIDI, but only the first note reached CV/Gate. This update lets you assign Voices 1–4 to separate outputs. CV/Gate tests for this update are still pending.
+- **Domino chords over CV/Gate.** Official 6.0.8 sent the full chord over MIDI, but only the first note reached CV/Gate. This update lets you assign Voices 1–4 to separate outputs.
 - **Chord changes during Tie.** Official 6.0.8 could keep the old upper notes when the first note stayed the same. The whole chord now updates when it changes. If the chord stays the same, it keeps playing without a new attack.
 - **MIDI transpose.** Official 6.0.8 lost the octave when shifting a Domino pattern. An octave up or down could do nothing. A step down could jump higher instead. This update keeps the full shift, up or down.
 - **Domino MOD lane shifts.** Shifting a MOD lane in official 6.0.8 could change other note data. This update shifts just the chosen MOD values and leaves the notes in place.
