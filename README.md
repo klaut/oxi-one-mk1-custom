@@ -4,6 +4,8 @@ Custom21 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware 
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
 
+**Known SORT issue:** held notes can move to other CV/Gate outputs when you add or release another note. In a Eurorack patch, this can move a sustained note to a different oscillator. [See the example below](#sort-assign-cvgate-voices-by-pitch).
+
 - [Download the firmware](#download-the-firmware)
 - [Install it on your MkI](#install-it-on-your-mki)
 - [New features and controls](#new-features-and-controls)
@@ -138,7 +140,19 @@ The default chords fit the chosen scale. Some **Type** choices can still add not
 
 Press **Shift + Back**, then open **Analog → CV & Gate voice allocation** and choose **SORT**.
 
-In Poly and Chord modes, Voice 1 plays the lowest held note. The other voices follow in pitch order. As you release lower notes, higher notes that are still held take their place. This also works with just one output assigned.
+In Poly and Chord modes, Voice 1 plays the lowest held note. The other voices follow in pitch order. SORT updates this order each time a note starts or stops. With just one output assigned, it follows the lowest held note.
+
+**Known issue: a held note can move to a different oscillator.** For example, with each voice sent to its own CV/Gate pair:
+
+| Action | Voice 1 | Voice 2 | Voice 3 |
+| --- | --- | --- | --- |
+| Hold C–E–G | C | E | G |
+| Release E, keep C and G held | C | G | — |
+| Play A above G, keep C and G held | C | G | A |
+
+G moves from Voice 3 to Voice 2 as soon as E is released. Voice 3's gate closes. If those voices use different oscillators, G changes oscillator even though it is still held. Adding A does not put G back on Voice 3. In the table, **—** means no active note.
+
+This can affect both live playing and sequenced notes that overlap. **Avoid SORT if each held note must stay on the same oscillator.** This issue is still present in Custom21; it has not been fixed.
 
 Choose SORT while stopped. Turning it on or off releases held notes on all four sequencers.
 
