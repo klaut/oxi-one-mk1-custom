@@ -2,12 +2,12 @@
 
 Custom21 is community firmware for the **OXI ONE MkI**, based on official version **6.0.8**. It adds more Domino controls, four-voice chords over CV/Gate, more Chord scales, and fixes for note release and playback.
 
-**This is an unofficial release for MkI only. Do not install it on a MkII.**
+**This is an unofficial release for MkI only. Do not install it on a MkII.. Use at your own risk.**
 
 - [Download the firmware](#download-the-firmware)
 - [Install it on your MkI](#install-it-on-your-mki)
-- [See what has changed](#what-has-changed)
-- [Find and use the new features](#use-the-new-features)
+- [New features and controls](#new-features-and-controls)
+- [Fixes and playback changes](#fixes-and-playback-changes)
 - [Build from source](#build-from-source-mac)
 - [Go back to official firmware](#go-back-to-official-firmware)
 
@@ -47,174 +47,60 @@ These steps use the menu names in **OXI App 2.1.0**.
 
 OXI App 2.1.0 shows only **6.0.8** in its Installed field. Use the MkI's own screen to check the full version name.
 
-Open a fresh Domino pattern and try the new controls below. Reconnect your instruments once the MkI has started normally. If the app cannot find the device, close other apps that use its MIDI ports and check your USB cable.
+Reconnect your instruments once the MkI has started normally. If the app cannot find the device, close other apps that use its MIDI ports and check your USB cable.
 
-## What has changed
+## New features and controls
 
-The changes below are included in Custom21, on top of official MkI 6.0.8.
+### Domino step pages
 
-### Added features
+**Hold a note-step or trigger-step pad until its editor opens. Keep holding it, then tap and release the 16/◀ left-arrow button, without Shift, to cycle through the pages.** The four knobs match the four fields on screen, from left to right. Press a knob to reset its field.
 
-- **[Mono or Poly note entry in Domino](#choose-mono-or-poly-note-entry).** Mono replaces the note in a step. Poly lets you build a chord of up to four notes. You can also hold a chord on the keyboard and add it to a step.
-- **[More Domino step pages](#open-the-domino-step-pages).** Notes have five pages; triggers have three. Page numbers help you see where you are.
-- **[Note and trigger repeats](#add-note-or-trigger-repeats).** Add up to 15 hits. Shape their spacing, gate length and velocity, and set the chance of extra repeats.
-- **[Pitch and motion controls](#add-glide-random-pitch-or-gate-offset).** Shift pitch within a set range, add random changes, adjust timing or use CV glide. The [pitch accumulator](#make-pitch-move-with-the-accumulator) has seven modes for moving through its range.
-- **[TIE and LEG for chords](#use-tie-leg-or-trigger-tie).** TIE holds notes through the next step. LEG keeps shared pitches held when a chord changes, while other notes join or leave. Both work with complete Domino chords.
-- **[HARMON in Domino](#make-domino-follow-another-sequencer-with-harmon).** Make a Domino track follow a source track in Chord or Poly mode.
-- **[All 31 scales in Chord mode](#choose-the-added-chord-scales).** Official 6.0.8 offers 12 scales here. The default chords now fit all 31 scales. Some chord Type choices can still add notes outside the scale.
-- **[SORT for Poly and Chord](#choose-sort-or-unison).** Voice 1 follows the lowest held note. The other voices follow in pitch order. Release a lower note and the higher held notes return, even with just one output assigned.
+Note steps have **five pages**; trigger steps have **three**. Page 1 keeps the usual step controls. The added pages are:
 
-The new Domino step settings are saved with your patterns. They also support copy, paste, Undo and Redo.
-
-### Fixes and playback changes
-
-- **[Full Domino chords over CV/Gate](#send-four-domino-voices-to-cvgate).** Official 6.0.8 sent the full chord over MIDI, but only Voice 1 reached CV/Gate. You can now assign Voices 1–4 to separate output pairs.
-- **Correct chord changes during TIE.** Upper notes change even when the lowest note stays the same. A chord that stays the same keeps playing without a new attack.
-- **Correct Domino MIDI transpose.** Shifting a pattern keeps the full pitch change, including octaves and downward shifts.
-- **Safe MOD lane shifts.** Shifting a Domino MOD lane leaves the other note data alone.
-- **[Reliable Unison release](#choose-sort-or-unison).** Outputs follow notes that are still held and close when you release the last note. Releasing notes on one sequencer leaves another sequencer's outputs alone.
-- **Clean output reassignment.** Reassigning a sounding gate closes it before the new sequencer uses it. CV and Gate can be assigned separately.
-- **Clean Domino pattern loads.** Loading Domino after another mode avoids stray MIDI note-off messages. Notes that should end on a pattern change still end.
-- **Consistent repeat playback.** Repeats keep the correct pitch, velocity and gate length. A tempo change made while stopped takes effect when you press Play.
-- **Easy TIE and LEG selection.** Slow turns of the Gate knob reach both choices. Undo and Redo still work.
-
-## Use the new features
-
-Start with a fresh pattern and select the sequencer you want to use. To make it a Domino sequencer, hold **Shift** and press its **sequencer button (1–4)** to open **Setup 1/3**. Turn **knob 4 (Mode)** to **DOMI**.
-
-The fixes take effect through the normal controls once Custom21 is installed. Use the guide below to find the added features.
-
-### Choose Mono or Poly note entry
-
-Hold **Shift** and press the selected **sequencer button** until **Setup 3/3** appears. Turn **knob 1 (Voice)** to choose **Mono** or **Poly**, then return to the pattern.
-
-- **Mono:** hold a note-step pad and tap a note on the bottom keyboard. Each new note replaces the one in that step.
-- **Poly:** hold a note-step pad and tap several keyboard notes to build a chord, up to four notes.
-
-You can also hold a chord on the keyboard and tap an empty note step to store it. Try **C–E–G** with Poly selected, then use the trigger lane to play that chord. Changing the Voice setting leaves existing chords in place.
-
-### Send four Domino voices to CV/Gate
-
-1. Stop playback and press **Shift + LFO** to open the CV/Gate routing grid.
-2. Choose your Domino sequencer as the source for **CV 1** and **Gate 1**. The top four grid rows select sequencers 1–4.
-3. Choose **Pitch** for the CV output and **Gate** for the gate output. These are on the fifth grid row.
-4. Use **knob 1** to select **Voice 1** for both outputs.
-5. Repeat for the other output pairs, using the voice numbers below.
-
-| Output pair | Source | Voice |
+| Page | Knobs 1–4 | What it does |
 | --- | --- | --- |
-| CV 1 / Gate 1 | Your Domino sequencer | 1 |
-| CV 2 / Gate 2 | Same sequencer | 2 |
-| CV 3 / Gate 3 | Same sequencer | 3 |
-| CV 4 / Gate 4 | Same sequencer | 4 |
+| **Repeat** — note 2/5, trigger 2/3 | Rept, Durat, C0, C1 | **Rept** sets 1–15 hits; **Durat** sets their time span. **C0** shapes velocity, while **C1** shapes spacing and gate length. Note repeats replay the current note or chord. Trigger repeats move through the note lane. |
+| **Motion** — note 3/5 | Offst, CvGld, Rng, Rpt% | **Offst** adjusts when the gate ends. **CvGld** adds CV pitch glide; later note-repeat hits use no glide. **Rng** adds random pitch changes to Voice 1 on later repeats. **Rpt%** sets the chance or condition for extra repeats. |
+| **Accum** — note 4/5 | Accum, Mode, Upper, Lower | Adds a pitch shift each time the accumulator advances. **Accum** sets the amount in scale steps; **Upper/Lower** set the range. Modes let the pitch wrap, bounce, reset, stop at a limit or move randomly. Set Accum to **0** to turn it off. |
+| **AccOpts** — note 5/5 | Trig, AProb, Untrig, Global | **Trig** chooses when the pitch shift advances. **AProb** sets its chance or condition. **Untrig On** keeps the previous shift when that condition fails. **Global On** shares one pitch shift and range across the note lane. |
+| **Motion** — trigger 3/3 | Offst, Tie, —, Rpt% | **Offst** adjusts trigger timing. **Tie** holds the current note or chord across the next trigger, without advancing the note lane. **Rpt%** sets the chance or condition for extra triggers. |
 
-For each pair, connect CV to a synth voice's pitch input and Gate to its gate or envelope input. Use the pitch format your synth needs, usually **V/Oct**, with zero pitch offset.
+For the accumulator's **Trig** setting, **All** advances on notes and repeats; **Step** advances on note steps; **Repeat** advances within each repeat group and starts fresh with the next group. **Silent** advances the stored shift without changing the pitch you hear.
 
-Play a four-note Domino chord such as **C–E–G–upper C**. Each pair carries one note; four synth voices let you hear the whole chord at once. Press **Stop** to release the gates.
+New step settings are saved with the pattern and support copy, paste, Undo and Redo.
 
-### Open the Domino step pages
+### Other Domino controls
 
-Hold a note-step or trigger-step pad until its editor opens. Keep holding the pad and **tap and release 16/◀**, the left-arrow button. Do this **without Shift** to move through the pages.
+| Feature | Where to find it | How it behaves |
+| --- | --- | --- |
+| **Mono/Poly note entry** | Hold **Shift** and press the selected **sequencer button** until **Setup 3/3** appears. Turn **knob 1 (Voice)**. | **Mono** replaces the note in a step. **Poly** adds notes to make a chord of up to four voices. Hold a step and tap keyboard notes, or hold a chord and tap a step. Existing chords stay in place when you change this setting. |
+| **Four voices over CV/Gate** | Press **Shift + LFO**. In the routing grid, choose your Domino sequencer, then **Pitch** for CV and **Gate** for gates. Use **knob 1** to select Voices **1–4**. | Each voice can use its own output pair. Set each CV and its matching Gate to the same sequencer and voice number. Official 6.0.8 sent the full chord over MIDI but only Voice 1 over CV/Gate. |
+| **Note TIE and LEG** | Hold a note step on **Step 1/5**. Turn **knob 3 (Gate)** past normal gate lengths to **TIE**, then **LEG**. | **TIE** holds an unchanged chord and gives a changed chord a new attack. **LEG** keeps shared pitches held while other notes join or leave. Put the setting on the note leading into the next one. |
+| **HARMON** | Hold **Shift** and turn **knob 3 (Scale)** left past Chromatic. With HARMON selected, **Shift + knob 4** chooses the source. | Domino follows a different sequencer in **Chord** or **Poly** mode. Keep that source active. If scale confirmation is enabled, hold Shift and press knob 3 to apply the choice. |
 
-The four knobs change the four fields shown on screen, from left to right. Press a knob to reset its field.
+### Chord scales and voice allocation
 
-| Note page | Knob 1 | Knob 2 | Knob 3 | Knob 4 |
-| --- | --- | --- | --- | --- |
-| Step **1/5** | Vel | Note | Gate | Prob |
-| Repeat **2/5** | Rept | Durat | C0 | C1 |
-| Motion **3/5** | Offst | CvGld | Rng | Rpt% |
-| Accum **4/5** | Accum | Mode | Upper | Lower |
-| AccOpts **5/5** | Trig | AProb | Untrig | Global |
+| Feature | Where to find it | How it behaves |
+| --- | --- | --- |
+| **31 Chord scales** | In Chord mode, hold **Shift** and turn **knob 3 (Scale)**. The list now continues past Melodic. Hold Shift and press knob 3 if confirmation is enabled. | Chord mode now offers all **31 scales**, instead of 12. Default chords fit the chosen scale; some **Type** choices can still add notes outside it. **Shift + knob 4** sets the root. |
+| **SORT** | Press **Shift + Back**, then open **Analog → CV & Gate voice allocation** and choose **SORT**. | In Poly and Chord, Voice 1 gets the lowest held pitch and the other voices follow in pitch order. Higher held notes return as lower ones are released, even with one output assigned. |
 
-| Trigger page | Knob 1 | Knob 2 | Knob 3 | Knob 4 |
-| --- | --- | --- | --- | --- |
-| Step **1/3** | — | — | — | Prob |
-| Repeat **2/3** | Rept | Durat | C0 | C1 |
-| Motion **3/3** | Offst | Tie | — | Rpt% |
+Choose SORT while stopped: entering or leaving it releases held notes on all four sequencers. It remembers up to **eight different pitches**. If you hold more, it keeps the eight lowest; release and play a dropped higher note again to bring it back. Other modes keep their normal LRU behavior.
 
-### Add note or trigger repeats
+**LRU, LOW and Unison** remain in the same allocation menu. Unison sends a single held note to all assigned voices, then spreads further notes across them.
 
-Open the step's **Repeat** page and use these controls:
+## Fixes and playback changes
 
-- **Rept:** total hits, from 1 to 15. Set it to 1 for a single hit.
-- **Durat:** the time span used by the repeat group. Start at 1.
-- **C0:** the velocity shape across the hits. Positive values make later hits stronger; negative values make them softer. Your sound must respond to velocity for this to be audible.
-- **C1:** changes hit spacing and gate length. Start at 0 for even repeats, then turn it to hear the timing change.
+These fixes work through the usual controls; there is no separate switch to enable them.
 
-On the **Motion** page, **knob 4 (Rpt%)** sets the chance of extra repeats. Start at **100%**. Try **50%** for variation, or **1 | 2** to add repeats on every other pass.
-
-**Try note repeats:** use one C note, with note-lane length 1 and trigger-lane length 4. Turn on only the first trigger. On the note's Repeat page, set **Rept 4, Durat 1, C0 0 and C1 0**. Each trigger produces four Cs.
-
-**Try trigger repeats:** put **C, E and G** on three separate note steps and set the note-lane length to 3. Keep each note at **Rept 1** and **Accum 0**. On the first trigger's Repeat page, set **Rept 3, Durat 1, C0 0 and C1 0**. The extra triggers move through the note lane, giving a quick **C–E–G** run.
-
-### Add glide, random pitch or gate offset
-
-Hold a **note step** and open **Motion 3/5**:
-
-- **Knob 1 — Offst:** changes when the note's gate ends. It does not move the start of each note.
-- **Knob 2 — CvGld:** sets CV glide. Try alternating C and G notes with **CvGld 50** to hear the pitch slide between them. Glide affects CV pitch; later note-repeat hits use no glide.
-- **Knob 3 — Rng:** adds random pitch changes to later note repeats. Try **Rept 4** and **Rng 2**. Zero turns it off, positive values move upward, and negative values allow movement in both directions. In a chord, this changes Voice 1 on later repeats.
-- **Knob 4 — Rpt%:** controls the chance or pattern of extra repeats, as described above.
-
-### Make pitch move with the accumulator
-
-The accumulator adds a pitch shift each time it advances, so one stored note can produce a moving melody. It moves in steps of the selected scale.
-
-On a note's **Accum 4/5** page:
-
-- **Knob 1 — Accum:** how far the pitch moves on each advance. Use a positive number to rise, a negative number to fall, or 0 to turn it off.
-- **Knob 2 — Mode:** **Wrap** loops through the range; **Bounce** reverses direction; **Reset** jumps to the opposite limit; **Clamp** stops at the limit. **RWrap**, **RBounc** and **RReset** add random movement to those choices.
-- **Knobs 3 and 4 — Upper and Lower:** set the highest and lowest pitch shifts.
-
-The **AccOpts 5/5** page controls how it advances:
-
-| Control | What it does |
-| --- | --- |
-| **Trig** | **All** advances on notes and repeats. **Step** advances on new note steps. **Repeat** starts a new count for each repeat group. **Silent** advances the count without applying the pitch shift. |
-| **AProb** | Sets the chance or condition for the accumulator to advance. |
-| **Untrig** | When AProb does not fire, **On** keeps the previous pitch shift; **Off** leaves it out. |
-| **Global** | **Off** gives each note step its own count and range. **On** shares them across the note lane. |
-
-**Try a rising line:** use one C note in **C Chromatic**, note-lane length 1, and **Rept 1**. Let the trigger lane play it repeatedly. Set **Accum 1, Mode Wrap, Upper 7 and Lower 0**. On AccOpts, choose **Trig Step, AProb 100%, Untrig Off and Global Off**. You will hear **C–C♯–D–D♯–E–F–F♯–G**, then C again. Set **Accum 0** to return to the original pitch.
-
-### Use TIE, LEG or trigger Tie
-
-For **note TIE or LEG**, hold a note step and return to **Step 1/5**. Turn **knob 3 (Gate)** past the normal gate lengths to **TIE**, then **LEG**. Put the setting on the note that leads into the next one.
-
-- **TIE:** an unchanged chord stays held. When the chord changes, all of its notes update and receive a new attack.
-- **LEG:** pitches shared by both chords stay held, while changed notes join or leave. Try **C–E–G** followed by **C–F–A**, with LEG on the first step: C stays held as the upper notes change.
-
-For **trigger Tie**, hold a trigger pad and open **Motion 3/3**. Turn **knob 2 (Tie)** to **On**. That trigger holds the current note or chord across the next trigger, without moving to the next note step. Turn it **Off** for normal note-lane advance.
-
-Press **Stop** to release held notes.
-
-### Make Domino follow another sequencer with HARMON
-
-1. Give another sequencer a repeating chord in **Chord** or **Poly** mode.
-2. Select Domino, hold **Shift**, and turn **knob 3 (Scale)** left past Chromatic to **HARMON**.
-3. If scale confirmation is enabled, keep Shift held and press knob 3.
-4. Hold **Shift** and turn **knob 4** to choose the source sequencer.
-5. Play both sequencers. Change the source chord from **C–E–G** to **D–F–A** and listen to Domino follow the new harmony.
-
-Keep the source sequencer active. If HARMON returns to Chromatic, check that another sequencer is set to Chord or Poly.
-
-### Choose the added Chord scales
-
-Select a **Chord** sequencer, hold **Shift**, and turn **knob 3 (Scale)**. The list now continues past Melodic to **Blues** and the other added scales. If confirmation is enabled, keep Shift held and press knob 3 to apply the choice.
-
-Use **Shift + knob 4** to choose the root, such as C. Try a fresh chord in **C Blues**, then switch to another scale. The usual **Type** and **Voic** controls still change the chord shape; some Type choices add notes outside the scale.
-
-### Choose SORT or Unison
-
-Stop playback, then press **Shift + Back** to open the main settings. Open **Analog → CV & Gate voice allocation** and choose **SORT** or **Unison**. Entering or leaving SORT releases held notes on all four sequencers.
-
-For the examples below, use **Poly** mode and assign its CV/Gate voices as described in the routing section above. SORT also works in Chord mode.
-
-**Try SORT:** hold G, then add a lower C. Voice 1 moves to C. Release C while holding G, and Voice 1 returns to G. With several outputs assigned, the voices follow pitch order from low to high.
-
-SORT holds up to eight different pitches. If you add more, it keeps the eight lowest; play a dropped higher note again to bring it back. Other modes keep their normal LRU behavior when SORT is selected.
-
-**Try Unison:** hold one keyboard note to send it to all assigned voices. Add more notes to spread them across the voices, then release them. The final release closes the gates.
+- **Domino chord changes:** upper voices now change correctly during TIE, even when the lowest note stays the same.
+- **Domino MIDI transpose:** pitch shifts keep their full octave and direction, including downward shifts.
+- **MOD lane shifts:** moving a Domino MOD lane leaves the other note data alone.
+- **Unison note release:** outputs return to notes that are still held and close when the last note is released. One sequencer's release leaves another's outputs alone.
+- **Output reassignment:** moving a sounding gate to another sequencer closes the old note. CV and Gate can still be assigned separately.
+- **Domino pattern loading:** switching from another mode avoids stray MIDI note-off messages.
+- **Repeat playback:** repeats keep the correct pitch, velocity and gate length. Tempo changes made while stopped take effect when playback starts.
+- **Gate selection:** slow knob turns reach TIE and LEG reliably, with Undo and Redo preserved.
 
 ## Build from source (Mac)
 
