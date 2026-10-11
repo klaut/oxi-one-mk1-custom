@@ -138,19 +138,9 @@ The default chords fit the chosen scale. Some **Type** choices can still add not
 
 Press **Shift + Back**, then open **Analog → CV & Gate voice allocation** and choose **SORT**.
 
-In Poly and Chord modes, Voice 1 plays the lowest held note. The other voices follow in pitch order. SORT updates this order each time a note starts or stops. With just one output assigned, it follows the lowest held note.
+In Poly and Chord modes, Voice 1 plays the lowest held note. The other voices follow in pitch order. As you release lower notes, higher notes that are still held take their place. This also works with just one output assigned.
 
-**Known issue: a held note can move to a different oscillator.** For example, with each voice sent to its own CV/Gate pair:
-
-| Action | Voice 1 | Voice 2 | Voice 3 |
-| --- | --- | --- | --- |
-| Hold C–E–G | C | E | G |
-| Release E, keep C and G held | C | G | — |
-| Play A above G, keep C and G held | C | G | A |
-
-G moves from Voice 3 to Voice 2 as soon as E is released. Voice 3's gate closes. If those voices use different oscillators, G changes oscillator even though it is still held. Adding A does not put G back on Voice 3. In the table, **—** means no active note.
-
-This can affect both live playing and sequenced notes that overlap. **Avoid SORT if each held note must stay on the same oscillator.** This issue is still present in Custom21; it has not been fixed.
+**Sustained notes:** Adding or releasing a note can make SORT move other held notes to different CV/Gate outputs. This can switch which oscillator plays a note while it is still sounding, in both live and sequenced playing.
 
 Choose SORT while stopped. Turning it on or off releases held notes on all four sequencers.
 
