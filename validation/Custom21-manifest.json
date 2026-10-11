@@ -1,0 +1,2911 @@
+{
+  "status": "offline Custom21 candidate; installation and physical checks pending",
+  "baseline_syx_sha256": "761314b1c34ccc48b6ac55cb2628d0527f64b089a2a3dae373cab53d6a4247e2",
+  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
+  "free_bytes": 70,
+  "format_enabled": true,
+  "ui_enabled": true,
+  "playback_enabled": true,
+  "compact_emitter_enabled": true,
+  "hooks": [
+    {
+      "address": "0x80497ba",
+      "symbol": "domino_copy_step_bridge",
+      "call": false
+    },
+    {
+      "address": "0x804974a",
+      "symbol": "domino_clipboard_export_bridge",
+      "call": false
+    },
+    {
+      "address": "0x804fd06",
+      "symbol": "domino_clipboard_import_bridge",
+      "call": false
+    },
+    {
+      "address": "0x804a062",
+      "symbol": "domino_shift_mod_bridge",
+      "call": false
+    },
+    {
+      "address": "0x80340a8",
+      "symbol": "domino_serializer_guard",
+      "call": false
+    },
+    {
+      "address": "0x80343a4",
+      "symbol": "domino_common_format",
+      "call": true
+    },
+    {
+      "address": "0x803445e",
+      "symbol": "domino_common_format",
+      "call": true
+    },
+    {
+      "address": "0x8044148",
+      "symbol": "domino_initialize",
+      "call": false
+    },
+    {
+      "address": "0x800f594",
+      "symbol": "domino_note_editor",
+      "call": false
+    },
+    {
+      "address": "0x8044038",
+      "symbol": "domino_trigger_editor",
+      "call": false
+    },
+    {
+      "address": "0x805a954",
+      "symbol": "domino_input_activity",
+      "call": true
+    },
+    {
+      "address": "0x803b716",
+      "symbol": "domino_play_step_bridge",
+      "call": false
+    },
+    {
+      "address": "0x8039e4c",
+      "symbol": "domino_prepare_trigger",
+      "call": false
+    },
+    {
+      "address": "0x803b5e0",
+      "symbol": "domino_tick_bridge",
+      "call": false
+    },
+    {
+      "address": "0x8038ee4",
+      "symbol": "domino_reset_bridge",
+      "call": false
+    },
+    {
+      "address": "0x8047bc8",
+      "symbol": "domino_stop_bridge",
+      "call": false
+    },
+    {
+      "address": "0x803a44e",
+      "symbol": "domino_start_tempo_bridge",
+      "call": true,
+      "original_bytes": "b4f84410",
+      "scope": "Domino-only native sequence Start"
+    },
+    {
+      "address": "0x802b6fa",
+      "symbol": "domino_start_clock_bridge",
+      "call": true,
+      "original_bytes": "fef7e1fc",
+      "scope": "Global internal-clock Start only; external clock branches and running tempo edits unchanged"
+    }
+  ],
+  "sections": [
+    {
+      "address": 134280600,
+      "data": 606,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_play_note"
+    },
+    {
+      "address": 134281206,
+      "data": 10,
+      "object": "domino_extended_storage.c",
+      "section": ".text.OUTLINED_FUNCTION_0"
+    },
+    {
+      "address": 134309004,
+      "data": 8,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_assignment_original"
+    },
+    {
+      "address": 134320280,
+      "data": 164,
+      "object": "voice_sorted.c",
+      "section": ".text.sorted_gates"
+    },
+    {
+      "address": 134320680,
+      "data": 104,
+      "object": "voice_sorted.c",
+      "section": ".text.voice_sorted_setting"
+    },
+    {
+      "address": 134320784,
+      "data": 32,
+      "object": "voice_slots.c",
+      "section": ".text.front"
+    },
+    {
+      "address": 134321090,
+      "data": 32,
+      "object": "unison_release.S",
+      "section": ".text.unison_gate_fallback"
+    },
+    {
+      "address": 134321122,
+      "data": 32,
+      "object": "voice_slot_bridges_4.S",
+      "section": ".text.voice_cv_release"
+    },
+    {
+      "address": 134321154,
+      "data": 20,
+      "object": "voice_slot_bridges_3.S",
+      "section": ".text.voice_gate_release"
+    },
+    {
+      "address": 134321174,
+      "data": 16,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_reset_all"
+    },
+    {
+      "address": 134321322,
+      "data": 26,
+      "object": "voice_slot_bridges_6.S",
+      "section": ".text.voice_reset_startup_bridge"
+    },
+    {
+      "address": 134321348,
+      "data": 18,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_load_mode"
+    },
+    {
+      "address": 134321870,
+      "data": 86,
+      "object": "voice_slots.c",
+      "section": ".text.voice_release"
+    },
+    {
+      "address": 134321956,
+      "data": 68,
+      "object": "voice_sorted_bridges.S",
+      "section": ".text.voice_sorted_on_bridge"
+    },
+    {
+      "address": 134322206,
+      "data": 22,
+      "object": "unison_release.S",
+      "section": ".text.unison_cv_fallback"
+    },
+    {
+      "address": 134322256,
+      "data": 5,
+      "object": "voice_sorted.c",
+      "section": ".rodata.sort_name"
+    },
+    {
+      "address": 134322276,
+      "data": 124,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_cleanup_assignment"
+    },
+    {
+      "address": 134323228,
+      "data": 232,
+      "object": "voice_sorted.c",
+      "section": ".text.voice_sorted_event"
+    },
+    {
+      "address": 134323460,
+      "data": 64,
+      "object": "voice_sorted_bridges.S",
+      "section": ".text.voice_sorted_off_bridge"
+    },
+    {
+      "address": 134323524,
+      "data": 16,
+      "object": "voice_sorted.c",
+      "section": ".rodata.choices"
+    },
+    {
+      "address": 134323760,
+      "data": 152,
+      "object": "voice_slots.c",
+      "section": ".text.voice_acquire"
+    },
+    {
+      "address": 134323912,
+      "data": 124,
+      "object": "custom21_capacity.S",
+      "section": ".text.voice_capacity"
+    },
+    {
+      "address": 134324036,
+      "data": 36,
+      "object": "voice_slot_bridges_2.S",
+      "section": ".text.voice_cv_acquire"
+    },
+    {
+      "address": 134325340,
+      "data": 140,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_assignment"
+    },
+    {
+      "address": 134325480,
+      "data": 84,
+      "object": "voice_sorted.c",
+      "section": ".text.voice_sorted_stop"
+    },
+    {
+      "address": 134325564,
+      "data": 56,
+      "object": "voice_slot_bridges_1.S",
+      "section": ".text.voice_gate_acquire"
+    },
+    {
+      "address": 134325620,
+      "data": 44,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_reset_sequence"
+    },
+    {
+      "address": 134325664,
+      "data": 40,
+      "object": "unison_release.S",
+      "section": ".text.unison_active_note"
+    },
+    {
+      "address": 134326808,
+      "data": 104,
+      "object": "voice_sorted.c",
+      "section": ".text.sorted_emit"
+    },
+    {
+      "address": 134326912,
+      "data": 30,
+      "object": "voice_sorted.c",
+      "section": ".text.copy_note"
+    },
+    {
+      "address": 134408754,
+      "data": 188,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_prepare_trigger"
+    },
+    {
+      "address": 134408942,
+      "data": 6,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_start_tempo_return"
+    },
+    {
+      "address": 134409016,
+      "data": 184,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_editor_value"
+    },
+    {
+      "address": 134409200,
+      "data": 10,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_start_tempo_bridge"
+    },
+    {
+      "address": 134419122,
+      "data": 28,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.matriceal"
+    },
+    {
+      "address": 134419204,
+      "data": 124,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_save_compact"
+    },
+    {
+      "address": 134419802,
+      "data": 32,
+      "object": "domino_extended_ui.c",
+      "section": ".rodata.domino_extended_editor.titles"
+    },
+    {
+      "address": 134419834,
+      "data": 30,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_play_step_bridge"
+    },
+    {
+      "address": 134419864,
+      "data": 28,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.tables"
+    },
+    {
+      "address": 134419892,
+      "data": 28,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_note_editor"
+    },
+    {
+      "address": 134419920,
+      "data": 28,
+      "object": "domino_extended_ui.c",
+      "section": ".rodata.domino_editor_format.triggers"
+    },
+    {
+      "address": 134419948,
+      "data": 28,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_transport_reset"
+    },
+    {
+      "address": 134419976,
+      "data": 24,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_stop_bridge"
+    },
+    {
+      "address": 134420000,
+      "data": 22,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_poly_load_parameters"
+    },
+    {
+      "address": 134420022,
+      "data": 20,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.domino"
+    },
+    {
+      "address": 134420042,
+      "data": 20,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_matriceal_load_parameters"
+    },
+    {
+      "address": 134420062,
+      "data": 20,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_multi_load_copies"
+    },
+    {
+      "address": 134420082,
+      "data": 20,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_common_load_mod_copies"
+    },
+    {
+      "address": 134420102,
+      "data": 20,
+      "object": "domino_extended_playback.c",
+      "section": ".text.domino_pitch_offset"
+    },
+    {
+      "address": 134420122,
+      "data": 20,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_fold"
+    },
+    {
+      "address": 134420142,
+      "data": 20,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_tick_bridge"
+    },
+    {
+      "address": 134420162,
+      "data": 20,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_reset_bridge"
+    },
+    {
+      "address": 134420182,
+      "data": 18,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_matriceal_load_copies"
+    },
+    {
+      "address": 134420200,
+      "data": 18,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_mono_load_parameters"
+    },
+    {
+      "address": 134420218,
+      "data": 18,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_chord_load_parameters"
+    },
+    {
+      "address": 134420236,
+      "data": 18,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_stochastic_load_parameters"
+    },
+    {
+      "address": 134420254,
+      "data": 18,
+      "object": "domino_extended_edit.c",
+      "section": ".text.copy_settings"
+    },
+    {
+      "address": 134420272,
+      "data": 17,
+      "object": "domino_extended_format.c",
+      "section": ".rodata.domino_initialize.defaults"
+    },
+    {
+      "address": 134420290,
+      "data": 14,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.lengths"
+    },
+    {
+      "address": 134420304,
+      "data": 14,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_mono_load_steps"
+    },
+    {
+      "address": 134420318,
+      "data": 14,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_chord_load_steps"
+    },
+    {
+      "address": 134420332,
+      "data": 14,
+      "object": "domino_extended_format.c",
+      "section": ".rodata.domino_extension_sanitize.limits"
+    },
+    {
+      "address": 134420346,
+      "data": 14,
+      "object": "domino_extended_edit_hooks.S",
+      "section": ".text.domino_clipboard_import_bridge"
+    },
+    {
+      "address": 134420360,
+      "data": 14,
+      "object": "domino_extended_ui.c",
+      "section": ".rodata.domino_editor_format.codes"
+    },
+    {
+      "address": 134420374,
+      "data": 14,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_start_clock_commit"
+    },
+    {
+      "address": 134420580,
+      "data": 212,
+      "object": "domino_extended_format.c",
+      "section": ".text.domino_common_format"
+    },
+    {
+      "address": 134420870,
+      "data": 56,
+      "object": "domino_extended_edit.c",
+      "section": ".text.domino_copy_step"
+    },
+    {
+      "address": 134420926,
+      "data": 4,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.mono"
+    },
+    {
+      "address": 134421044,
+      "data": 96,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_save_common_compact"
+    },
+    {
+      "address": 134430732,
+      "data": 91,
+      "object": "domino_extended_ui.c",
+      "section": ".rodata.str1.1"
+    },
+    {
+      "address": 134431094,
+      "data": 550,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_schedule"
+    },
+    {
+      "address": 134431884,
+      "data": 198,
+      "object": "domino_extended_ui.c",
+      "section": ".rodata.fields"
+    },
+    {
+      "address": 134432084,
+      "data": 68,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_pack_mono"
+    },
+    {
+      "address": 134432152,
+      "data": 60,
+      "object": "domino_extended_format.c",
+      "section": ".text.domino_extension_init"
+    },
+    {
+      "address": 134432216,
+      "data": 100,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_copy_parameters"
+    },
+    {
+      "address": 134432424,
+      "data": 116,
+      "object": "domino_extended_format.c",
+      "section": ".text.domino_initialize"
+    },
+    {
+      "address": 134432540,
+      "data": 24,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.stochastic"
+    },
+    {
+      "address": 134432788,
+      "data": 68,
+      "object": "domino_extended_playback.c",
+      "section": ".text.domino_same_chord"
+    },
+    {
+      "address": 134432856,
+      "data": 54,
+      "object": "domino_extended_edit.c",
+      "section": ".text.domino_clipboard_export"
+    },
+    {
+      "address": 134432910,
+      "data": 16,
+      "object": "domino_extended_format.c",
+      "section": ".rodata.domino_extension_init.defaults"
+    },
+    {
+      "address": 134432968,
+      "data": 476,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_note_editor_original"
+    },
+    {
+      "address": 134433452,
+      "data": 432,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_articulate"
+    },
+    {
+      "address": 134433884,
+      "data": 124,
+      "object": "domino_extended_playback.c",
+      "section": ".text.domino_probability"
+    },
+    {
+      "address": 134434012,
+      "data": 228,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_repeat_tick"
+    },
+    {
+      "address": 134434240,
+      "data": 90,
+      "object": "domino_extended_format.c",
+      "section": ".text.domino_serializer_guard"
+    },
+    {
+      "address": 134434334,
+      "data": 168,
+      "object": "domino_extended_playback.c",
+      "section": ".text.domino_note_probability"
+    },
+    {
+      "address": 134434502,
+      "data": 158,
+      "object": "domino_extended.c",
+      "section": ".text.domino_accumulator_advance"
+    },
+    {
+      "address": 134434660,
+      "data": 76,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_release_root"
+    },
+    {
+      "address": 134435084,
+      "data": 72,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_editor_begin"
+    },
+    {
+      "address": 134435156,
+      "data": 48,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.poly"
+    },
+    {
+      "address": 134435266,
+      "data": 100,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.common"
+    },
+    {
+      "address": 134435366,
+      "data": 8,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_serializer_original"
+    },
+    {
+      "address": 134435532,
+      "data": 72,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_repeat_release"
+    },
+    {
+      "address": 134435604,
+      "data": 48,
+      "object": "domino_extended_format.c",
+      "section": ".text.domino_extension_reset"
+    },
+    {
+      "address": 134436036,
+      "data": 68,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_unpack_mono"
+    },
+    {
+      "address": 134436104,
+      "data": 66,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_velocity"
+    },
+    {
+      "address": 134436500,
+      "data": 54,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_gate_value"
+    },
+    {
+      "address": 134436554,
+      "data": 50,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_gate_deadline"
+    },
+    {
+      "address": 134436604,
+      "data": 34,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_trigger_held"
+    },
+    {
+      "address": 134436792,
+      "data": 140,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_play_step"
+    },
+    {
+      "address": 134436932,
+      "data": 16,
+      "object": "domino_extended_edit_hooks.S",
+      "section": ".text.domino_shift_mod_bridge"
+    },
+    {
+      "address": 134437616,
+      "data": 62,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_quantize"
+    },
+    {
+      "address": 134437730,
+      "data": 56,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.chord"
+    },
+    {
+      "address": 134437936,
+      "data": 49,
+      "object": "domino_extended_ui.c",
+      "section": ".rodata.domino_editor_format.modes"
+    },
+    {
+      "address": 134437986,
+      "data": 48,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_repeat_advance"
+    },
+    {
+      "address": 134438034,
+      "data": 42,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_trigger_editor"
+    },
+    {
+      "address": 134438076,
+      "data": 16,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_start_clock_bridge"
+    },
+    {
+      "address": 134438628,
+      "data": 100,
+      "object": "domino_extended_edit.c",
+      "section": ".text.domino_shift_mod"
+    },
+    {
+      "address": 134438728,
+      "data": 8,
+      "object": "domino_extended_edit_hooks.S",
+      "section": ".text.domino_clipboard_export_bridge"
+    },
+    {
+      "address": 134454864,
+      "data": 228,
+      "object": "domino_extended_format.c",
+      "section": ".text.domino_extension_sanitize"
+    },
+    {
+      "address": 134455092,
+      "data": 56,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.domino_octave"
+    },
+    {
+      "address": 134467084,
+      "data": 564,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_extended_editor"
+    },
+    {
+      "address": 134467648,
+      "data": 18,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_matriceal_load_steps"
+    },
+    {
+      "address": 134467706,
+      "data": 314,
+      "object": "domino_extended_repeat.c",
+      "section": ".text.domino_repeat_plan"
+    },
+    {
+      "address": 134468988,
+      "data": 200,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_trigger_editor_original"
+    },
+    {
+      "address": 134469188,
+      "data": 24,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_common_load_tail_copies"
+    },
+    {
+      "address": 134469726,
+      "data": 10,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_start_tempo_interval"
+    },
+    {
+      "address": 134469986,
+      "data": 26,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_save_bridge"
+    },
+    {
+      "address": 134470012,
+      "data": 12,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_common_save_bridge"
+    },
+    {
+      "address": 134470052,
+      "data": 12,
+      "object": "domino_extended_edit_hooks.S",
+      "section": ".text.domino_copy_step_bridge"
+    },
+    {
+      "address": 134470080,
+      "data": 50,
+      "object": "domino_extended_playback.c",
+      "section": ".text.domino_note_random"
+    },
+    {
+      "address": 134470234,
+      "data": 46,
+      "object": "domino_extended_edit.c",
+      "section": ".text.domino_clipboard_import"
+    },
+    {
+      "address": 134470344,
+      "data": 72,
+      "object": "domino_extended_hooks.S",
+      "section": ".text.domino_common_load_copies"
+    },
+    {
+      "address": 134470416,
+      "data": 32,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_pack_poly"
+    },
+    {
+      "address": 134470490,
+      "data": 30,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_unpack_parameters"
+    },
+    {
+      "address": 134496316,
+      "data": 224,
+      "object": "domino_extended.c",
+      "section": ".text.domino_accumulator_bound"
+    },
+    {
+      "address": 134496588,
+      "data": 172,
+      "object": "domino_extended_ui.c",
+      "section": ".text.domino_input_activity"
+    },
+    {
+      "address": 134518606,
+      "data": 8,
+      "object": "domino_extended_emitter.c",
+      "section": ".text.OUTLINED_FUNCTION_0"
+    },
+    {
+      "address": 134518614,
+      "data": 7,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.domino_save_versions"
+    },
+    {
+      "address": 134518718,
+      "data": 72,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.multitrack"
+    },
+    {
+      "address": 134518790,
+      "data": 14,
+      "object": "domino_extended_storage.c",
+      "section": ".rodata.parameters"
+    },
+    {
+      "address": 134520934,
+      "data": 74,
+      "object": "domino_extended_storage.c",
+      "section": ".text.domino_copy_records"
+    },
+    {
+      "address": 134521008,
+      "data": 5,
+      "object": "domino_extended_playback.c",
+      "section": ".rodata.domino_probability.percentages"
+    },
+    {
+      "address": 134544650,
+      "data": 12,
+      "object": "domino_extended_emitter_hooks.S",
+      "section": ".text.domino_start_tempo_rate"
+    },
+    {
+      "address": 134710126,
+      "data": 44,
+      "object": "domino_gate_selection.S",
+      "section": ".text.domino_gate_edit"
+    },
+    {
+      "address": 134710304,
+      "data": 276,
+      "object": "domino_extended_scheduler.c",
+      "section": ".text.domino_repeat_note"
+    }
+  ],
+  "optimization_profile": "domino_legato",
+  "reserved_identity_region": [
+    "0x800f800",
+    "0x800f810"
+  ],
+  "contiguous_code_reserve": [],
+  "free_ranges": [
+    [
+      "0x8019096",
+      "0x8019098"
+    ],
+    [
+      "0x8019226",
+      "0x8019228"
+    ],
+    [
+      "0x80192b0",
+      "0x80192b2"
+    ],
+    [
+      "0x8019314",
+      "0x8019318"
+    ],
+    [
+      "0x8019320",
+      "0x8019324"
+    ],
+    [
+      "0x8019768",
+      "0x801976a"
+    ],
+    [
+      "0x8019855",
+      "0x8019858"
+    ],
+    [
+      "0x8019bec",
+      "0x8019bf0"
+    ],
+    [
+      "0x8031741",
+      "0x8031742"
+    ],
+    [
+      "0x8031862",
+      "0x8031864"
+    ],
+    [
+      "0x8034067",
+      "0x803406a"
+    ],
+    [
+      "0x803439c",
+      "0x80343a0"
+    ],
+    [
+      "0x8034552",
+      "0x8034554"
+    ],
+    [
+      "0x8034aa4",
+      "0x8034aa8"
+    ],
+    [
+      "0x8034fb0",
+      "0x8034fb2"
+    ],
+    [
+      "0x80354c2",
+      "0x80354c4"
+    ],
+    [
+      "0x8035b2e",
+      "0x8035b32"
+    ],
+    [
+      "0x8035b9a",
+      "0x8035b9c"
+    ],
+    [
+      "0x8035c61",
+      "0x8035c62"
+    ],
+    [
+      "0x8039f6c",
+      "0x8039f70"
+    ],
+    [
+      "0x803ce0a",
+      "0x803ce0c"
+    ],
+    [
+      "0x803d1b4",
+      "0x803d1b6"
+    ],
+    [
+      "0x803d57a",
+      "0x803d57c"
+    ],
+    [
+      "0x803d9f2",
+      "0x803d9f4"
+    ],
+    [
+      "0x803db30",
+      "0x803db34"
+    ],
+    [
+      "0x804975d",
+      "0x804975e"
+    ],
+    [
+      "0x804a0b5",
+      "0x804a0b6"
+    ],
+    [
+      "0x807839a",
+      "0x807839c"
+    ]
+  ],
+  "small_section_placement": {
+    "strategy": "bounded deterministic repacking below 32 bytes",
+    "search_node_limit": 200000,
+    "ranges_added_or_enlarged": false,
+    "historical_profiles_use_original_best_fit": true
+  },
+  "copy_block_compaction": [
+    {
+      "range": [
+        "0x802ea14",
+        "0x802eaf4"
+      ],
+      "original_sha256": "4efc17190cbcb0c0832f02b65479adc4bf0048d45966c6c17f69036a38f6550a",
+      "replacement_sha256": "68092732507b8910d4d9911db756ce456fc41efd21794b86cc5b773b43a90008",
+      "replacement_bytes": 30,
+      "extra_temporary_stack_bytes": 8
+    },
+    {
+      "range": [
+        "0x802eb1a",
+        "0x802ebfa"
+      ],
+      "original_sha256": "9bd8b1d3ef72591651b46a0a68c5bb82ef5e826128b6a64f095b32134ef5a972",
+      "replacement_sha256": "fe6eeb06b694a933d02c11555533fb69561354112e7036cd8ecae40b99c86e4b",
+      "replacement_bytes": 30,
+      "extra_temporary_stack_bytes": 8
+    },
+    {
+      "range": [
+        "0x8033fb4",
+        "0x803406a"
+      ],
+      "original_sha256": "283ca6195e00531a57fb2efa924cd3fa5b91ecd276458d0f7fa3056eb82e0784",
+      "replacement_sha256": "05ecbc2dc93a679596708fc2be555d3ece92400886898b1cb6168b6703fbead0",
+      "replacement_bytes": 88,
+      "extra_temporary_stack_bytes": 8
+    },
+    {
+      "range": [
+        "0x803565a",
+        "0x803571e"
+      ],
+      "original_sha256": "c4104a1824b4d17568bdfd3c2454de6d471e9c1d7fcc0b9e3c6558443b6b9d1f",
+      "replacement_sha256": "fac9dc22d00601467bf9ab2fe1024c805c7555d6d50e5919e637b2dd6e2ed4f3",
+      "replacement_bytes": 58,
+      "extra_temporary_stack_bytes": 8
+    },
+    {
+      "range": [
+        "0x803128c",
+        "0x80312ce"
+      ],
+      "original_sha256": "0c64305ec74774048b39768b8ca53512d3d1e22a76aa20216b68e06465d9c505",
+      "replacement_sha256": "78d75628f1f9b30d624852872965c4d9103e411e0d9cc485ed22ae1468cf14c6",
+      "replacement_bytes": 38,
+      "extra_temporary_stack_bytes": 8
+    }
+  ],
+  "base": "official MkI 6.0.8",
+  "revision": "custom21",
+  "model": "mki",
+  "input_syx_sha256": "ddbc1d19efb303b2d193748d880a9378a9485a5bebc417b2010568eeacecf0d5",
+  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+  "image_bytes": 477184,
+  "syx_bytes": 956940,
+  "packets": 233,
+  "changed_image_bytes": 10565,
+  "symbols": {
+    "firmware_0x0800F489": "0x800f489",
+    "firmware_0x08018FB9": "0x8018fb9",
+    "firmware_0x08019529": "0x8019529",
+    "firmware_0x08022565": "0x8022565",
+    "firmware_0x0802259D": "0x802259d",
+    "firmware_0x08028FF9": "0x8028ff9",
+    "firmware_0x0802907D": "0x802907d",
+    "firmware_0x08029201": "0x8029201",
+    "firmware_0x080314B1": "0x80314b1",
+    "firmware_0x08036661": "0x8036661",
+    "firmware_0x08036709": "0x8036709",
+    "firmware_0x08036B99": "0x8036b99",
+    "firmware_0x08037501": "0x8037501",
+    "firmware_0x08038B91": "0x8038b91",
+    "firmware_0x08039C85": "0x8039c85",
+    "firmware_0x0803EC45": "0x803ec45",
+    "firmware_0x0803EF11": "0x803ef11",
+    "firmware_0x0803F001": "0x803f001",
+    "firmware_0x0803F701": "0x803f701",
+    "firmware_0x0803F745": "0x803f745",
+    "firmware_0x0803F7B9": "0x803f7b9",
+    "firmware_0x08041531": "0x8041531",
+    "firmware_0x08041575": "0x8041575",
+    "firmware_0x080433ED": "0x80433ed",
+    "firmware_0x08043905": "0x8043905",
+    "firmware_0x08047979": "0x8047979",
+    "firmware_0x08047B91": "0x8047b91",
+    "firmware_0x08047F15": "0x8047f15",
+    "firmware_0x08047F5D": "0x8047f5d",
+    "firmware_0x080554C5": "0x80554c5",
+    "firmware_0x080554ED": "0x80554ed",
+    "firmware_0x08055981": "0x8055981",
+    "firmware_0x08055A6D": "0x8055a6d",
+    "firmware_0x08055AA1": "0x8055aa1",
+    "firmware_0x08063065": "0x8063065",
+    "firmware_0x080630B5": "0x80630b5",
+    "firmware_0x08063145": "0x8063145",
+    "firmware_0x0806320B": "0x806320b",
+    "firmware_0x0806323F": "0x806323f",
+    "firmware_0x0803B749": "0x803b749",
+    "firmware_0x08031381": "0x8031381",
+    "firmware_0x080317A5": "0x80317a5",
+    "firmware_0x08031939": "0x8031939",
+    "firmware_0x080319C3": "0x80319c3",
+    "firmware_0x08031A95": "0x8031a95",
+    "firmware_0x080340AD": "0x80340ad",
+    "firmware_0x080343A1": "0x80343a1",
+    "firmware_0x08035185": "0x8035185",
+    "firmware_0x0803522F": "0x803522f",
+    "firmware_0x08035345": "0x8035345",
+    "firmware_0x0803554B": "0x803554b",
+    "firmware_0x08035855": "0x8035855",
+    "firmware_0x08035B33": "0x8035b33",
+    "firmware_0x08035B9D": "0x8035b9d",
+    "firmware_0x08035CCD": "0x8035ccd",
+    "firmware_0x08035F51": "0x8035f51",
+    "firmware_0x08038EE9": "0x8038ee9",
+    "firmware_0x0803B5E5": "0x803b5e5",
+    "firmware_0x0803B71B": "0x803b71b",
+    "firmware_0x08049817": "0x8049817",
+    "firmware_0x08049DB3": "0x8049db3",
+    "firmware_0x0804F357": "0x804f357",
+    "firmware_0x0802A0C1": "0x802a0c1",
+    "domino_copy_records": "0x804a067",
+    "domino_copy_parameters": "0x80345d9",
+    "domino_unpack_parameters": "0x803db5b",
+    "domino_pack_mono": "0x8034555",
+    "domino_pack_poly": "0x803db11",
+    "domino_unpack_mono": "0x80354c5",
+    "domino_save_compact": "0x8031305",
+    "domino_save_versions": "0x8049756",
+    "domino_save_common_compact": "0x8031a35",
+    "domino_mono_load_steps": "0x8031751",
+    "domino_chord_load_steps": "0x803175f",
+    "domino_matriceal_load_steps": "0x803d041",
+    "domino_matriceal_load_copies": "0x80316d7",
+    "domino_mono_load_parameters": "0x80316e9",
+    "domino_chord_load_parameters": "0x80316fb",
+    "domino_poly_load_parameters": "0x8031621",
+    "domino_matriceal_load_parameters": "0x803164b",
+    "domino_stochastic_load_parameters": "0x803170d",
+    "domino_multi_load_copies": "0x803165f",
+    "domino_common_load_copies": "0x803dac9",
+    "domino_common_load_mod_copies": "0x8031673",
+    "domino_common_load_tail_copies": "0x803d645",
+    "domino_save_bridge": "0x803d963",
+    "domino_common_save_bridge": "0x803d97d",
+    "domino_serializer_original": "0x8035227",
+    "domino_initialize": "0x80346a9",
+    "domino_extension_init": "0x8034599",
+    "domino_extension_reset": "0x8035315",
+    "domino_serializer_guard": "0x8034dc1",
+    "domino_extension_sanitize": "0x8039e51",
+    "domino_common_format": "0x8031865",
+    "domino_accumulator_bound": "0x804403d",
+    "domino_accumulator_advance": "0x8034ec7",
+    "domino_copy_step": "0x8031987",
+    "domino_clipboard_export": "0x8034859",
+    "domino_clipboard_import": "0x803da5b",
+    "domino_shift_mod": "0x8035ee5",
+    "domino_copy_step_bridge": "0x803d9a5",
+    "domino_shift_mod_bridge": "0x8035845",
+    "domino_clipboard_export_bridge": "0x8035f49",
+    "domino_clipboard_import_bridge": "0x803177b",
+    "domino_editor_begin": "0x803510d",
+    "domino_note_editor_original": "0x80348c9",
+    "domino_trigger_editor_original": "0x803d57d",
+    "domino_editor_value": "0x802eb39",
+    "domino_extended_editor": "0x803ce0d",
+    "domino_input_activity": "0x804414d",
+    "domino_note_editor": "0x80315b5",
+    "domino_trigger_editor": "0x8035c93",
+    "domino_probability": "0x8034c5d",
+    "domino_note_random": "0x803d9c1",
+    "domino_same_chord": "0x8034815",
+    "domino_note_probability": "0x8034e1f",
+    "domino_pitch_offset": "0x8031687",
+    "domino_repeat_plan": "0x803d07b",
+    "domino_velocity": "0x8035509",
+    "domino_octave": "0x8039f35",
+    "domino_quantize": "0x8035af1",
+    "domino_release_root": "0x8034f65",
+    "domino_gate_value": "0x8035695",
+    "domino_gate_deadline": "0x80356cb",
+    "domino_gate_edit": "0x807836f",
+    "domino_articulate": "0x8034aad",
+    "domino_play_note": "0x800f599",
+    "domino_play_step": "0x80357b9",
+    "domino_fold": "0x803169b",
+    "domino_play_step_bridge": "0x803157b",
+    "domino_tick_bridge": "0x80316af",
+    "domino_reset_bridge": "0x80316c3",
+    "domino_stop_bridge": "0x8031609",
+    "domino_start_tempo_bridge": "0x802ebf1",
+    "domino_start_clock_bridge": "0x8035cbd",
+    "domino_trigger_held": "0x80356fd",
+    "domino_prepare_trigger": "0x802ea33",
+    "domino_schedule": "0x8034177",
+    "domino_repeat_release": "0x80352cd",
+    "domino_repeat_note": "0x8078421",
+    "domino_repeat_advance": "0x8035c63",
+    "domino_repeat_tick": "0x8034cdd",
+    "domino_transport_reset": "0x80315ed",
+    "voice_capacity": "0x8019ec9",
+    "firmware_0x08019377": "0x8019377",
+    "firmware_0x08019355": "0x8019355",
+    "firmware_0x0801949B": "0x801949b",
+    "firmware_0x080194D7": "0x80194d7",
+    "unison_active_note": "0x801a5a1",
+    "unison_cv_fallback": "0x801981f",
+    "unison_gate_fallback": "0x80193c3",
+    "gate_on_continue": "0x801976b",
+    "note_on_return": "0x801968b",
+    "cv_on_continue": "0x80198e1",
+    "gate_on_entry": "0x80196bf",
+    "gate_off_continue": "0x801913d",
+    "cv_off_continue": "0x80192b3",
+    "gate_off_entry": "0x8019077",
+    "native_reset_startup_continue": "0x801aa9f",
+    "native_capacity": "0x8019e2d",
+    "native_note_on": "0x8019529",
+    "native_note_off": "0x8018fb9",
+    "native_gate": "0x8016a45",
+    "native_indexed_on": "0x8019563",
+    "native_indexed_off": "0x8018fd7",
+    "note_off_return": "0x8019081",
+    "domino_on_adapter": "0x8078329",
+    "domino_off_adapter": "0x8078349",
+    "native_sequence_stop": "0x80316c3",
+    "native_setting": "0x801627d",
+    "voice_acquire": "0x8019e31",
+    "voice_release": "0x80196cf",
+    "voice_reset_sequence": "0x801a575",
+    "voice_reset_all": "0x8019417",
+    "voice_cleanup_assignment": "0x8019865",
+    "voice_gate_acquire": "0x801a53d",
+    "voice_cv_acquire": "0x8019f45",
+    "voice_gate_release": "0x8019403",
+    "voice_cv_release": "0x80193e3",
+    "voice_reset_startup_bridge": "0x80194ab",
+    "voice_sorted_event": "0x8019c1d",
+    "voice_sorted_stop": "0x801a4e9",
+    "voice_sorted_setting": "0x8019229",
+    "voice_sorted_on_bridge": "0x8019725",
+    "voice_sorted_off_bridge": "0x8019d05",
+    "native_cv_release": "0x80169b9",
+    "native_assignment_continue": "0x8019f6d",
+    "custom21_assignment": "0x801a45d",
+    "custom21_assignment_original": "0x801648d",
+    "custom21_load_mode": "0x80194c5"
+  },
+  "permitted_r8_regions": [
+    [
+      "0x800f594",
+      "0x800f598"
+    ],
+    [
+      "0x800f594",
+      "0x800f810"
+    ],
+    [
+      "0x802b6fa",
+      "0x802b6fe"
+    ],
+    [
+      "0x802ea14",
+      "0x802eaf4"
+    ],
+    [
+      "0x802eb1a",
+      "0x802ebfa"
+    ],
+    [
+      "0x803128c",
+      "0x80312ce"
+    ],
+    [
+      "0x8031300",
+      "0x8031380"
+    ],
+    [
+      "0x8031556",
+      "0x80317a4"
+    ],
+    [
+      "0x803185e",
+      "0x8031938"
+    ],
+    [
+      "0x8031982",
+      "0x80319c2"
+    ],
+    [
+      "0x8031a30",
+      "0x8031a94"
+    ],
+    [
+      "0x8033fb4",
+      "0x803406a"
+    ],
+    [
+      "0x80340a8",
+      "0x80340ac"
+    ],
+    [
+      "0x8034172",
+      "0x80343a0"
+    ],
+    [
+      "0x80343a4",
+      "0x80343a8"
+    ],
+    [
+      "0x803445e",
+      "0x8034462"
+    ],
+    [
+      "0x8034488",
+      "0x80345d4"
+    ],
+    [
+      "0x80345d4",
+      "0x803463c"
+    ],
+    [
+      "0x80346a8",
+      "0x803471c"
+    ],
+    [
+      "0x803471c",
+      "0x8034734"
+    ],
+    [
+      "0x803473a",
+      "0x803473c"
+    ],
+    [
+      "0x8034814",
+      "0x803489e"
+    ],
+    [
+      "0x80348c4",
+      "0x8034aa8"
+    ],
+    [
+      "0x8034aa8",
+      "0x8034cd8"
+    ],
+    [
+      "0x8034cd8",
+      "0x8034e1a"
+    ],
+    [
+      "0x8034e1a",
+      "0x8034fb2"
+    ],
+    [
+      "0x8035108",
+      "0x8035184"
+    ],
+    [
+      "0x80351be",
+      "0x803522e"
+    ],
+    [
+      "0x80352c8",
+      "0x8035344"
+    ],
+    [
+      "0x80354be",
+      "0x803554a"
+    ],
+    [
+      "0x803565a",
+      "0x803571e"
+    ],
+    [
+      "0x80357b4",
+      "0x8035854"
+    ],
+    [
+      "0x8035aec",
+      "0x8035b32"
+    ],
+    [
+      "0x8035b5e",
+      "0x8035b9c"
+    ],
+    [
+      "0x8035c2c",
+      "0x8035ccc"
+    ],
+    [
+      "0x8035ee0",
+      "0x8035f50"
+    ],
+    [
+      "0x8038ee4",
+      "0x8038ee8"
+    ],
+    [
+      "0x8039e4c",
+      "0x8039e50"
+    ],
+    [
+      "0x8039e4c",
+      "0x8039f70"
+    ],
+    [
+      "0x803a44e",
+      "0x803a452"
+    ],
+    [
+      "0x803b5e0",
+      "0x803b5e4"
+    ],
+    [
+      "0x803b716",
+      "0x803b71a"
+    ],
+    [
+      "0x803ce0a",
+      "0x803d052"
+    ],
+    [
+      "0x803d07a",
+      "0x803d1b6"
+    ],
+    [
+      "0x803d57a",
+      "0x803d65c"
+    ],
+    [
+      "0x803d85e",
+      "0x803d868"
+    ],
+    [
+      "0x803d962",
+      "0x803d988"
+    ],
+    [
+      "0x803d9a4",
+      "0x803d9b0"
+    ],
+    [
+      "0x803d9c0",
+      "0x803d9f4"
+    ],
+    [
+      "0x803da5a",
+      "0x803da88"
+    ],
+    [
+      "0x803dac8",
+      "0x803db34"
+    ],
+    [
+      "0x803db5a",
+      "0x803db78"
+    ],
+    [
+      "0x8044038",
+      "0x804403c"
+    ],
+    [
+      "0x8044038",
+      "0x804411c"
+    ],
+    [
+      "0x8044148",
+      "0x804414c"
+    ],
+    [
+      "0x8044148",
+      "0x80441f8"
+    ],
+    [
+      "0x8047bc8",
+      "0x8047bcc"
+    ],
+    [
+      "0x804974a",
+      "0x804974e"
+    ],
+    [
+      "0x804974a",
+      "0x804975e"
+    ],
+    [
+      "0x80497ba",
+      "0x80497be"
+    ],
+    [
+      "0x80497ba",
+      "0x8049814"
+    ],
+    [
+      "0x804a062",
+      "0x804a066"
+    ],
+    [
+      "0x804a062",
+      "0x804a0b6"
+    ],
+    [
+      "0x804fd06",
+      "0x804fd0a"
+    ],
+    [
+      "0x804fd06",
+      "0x804fd16"
+    ],
+    [
+      "0x805a954",
+      "0x805a958"
+    ],
+    [
+      "0x807836e",
+      "0x807839c"
+    ],
+    [
+      "0x8078420",
+      "0x8078534"
+    ]
+  ],
+  "pattern_format": {
+    "Domino": 10,
+    "bytes": 2767,
+    "compatibility": "Loads older Domino records; older firmware rejects version 10"
+  },
+  "validation_limits": "Bounded instruction execution is not boot, physical timing, flash persistence, voltage or gate verification",
+  "changed_bytes_from_r7_before_identity": 9197,
+  "source_revision": "Custom20",
+  "comparison_syx_sha256": "f5d683ec74b26289f458a3be8f88efc9b3bbd103b59cfc99d80db778d84c321f",
+  "comparison_image_sha256": "2fbc141e40b2a7131015c321142efc4f6d1a48ac933066b5005173355c4505f6",
+  "mkii_reference_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
+  "device_version_label": "6.0.8-custom.21",
+  "device_build_date": "Oct 10 2026",
+  "changed_bytes_from_custom12": 7559,
+  "linked_section_bytes": 10844,
+  "copy_block_code_bytes": 244,
+  "total_new_code_and_data_bytes": 11088,
+  "permitted_parity_regions": [
+    [
+      "0x800f594",
+      "0x800f598"
+    ],
+    [
+      "0x800f594",
+      "0x800f810"
+    ],
+    [
+      "0x800f800",
+      "0x800f810"
+    ],
+    [
+      "0x801688c",
+      "0x8016890"
+    ],
+    [
+      "0x802b6fa",
+      "0x802b6fe"
+    ],
+    [
+      "0x802ea14",
+      "0x802eaf4"
+    ],
+    [
+      "0x802eb1a",
+      "0x802ebfa"
+    ],
+    [
+      "0x803128c",
+      "0x80312ce"
+    ],
+    [
+      "0x8031300",
+      "0x8031380"
+    ],
+    [
+      "0x8031556",
+      "0x80317a4"
+    ],
+    [
+      "0x803185e",
+      "0x8031938"
+    ],
+    [
+      "0x8031982",
+      "0x80319c2"
+    ],
+    [
+      "0x8031a30",
+      "0x8031a94"
+    ],
+    [
+      "0x8033fb4",
+      "0x803406a"
+    ],
+    [
+      "0x80340a8",
+      "0x80340ac"
+    ],
+    [
+      "0x8034172",
+      "0x80343a0"
+    ],
+    [
+      "0x80343a4",
+      "0x80343a8"
+    ],
+    [
+      "0x803445e",
+      "0x8034462"
+    ],
+    [
+      "0x8034488",
+      "0x80345d4"
+    ],
+    [
+      "0x80345d4",
+      "0x803463c"
+    ],
+    [
+      "0x80346a8",
+      "0x803471c"
+    ],
+    [
+      "0x803471c",
+      "0x8034734"
+    ],
+    [
+      "0x803473a",
+      "0x803473c"
+    ],
+    [
+      "0x8034814",
+      "0x803489e"
+    ],
+    [
+      "0x80348c4",
+      "0x8034aa8"
+    ],
+    [
+      "0x8034aa8",
+      "0x8034cd8"
+    ],
+    [
+      "0x8034cd8",
+      "0x8034e1a"
+    ],
+    [
+      "0x8034e1a",
+      "0x8034fb2"
+    ],
+    [
+      "0x8035108",
+      "0x8035184"
+    ],
+    [
+      "0x80351be",
+      "0x803522e"
+    ],
+    [
+      "0x80352c8",
+      "0x8035344"
+    ],
+    [
+      "0x80354be",
+      "0x803554a"
+    ],
+    [
+      "0x803565a",
+      "0x803571e"
+    ],
+    [
+      "0x80357b4",
+      "0x8035854"
+    ],
+    [
+      "0x8035aec",
+      "0x8035b32"
+    ],
+    [
+      "0x8035b5e",
+      "0x8035b9c"
+    ],
+    [
+      "0x8035c2c",
+      "0x8035ccc"
+    ],
+    [
+      "0x8035ee0",
+      "0x8035f50"
+    ],
+    [
+      "0x8038ee4",
+      "0x8038ee8"
+    ],
+    [
+      "0x8039e4c",
+      "0x8039e50"
+    ],
+    [
+      "0x8039e4c",
+      "0x8039f70"
+    ],
+    [
+      "0x803a44e",
+      "0x803a452"
+    ],
+    [
+      "0x803b5e0",
+      "0x803b5e4"
+    ],
+    [
+      "0x803b716",
+      "0x803b71a"
+    ],
+    [
+      "0x803ce0a",
+      "0x803d052"
+    ],
+    [
+      "0x803d07a",
+      "0x803d1b6"
+    ],
+    [
+      "0x803d57a",
+      "0x803d65c"
+    ],
+    [
+      "0x803d85e",
+      "0x803d868"
+    ],
+    [
+      "0x803d962",
+      "0x803d988"
+    ],
+    [
+      "0x803d9a4",
+      "0x803d9b0"
+    ],
+    [
+      "0x803d9c0",
+      "0x803d9f4"
+    ],
+    [
+      "0x803da5a",
+      "0x803da88"
+    ],
+    [
+      "0x803dac8",
+      "0x803db34"
+    ],
+    [
+      "0x803db5a",
+      "0x803db78"
+    ],
+    [
+      "0x8044038",
+      "0x804403c"
+    ],
+    [
+      "0x8044038",
+      "0x804411c"
+    ],
+    [
+      "0x8044148",
+      "0x804414c"
+    ],
+    [
+      "0x8044148",
+      "0x80441f8"
+    ],
+    [
+      "0x8047bc8",
+      "0x8047bcc"
+    ],
+    [
+      "0x804974a",
+      "0x804974e"
+    ],
+    [
+      "0x804974a",
+      "0x804975e"
+    ],
+    [
+      "0x80497ba",
+      "0x80497be"
+    ],
+    [
+      "0x80497ba",
+      "0x8049814"
+    ],
+    [
+      "0x804a062",
+      "0x804a066"
+    ],
+    [
+      "0x804a062",
+      "0x804a0b6"
+    ],
+    [
+      "0x804fd06",
+      "0x804fd0a"
+    ],
+    [
+      "0x804fd06",
+      "0x804fd16"
+    ],
+    [
+      "0x8054a4a",
+      "0x8054a4c"
+    ],
+    [
+      "0x8054c98",
+      "0x8054c9c"
+    ],
+    [
+      "0x805a954",
+      "0x805a958"
+    ],
+    [
+      "0x8068bf8",
+      "0x8068c04"
+    ],
+    [
+      "0x807836e",
+      "0x807839c"
+    ],
+    [
+      "0x8078420",
+      "0x8078534"
+    ]
+  ],
+  "ram_layout_change": false,
+  "additional_heap_allocation": 0,
+  "scope": "Reviewed MkII Domino behavior with retained MkI fixes; reject repeated modulation and dropped transpose; preserve independent initial/repeat ownership, MkI routing and storage; owner-approved trigger C0 shapes fresh-note velocity and is inherited by nested note repeats; fresh trigger-repeat gates use the actual attack time, including nested note bursts; native Domino Start refreshes its tempo/rate interval before preparing the first deadline and repeats; internal master-clock Start makes the new timer period active before enabling the counter; Domino LEG is selectable and replaces complete chords with new-note-before-old-note release ordering, shared-pitch ownership and CV voice retargeting; slow Gate turns select 99, TIE and LEG in both directions; active-only Unison release/accounting repair; optional ascending Poly/Chord CV/Gate ranks; CV-05 live owner-change cleanup and cross-mode unowned-repeat-release repair",
+  "retained_repairs": [
+    "HARMON TIE compares upper sounding notes",
+    "No release of unsounded repeat notes",
+    "MkI logical CV voices 0 through 3",
+    "Pitch and octave contributions applied once",
+    "MIDI transpose retained on repeat root",
+    "Velocity contribution applied once after signed C0 contour",
+    "Trigger C0 contributes a signed velocity offset before final clipping; zero remains neutral",
+    "Fresh trigger-repeat release deadlines are rebased from the primary trigger to the actual attack",
+    "Stopped tempo edits no longer leave the first Domino burst using the previous tempo interval",
+    "First internal-clock interval uses the current tempo without generating a software update interrupt",
+    "Domino LEG follows TIE in the existing Gate editor",
+    "LEG compares and transitions every sounding voice, including HARMON and dropped voices"
+  ],
+  "unmerged_repairs": "Unison1 CV-02/CV-03/CV-04 changes are separate; CV-05 live reassignment remains open",
+  "trigger_c0_decision": "Owner approved 6 October 2026: positive C0 strengthens successive trigger repeats, negative C0 softens them; apply the existing curve to each selected note's base velocity",
+  "trigger_gate_repair": "Custom13 USB MIDI captures showed immediate middle-repeat releases; the pinned Custom12 comparison and independent attack-relative gate contracts establish the correction",
+  "start_tempo_repair": "Custom14 USB capture after a stopped 60-to-30 BPM edit exposed stale initial repeat timing; official 6.0.8 and Custom14 native per-sequencer Start retain the old interval in the bounded reproduction",
+  "start_clock_repair": "Custom16 still fails the physical first-clock interval despite the transient-ARPE model passing. This candidate requests an explicit timer update with URS set and UDIS clear, completes peripheral writes, restores CR1, and calls native Start. The chip-level cause of Custom16's failed transfer is not established.",
+  "start_clock_hardware_acceptance": "Pending; Custom16's failed capture remains a failed historical result. Model passes are not device acceptance.",
+  "legato_decision": "Owner requested proper LEG selection and chord handling on 10 October 2026; intentionally repairs the shared MkI/MkII same-root upper-voice limitation rather than preserving it",
+  "release": "6.0.8-custom.21",
+  "app_protocol_version": "6.0.8-custom.21",
+  "official_source_syx_sha256": "d02247daecdb1f81f7459f57bac6508da104afc367bc61aa3851d1fb187ea9ef",
+  "input_image_sha256": "086c9533dc3352af7c29c931d1876850e0058e72467a80a26408bd9dab6e4a3e",
+  "previous_identity_promotion": {
+    "previous_internal_name": "6.0.8-parity.8",
+    "changed_bytes": 9,
+    "changed_addresses": [
+      "0x800f806",
+      "0x800f807",
+      "0x800f808",
+      "0x800f809",
+      "0x800f80a",
+      "0x800f80b",
+      "0x800f80d",
+      "0x800f80e",
+      "0x8054a4a"
+    ],
+    "allowed_regions": [
+      [
+        "0x800f800",
+        "0x800f810"
+      ],
+      [
+        "0x8054a4a",
+        "0x8054a4b"
+      ]
+    ],
+    "all_other_image_bytes_identical": true,
+    "musical_validation": "analysis/domino-parity8-validation.json",
+    "musical_validation_tests": 72,
+    "start_clock_validation": "analysis/domino-parity8-validation.json",
+    "start_clock_coverage_key": "DominoLegatoTests/start_clock_and_complete_cycles",
+    "identity_validation": "analysis/custom-18-label-validation.json",
+    "native_tempo_edit_coverage_key": "DominoLegatoTests/native_ui_tempo_edit_playback",
+    "previous_custom16_hardware_failure_retained": true,
+    "legato_coverage_key": "DominoLegatoTests",
+    "audited_source_hashes_verified": true
+  },
+  "gate_selection_repair": {
+    "source_release": "6.0.8-custom.18",
+    "function_address": "0x807836e",
+    "function_bytes": 44,
+    "additional_code_bytes": 0,
+    "additional_stack_bytes": 0,
+    "additional_RAM_bytes": 0,
+    "numeric_gate_native_acceleration_retained": true,
+    "special_values_one_state_per_nonzero_decoded_event": true,
+    "native_undo_capture_retained": true,
+    "changed_image_bytes": 41,
+    "changed_addresses": [
+      "0x800f80e",
+      "0x807836e",
+      "0x807836f",
+      "0x8078370",
+      "0x8078371",
+      "0x8078372",
+      "0x8078373",
+      "0x8078374",
+      "0x8078375",
+      "0x8078376",
+      "0x8078377",
+      "0x8078378",
+      "0x8078379",
+      "0x807837a",
+      "0x807837b",
+      "0x807837c",
+      "0x807837d",
+      "0x807837e",
+      "0x807837f",
+      "0x8078380",
+      "0x8078381",
+      "0x8078383",
+      "0x8078384",
+      "0x8078385",
+      "0x8078386",
+      "0x8078387",
+      "0x8078388",
+      "0x8078389",
+      "0x807838a",
+      "0x807838b",
+      "0x807838c",
+      "0x807838d",
+      "0x807838e",
+      "0x807838f",
+      "0x8078392",
+      "0x8078394",
+      "0x8078395",
+      "0x8078396",
+      "0x8078397",
+      "0x8078398",
+      "0x8078399"
+    ],
+    "allowed_regions": [
+      [
+        "0x807836e",
+        "0x807839a"
+      ],
+      [
+        "0x800f800",
+        "0x800f810"
+      ]
+    ],
+    "all_other_image_bytes_identical": true,
+    "historical_source_hashes_verified": {
+      "patch/domino_extended.c": "42fe166f79a9212782494fd182f587e5c65b23a936f08809fd1ec9cf35abefab",
+      "patch/domino_extended.h": "707d3d227e890bf2ea4c4bfe312d401dbba90a8267ca32937028a909ec08eec5",
+      "patch/domino_extended_edit.c": "5f9e580ea5113577b44a4f6ec88ef8d2accff5b86d409e69f85e781808b8bcfe",
+      "patch/domino_extended_edit_hooks.S": "310d6b1f3c08f008a33822fd2c2dffbd1da9b0360dbb9465bab9cbb2db4f9082",
+      "patch/domino_extended_emitter.c": "ea90b09f77110a7e2b85151151ab4d5dc07afa41a5fdab8aa91a3da239b583a9",
+      "patch/domino_extended_emitter_hooks.S": "5a186b62fa6fbe1406b3a80bc1d59519d60dbc9315f596fbc6f4c04084089a19",
+      "patch/domino_extended_format.c": "7aea2970ab2ddd6191cad29fbbd738edf218ac4c9ecaf741f39ebb6532d19f71",
+      "patch/domino_extended_hooks.S": "511b48ad25a6680bcc521db7f028301ea460c25298f1e7e2b86e7a1623814331",
+      "patch/domino_extended_playback.c": "5ed7d9776fafde22f2709a552d33253e8cfe2314aee5636a91d4f7d783f517e9",
+      "patch/domino_extended_repeat.c": "b0dc7e636e8f5815e542ac52caea8eee781a41cd26010bbf8d830decbbb91bd5",
+      "patch/domino_extended_scheduler.c": "8c18e27a0f4422fb737d7c36141993bffedc68a4dd321a063a9907f149e1bf1b",
+      "patch/domino_extended_storage.c": "2e30bca57cd68ed3bea98b416d0f357a77bcfe66c973f4f418ee149366bb2fba",
+      "patch/domino_extended_ui.c": "2ddd924c3cddf984021480f2f0cf000e4c842de6a9125e42e9f571151c6f00b7",
+      "patch/domino_extended_ui_r10.c": "f69a7d538b57cb98a957783c1708e08b70cc5129ac1bad6f784fd7d2928099f7",
+      "patch/domino_extended_ui_r8.c": "c1a73707d948d959d8b9e8ec9256c01d4437d804d4f79b0dbc5ba37640d6a2d9",
+      "patch/domino_extended_ui_r9.c": "dde4fa0d60aacbf8f7e18dcc34a4cc20fc7738ff8192872c90c3272f665eb6fe",
+      "patch/domino_firmware_calls.h": "571f8fca146f9029180c1456ee635f607ce4cc073f2d0ab73ab2385c0328ed49",
+      "patch/domino_legato.c": "0108eabbf579b32ff755de4175dc35ac91becb8a38c650377a9940d2b26504c6",
+      "patch/domino_parity_copy.S": "81e0cb54cbf0564f5c223a165bea1c4b8620fcb520168b74a91fa37dc861dfb4",
+      "tests/test_domino_extended_ui.py": "e832f864b05c4af1ede73ad406b00a0e6165183f8690f3e5eb898415976f5a32",
+      "tests/test_domino_legato.py": "d5e9046ba80459e17e0f04b8f8a2486711dac08278c8c55abcaa1db4bcf4c836",
+      "tests/test_domino_live_keyboard.py": "f769f8804f81903c672f5dfe78ef077d04a14cce440292f7dd37bf89a25a9630",
+      "tests/test_domino_parity.py": "affa3fa7330ca882be95889f598f2c62c7052c2ec906a2ba0af491c99a874d30",
+      "tests/test_domino_parity_regressions.py": "40a34826f33dc1fc530967ae10bac8d86443db0b36c27354181a50806b6ef0cc",
+      "tests/test_domino_parity_ui.py": "781bf0220401d856264180bd67ab97013ba918898ff0bd7e30e2394cfadf8f7b",
+      "tests/test_domino_reference_repairs.py": "2a3d99007bd2569c05e017df021da1d04de348dd42fbd4af625a09677967e334",
+      "tests/test_domino_start_clock.py": "9f56457b95036f8fc68f5c6938dcf1aef17912be0ba98a5a0018d2eca10ee02e",
+      "tests/test_domino_start_tempo.py": "5f978a99bc0e3a7d32ace57e6a6dcd52fca21c0a980da454eeaa99480f3c81d4",
+      "tests/test_domino_start_update.py": "e090e3fd4cf9b86d228bb7658acb5808f8e31440d5f19840f9bdf7c2cac97ea9",
+      "tests/test_domino_ties.py": "0ba065cb889106369ce7c25ed1e19e85a93f372fabf7a3b8b5e0cd9145575720",
+      "tests/test_domino_trigger_contour.py": "c4428fe987f2ec4fb6d6fdff00cb3ba26a0b695d6f87ec044cfb97b546242703",
+      "tests/test_domino_trigger_gate.py": "533d11f22e084198030b6ae9ce3048a15bd00cd32a9a35163eab177ed26c5f83",
+      "tests/test_domino_ui.py": "29429ac37ff75f57759c92c53d5ea9135ed5a7e2bec89e34625182ec79c111c7",
+      "tools/analyze_domino_selection_timing_capture_v2.py": "35f0d075405c19e02bdd72e0877c3f0f605d94804d6506c6f83d38773fed6cad",
+      "tools/audit_domino_parity2.py": "d4a06ea3d116d3414ef8c2c2697fed908d8f1afe008a8c5c406072dbb688bedd",
+      "tools/audit_domino_parity8.py": "2bff7c054124fbe778646897738c2c41c5bab399e9bea0916494c32f030b1d45",
+      "tools/benchmark_domino_parity.py": "d77e6438f6b099f40820c11008ef3a846f89bfcac2046b9a195656043316ec2f",
+      "tools/build_domino_extended.py": "b74a23c86ca5cac01be32f79a31950bedb68b67556c1c61f9c8612a6edb5e619",
+      "tools/build_domino_parity.py": "d65c5a9ad3ec4a24a029458cea162f323905317f2ec938168f83d611e9954ec2",
+      "tools/build_domino_parity2.py": "5d8ecf2679167c38fd35424669c48dbdfca521f32d71a4679b5e521227f17230",
+      "tools/build_domino_parity5.py": "bae13b2548dd07ea1fccbabbc3a086eeb89971e08608c83b675d51483358c972",
+      "tools/build_domino_parity6.py": "6c10d0562ea0396541a48cef77df8fb51cc97ba85a2c1ff3ffc2f1e18247b0a8",
+      "tools/build_domino_parity7.py": "61a89d5efaeccb4462c4d65af775d95d3f6d560fe85c542f40dab2d70609844e",
+      "tools/build_domino_parity8.py": "f170b2f38b3569c14eb8626d097b39f411a1dc61871a85deb4c220345437b90f",
+      "tools/domino_legato_space.py": "261b77fd90e5a2c0628457130ab91cf0b2874b7767c261b65d845ed02a3d704b",
+      "tools/domino_repeat_reference.py": "89c1919a81caf67b53096f7f357e16fa176de19cb67d8c8f384f68da525566c1",
+      "tools/domino_start_clock_playback.py": "0c36d3a2a1c342f42c09db229ce6d504dbfddefb110c78837baaca61f4c8f423",
+      "tools/domino_start_clock_reference.py": "c979a101ac6ff70f496d08e54f34e7a9e9b8efc1f01748cd7cbaf29db0a7a3f1",
+      "tools/domino_start_clock_ui.py": "cd9adb107d79c8bb885de3161f0f59c70f9f93003576c20e8373d5da14ca55d3",
+      "tools/domino_start_tempo_reference.py": "2b670df6755e19bd4b893646507d9b933f33293e3d4c7d0654bbf7b2dc4c76c6",
+      "tools/firmware_machine.py": "9ee37c7c01939f0186603832fcc49fed0715a84ff4765bd8aaa79c81845b0836",
+      "tools/investigate_domino_batch_b.py": "4fc6672cd5022c0b83fb879c9b5c4b72d0b3b0dbbe6c215ca6fb4a4a4d557708",
+      "tools/probe_domino_first_play.py": "ccd7a0f80a169864396644d30490c369298cefa97813496ac4ffacf0a087fa45",
+      "tools/probe_domino_selection_timing_batch.py": "57d736427123db906704956e0ea661fbc333f0c4c895624c5972d9e746cfa5af",
+      "tools/probe_domino_start_clock.py": "d2321621c61bfbbba8c9b377f5c0d098afc11acedd98b96880c0d9f2d60cc6b4",
+      "tools/probe_domino_start_tempo_burst.py": "27cb263fe32de425426a38f51dfb187420c673218d4dc336d2521837838dda6a",
+      "tools/probe_domino_ui_retention.py": "2bf66132d58f83807c1e7c98d49644337123e4a77230f59543a5b5942818c19d",
+      "tools/probe_playback_transitions.py": "23fdf6dfd52bd42ece25af123dff844969d262403b7d99a3a59fce5d88deca83",
+      "tools/review_domino_reference.py": "a0e36468249928da929a94f3120933c08c7c8d772dba7b6e805c32f0b5b26299",
+      "tools/thumb_link.py": "d5b383e070e24dd99aa80dbb488064bb227f5654731b8f6911b8831ee8faff9f",
+      "tools/build_custom18.py": "3e1cf5732c3be5e2acf209eafeb95ae67a1983d94c18717ed79facb73fc89e1d",
+      "tools/build_custom_release.py": "ed289f369f864b9aaec890f7cae3fdb50265bde7c1c930e1134a69de1b8f9cf5",
+      "tools/oxi_syx.py": "1ac0217ee0523bc040513e4d8308e9479faca54abb10601143c58f427b1d2aef",
+      "tests/test_custom_release.py": "f125fdd6dddefde45ec675291aca0d098d8dbfa6725ca5e63e59e69fc4a2dc7c"
+    },
+    "assembly_sha256": "be31f796f1e30ad3d2ea234ef3c31f4008ccb2d49e9ad37159b32aa59ca86e14",
+    "validation": "analysis/custom19-validation.json",
+    "hardware_verified": false
+  },
+  "changed_bytes_from_custom19": 1931,
+  "permitted_allocation_regions": [
+    [
+      "0x800f800",
+      "0x800f810"
+    ],
+    [
+      "0x80190ca",
+      "0x80190ce"
+    ],
+    [
+      "0x80190f6",
+      "0x80190fa"
+    ],
+    [
+      "0x80190fe",
+      "0x8019106"
+    ],
+    [
+      "0x8019250",
+      "0x8019254"
+    ],
+    [
+      "0x801927a",
+      "0x8019282"
+    ],
+    [
+      "0x8019338",
+      "0x801933c"
+    ],
+    [
+      "0x801936e",
+      "0x8019376"
+    ],
+    [
+      "0x8019492",
+      "0x801949a"
+    ],
+    [
+      "0x8019714",
+      "0x8019720"
+    ],
+    [
+      "0x801988c",
+      "0x8019898"
+    ],
+    [
+      "0x8019e2c",
+      "0x8019f68"
+    ],
+    [
+      "0x8054a4a",
+      "0x8054a4c"
+    ],
+    [
+      "0x80196ca",
+      "0x801976a"
+    ],
+    [
+      "0x801981a",
+      "0x8019834"
+    ],
+    [
+      "0x8019864",
+      "0x80198e0"
+    ],
+    [
+      "0x8019c1c",
+      "0x8019d54"
+    ],
+    [
+      "0x8019092",
+      "0x801913c"
+    ],
+    [
+      "0x8019222",
+      "0x80192b2"
+    ],
+    [
+      "0x80193c2",
+      "0x8019426"
+    ],
+    [
+      "0x80194aa",
+      "0x80194d6"
+    ],
+    [
+      "0x801a458",
+      "0x801a5c8"
+    ],
+    [
+      "0x801aa14",
+      "0x801aa9e"
+    ],
+    [
+      "0x8019850",
+      "0x8019858"
+    ],
+    [
+      "0x8019bec",
+      "0x8019bf0"
+    ],
+    [
+      "0x8019314",
+      "0x8019318"
+    ],
+    [
+      "0x8019320",
+      "0x8019324"
+    ],
+    [
+      "0x8019554",
+      "0x8019558"
+    ],
+    [
+      "0x8018fcc",
+      "0x8018fd0"
+    ],
+    [
+      "0x8038ee4",
+      "0x8038ee8"
+    ],
+    [
+      "0x8016488",
+      "0x801648c"
+    ],
+    [
+      "0x8019e2c",
+      "0x8019e30"
+    ],
+    [
+      "0x801936e",
+      "0x8019372"
+    ],
+    [
+      "0x8019492",
+      "0x8019496"
+    ],
+    [
+      "0x80196ce",
+      "0x801976a"
+    ],
+    [
+      "0x801981e",
+      "0x8019834"
+    ],
+    [
+      "0x8019864",
+      "0x80198e0"
+    ],
+    [
+      "0x8019c1c",
+      "0x8019d54"
+    ],
+    [
+      "0x8019096",
+      "0x801913c"
+    ],
+    [
+      "0x8019226",
+      "0x80192b2"
+    ],
+    [
+      "0x80193c2",
+      "0x8019426"
+    ],
+    [
+      "0x80194aa",
+      "0x80194d6"
+    ],
+    [
+      "0x801a45c",
+      "0x801a5c8"
+    ],
+    [
+      "0x801aa18",
+      "0x801aa9e"
+    ],
+    [
+      "0x8019850",
+      "0x8019858"
+    ],
+    [
+      "0x8019bec",
+      "0x8019bf0"
+    ],
+    [
+      "0x8019314",
+      "0x8019318"
+    ],
+    [
+      "0x8019320",
+      "0x8019324"
+    ],
+    [
+      "0x8031741",
+      "0x8031742"
+    ],
+    [
+      "0x8031862",
+      "0x8031864"
+    ],
+    [
+      "0x8034067",
+      "0x803406a"
+    ],
+    [
+      "0x803439c",
+      "0x80343a0"
+    ],
+    [
+      "0x8034552",
+      "0x8034554"
+    ],
+    [
+      "0x8034aa4",
+      "0x8034aa8"
+    ],
+    [
+      "0x8034fb0",
+      "0x8034fb2"
+    ],
+    [
+      "0x80354c2",
+      "0x80354c4"
+    ],
+    [
+      "0x8035b2e",
+      "0x8035b32"
+    ],
+    [
+      "0x8035b9a",
+      "0x8035b9c"
+    ],
+    [
+      "0x8035c61",
+      "0x8035c62"
+    ],
+    [
+      "0x8039f6c",
+      "0x8039f70"
+    ],
+    [
+      "0x803ce0a",
+      "0x803ce0c"
+    ],
+    [
+      "0x803d1b4",
+      "0x803d1b6"
+    ],
+    [
+      "0x803d57a",
+      "0x803d57c"
+    ],
+    [
+      "0x803d9f2",
+      "0x803d9f4"
+    ],
+    [
+      "0x803db30",
+      "0x803db34"
+    ],
+    [
+      "0x804975d",
+      "0x804975e"
+    ],
+    [
+      "0x804a0b5",
+      "0x804a0b6"
+    ],
+    [
+      "0x807839a",
+      "0x807839c"
+    ],
+    [
+      "0x801648c",
+      "0x8016494"
+    ],
+    [
+      "0x8019e30",
+      "0x8019f68"
+    ]
+  ],
+  "allocation_sections": [
+    {
+      "address": 134309004,
+      "data": 8,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_assignment_original"
+    },
+    {
+      "address": 134320280,
+      "data": 164,
+      "object": "voice_sorted.c",
+      "section": ".text.sorted_gates"
+    },
+    {
+      "address": 134320680,
+      "data": 104,
+      "object": "voice_sorted.c",
+      "section": ".text.voice_sorted_setting"
+    },
+    {
+      "address": 134320784,
+      "data": 32,
+      "object": "voice_slots.c",
+      "section": ".text.front"
+    },
+    {
+      "address": 134321090,
+      "data": 32,
+      "object": "unison_release.S",
+      "section": ".text.unison_gate_fallback"
+    },
+    {
+      "address": 134321122,
+      "data": 32,
+      "object": "voice_slot_bridges_4.S",
+      "section": ".text.voice_cv_release"
+    },
+    {
+      "address": 134321154,
+      "data": 20,
+      "object": "voice_slot_bridges_3.S",
+      "section": ".text.voice_gate_release"
+    },
+    {
+      "address": 134321174,
+      "data": 16,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_reset_all"
+    },
+    {
+      "address": 134321322,
+      "data": 26,
+      "object": "voice_slot_bridges_6.S",
+      "section": ".text.voice_reset_startup_bridge"
+    },
+    {
+      "address": 134321348,
+      "data": 18,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_load_mode"
+    },
+    {
+      "address": 134321870,
+      "data": 86,
+      "object": "voice_slots.c",
+      "section": ".text.voice_release"
+    },
+    {
+      "address": 134321956,
+      "data": 68,
+      "object": "voice_sorted_bridges.S",
+      "section": ".text.voice_sorted_on_bridge"
+    },
+    {
+      "address": 134322206,
+      "data": 22,
+      "object": "unison_release.S",
+      "section": ".text.unison_cv_fallback"
+    },
+    {
+      "address": 134322256,
+      "data": 5,
+      "object": "voice_sorted.c",
+      "section": ".rodata.sort_name"
+    },
+    {
+      "address": 134322276,
+      "data": 124,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_cleanup_assignment"
+    },
+    {
+      "address": 134323228,
+      "data": 232,
+      "object": "voice_sorted.c",
+      "section": ".text.voice_sorted_event"
+    },
+    {
+      "address": 134323460,
+      "data": 64,
+      "object": "voice_sorted_bridges.S",
+      "section": ".text.voice_sorted_off_bridge"
+    },
+    {
+      "address": 134323524,
+      "data": 16,
+      "object": "voice_sorted.c",
+      "section": ".rodata.choices"
+    },
+    {
+      "address": 134323760,
+      "data": 152,
+      "object": "voice_slots.c",
+      "section": ".text.voice_acquire"
+    },
+    {
+      "address": 134323912,
+      "data": 124,
+      "object": "custom21_capacity.S",
+      "section": ".text.voice_capacity"
+    },
+    {
+      "address": 134324036,
+      "data": 36,
+      "object": "voice_slot_bridges_2.S",
+      "section": ".text.voice_cv_acquire"
+    },
+    {
+      "address": 134325340,
+      "data": 140,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_assignment"
+    },
+    {
+      "address": 134325480,
+      "data": 84,
+      "object": "voice_sorted.c",
+      "section": ".text.voice_sorted_stop"
+    },
+    {
+      "address": 134325564,
+      "data": 56,
+      "object": "voice_slot_bridges_1.S",
+      "section": ".text.voice_gate_acquire"
+    },
+    {
+      "address": 134325620,
+      "data": 44,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_reset_sequence"
+    },
+    {
+      "address": 134325664,
+      "data": 40,
+      "object": "unison_release.S",
+      "section": ".text.unison_active_note"
+    },
+    {
+      "address": 134326808,
+      "data": 104,
+      "object": "voice_sorted.c",
+      "section": ".text.sorted_emit"
+    },
+    {
+      "address": 134326912,
+      "data": 30,
+      "object": "voice_sorted.c",
+      "section": ".text.copy_note"
+    }
+  ],
+  "capacity_compaction": {
+    "range": [
+      "0x8019e2c",
+      "0x8019f68"
+    ],
+    "original_bytes": 316,
+    "original_sha256": "1995a92b857d3fa98c73054a224ca97849a318bd0a8439223456b8c4ea1ef8b7",
+    "replacement_bytes": 208,
+    "recovered_bytes": 108,
+    "current_entry": "0x8019e2c",
+    "current_body": "0x8019ec8",
+    "placement": "Equivalent compact Thumb implementation, globally packed allocation helpers"
+  },
+  "unison_repair": {
+    "assembly_unchanged_from_Unison1": true,
+    "helper_bytes": 94,
+    "scope": "CV-02 stale fallback, CV-03 foreign ownership, CV-04 active-slot accounting; existing onset priorities retained",
+    "intermediate_accounting_reference": [
+      {
+        "fragment": 1,
+        "address": "0x8019250",
+        "expected": "02f07f02",
+        "replacement": "4af0800a"
+      },
+      {
+        "fragment": 2,
+        "address": "0x80190ca",
+        "expected": "03f07f03",
+        "replacement": "4bf0800b"
+      },
+      {
+        "fragment": 3,
+        "address": "0x801927a",
+        "expected": "fa540cf110024244",
+        "replacement": "803afa5407f11002"
+      },
+      {
+        "fragment": 4,
+        "address": "0x80190f6",
+        "expected": "dff828c2",
+        "replacement": "803b00bf"
+      },
+      {
+        "fragment": 5,
+        "address": "0x80190fe",
+        "expected": "0af110013144e244",
+        "replacement": "0cf110010cf1080a"
+      },
+      {
+        "fragment": 6,
+        "address": "0x801988c",
+        "expected": "94f911508d4201da01356574",
+        "replacement": "e556002d02d4657c01356574"
+      },
+      {
+        "fragment": 7,
+        "address": "0x8019714",
+        "expected": "93f91120aa4201da01325a74",
+        "replacement": "1a56002a02d45a7c01325a74"
+      }
+    ],
+    "current_accounting": "Shared voice_acquire and voice_release helpers; active slots counted once"
+  },
+  "allocation_hardware_verified": false,
+  "sorted_voice_option": true,
+  "compaction_blocks": [
+    [
+      "0x80196ca",
+      "0x801976a",
+      "864086fde851e021f633b591a576cae42736309acc4cea8040646957382ef610",
+      "voice_gate_acquire"
+    ],
+    [
+      "0x801981a",
+      "0x8019834",
+      "369979125b34edf3c80ffe8ac6b23ee7ec8273e9d50b985eb1df0072fd6e0c94",
+      "voice_cv_acquire"
+    ],
+    [
+      "0x8019864",
+      "0x80198e0",
+      "889b390ad3173455ee569f2db707dc0df6e3eb3aac0c46d2d422a1512c30babf",
+      null
+    ],
+    [
+      "0x8019c1c",
+      "0x8019d54",
+      "2906d552f00b1b516d2e6730325351a841b4a85e8862c723beae1eaee485ee5e",
+      null
+    ],
+    [
+      "0x8019092",
+      "0x801913c",
+      "433a0192a115dae2552219ed8bcc56b14ca1abf99156eeebfd9e7070143fb65f",
+      "voice_gate_release"
+    ],
+    [
+      "0x8019222",
+      "0x80192b2",
+      "1564bf9d21f2874b87fe0f64e654962d89f5ee7bb8f43bdc114520c76deca3da",
+      "voice_cv_release"
+    ],
+    [
+      "0x80193c2",
+      "0x8019426",
+      "4e11596cd82a960f02404b23ada5a284eee936aadd1299a5e1130841aa70a81f",
+      null
+    ],
+    [
+      "0x80194aa",
+      "0x80194d6",
+      "45b7f814aa8083808c6406136a0f5284ecb4b2080175c6403669cf7f65d1a948",
+      null
+    ],
+    [
+      "0x801a458",
+      "0x801a5c8",
+      "2afdd636fd64874247264de754772d606116cc2c0c85776f2d60dba3573d6251",
+      "voice_cleanup_assignment"
+    ],
+    [
+      "0x801aa14",
+      "0x801aa9e",
+      "ee114366f81f69b98065d399f87d02960430808ff5a24197f45ff982c6cefa54",
+      "voice_reset_startup_bridge"
+    ],
+    [
+      "0x8019850",
+      "0x8019858",
+      "572c6625384d982492adf1534b2a34ae711f27e7cbde508da0bea5262235e734",
+      null
+    ],
+    [
+      "0x8019bec",
+      "0x8019bf0",
+      "9607569ae793a09c7a2f5ec9028feaba66b2df91f71c432e5efc6a33b0189dd8",
+      null
+    ],
+    [
+      "0x8019314",
+      "0x8019318",
+      "9607569ae793a09c7a2f5ec9028feaba66b2df91f71c432e5efc6a33b0189dd8",
+      null
+    ],
+    [
+      "0x8019320",
+      "0x8019324",
+      "3a059228a56f001b37c70d1e6f9791fa82ab2675ffdcbc5692c85b95555ec312",
+      null
+    ]
+  ],
+  "sorted_voice_contract": {
+    "label": "SORT",
+    "value": 3,
+    "modes": [
+      "Poly",
+      "Chord"
+    ],
+    "ordering": "Lowest held pitch is Voice 1; subsequent voices ascend by pitch",
+    "held_pitch_limit": 8,
+    "overflow": "Keep the eight lowest pitches; displaced higher pitches are forgotten",
+    "duplicate_note_policy": "Repeated attack updates the existing pitch; first release releases it",
+    "restoration": "Higher held pitches return when a lower pitch is released",
+    "attributes": "Each retained note keeps its velocity, gate length and glide when reassigned",
+    "unused_ranks": "CV releases and gate closes; ALL stays active while a note is held",
+    "velocity_ALL_gate": "Uses the lowest held note's velocity",
+    "setting_transition": "Entering or leaving SORT stops all four sequencers and resets allocator records",
+    "assignment_changes": "Changed owners release the affected physical CV/Gate outputs",
+    "RAM": "Reuses the two existing allocator records per sequencer; no new allocation"
+  },
+  "installed": false,
+  "hardware_verified": false,
+  "changed_bytes_from_custom20": 1445,
+  "permitted_custom21_regions": [
+    [
+      "0x800f800",
+      "0x800f810"
+    ],
+    [
+      "0x8016488",
+      "0x8016494"
+    ],
+    [
+      "0x8018fcc",
+      "0x8018fd0"
+    ],
+    [
+      "0x8019092",
+      "0x801913c"
+    ],
+    [
+      "0x8019222",
+      "0x80192b2"
+    ],
+    [
+      "0x8019314",
+      "0x8019318"
+    ],
+    [
+      "0x8019320",
+      "0x8019324"
+    ],
+    [
+      "0x801936e",
+      "0x8019372"
+    ],
+    [
+      "0x80193c2",
+      "0x8019426"
+    ],
+    [
+      "0x8019492",
+      "0x8019496"
+    ],
+    [
+      "0x80194aa",
+      "0x80194d6"
+    ],
+    [
+      "0x8019554",
+      "0x8019558"
+    ],
+    [
+      "0x80196ca",
+      "0x801976a"
+    ],
+    [
+      "0x801981a",
+      "0x8019834"
+    ],
+    [
+      "0x8019850",
+      "0x8019858"
+    ],
+    [
+      "0x8019864",
+      "0x80198e0"
+    ],
+    [
+      "0x8019bec",
+      "0x8019bf0"
+    ],
+    [
+      "0x8019c1c",
+      "0x8019d54"
+    ],
+    [
+      "0x8019e2c",
+      "0x8019f6c"
+    ],
+    [
+      "0x801a458",
+      "0x801a5c8"
+    ],
+    [
+      "0x801aa14",
+      "0x801aa9e"
+    ],
+    [
+      "0x8031741",
+      "0x8031742"
+    ],
+    [
+      "0x8031862",
+      "0x8031864"
+    ],
+    [
+      "0x8034067",
+      "0x803406a"
+    ],
+    [
+      "0x803439c",
+      "0x80343a0"
+    ],
+    [
+      "0x8034552",
+      "0x8034554"
+    ],
+    [
+      "0x8034760",
+      "0x8034764"
+    ],
+    [
+      "0x8034aa4",
+      "0x8034aa8"
+    ],
+    [
+      "0x8034fb0",
+      "0x8034fb2"
+    ],
+    [
+      "0x80354c2",
+      "0x80354c4"
+    ],
+    [
+      "0x8035b2e",
+      "0x8035b32"
+    ],
+    [
+      "0x8035b9a",
+      "0x8035b9c"
+    ],
+    [
+      "0x8035c61",
+      "0x8035c62"
+    ],
+    [
+      "0x8038ee4",
+      "0x8038ee8"
+    ],
+    [
+      "0x8039f6c",
+      "0x8039f70"
+    ],
+    [
+      "0x803ce0a",
+      "0x803ce0c"
+    ],
+    [
+      "0x803d1b4",
+      "0x803d1b6"
+    ],
+    [
+      "0x803d57a",
+      "0x803d57c"
+    ],
+    [
+      "0x803d9f2",
+      "0x803d9f4"
+    ],
+    [
+      "0x803db30",
+      "0x803db34"
+    ],
+    [
+      "0x804975d",
+      "0x804975e"
+    ],
+    [
+      "0x804a0b5",
+      "0x804a0b6"
+    ],
+    [
+      "0x8054a4a",
+      "0x8054a4b"
+    ],
+    [
+      "0x807839a",
+      "0x807839c"
+    ]
+  ],
+  "transition_hooks": [
+    {
+      "address": "0x8019f68",
+      "symbol": "custom21_assignment",
+      "expected": "2de9f04f"
+    },
+    {
+      "address": "0x8034760",
+      "symbol": "custom21_load_mode",
+      "expected": "d6f84434"
+    }
+  ],
+  "transition_repairs": {
+    "CV05": "The native assignment UI snapshots owners and gate type/polarity, then releases each changed physical output without consulting its replaced owner",
+    "disconnected_velocity_gate": "Normalize the disconnected port's idle polarity so a former threshold of 1 cannot reopen it in the output worker",
+    "mode_load": "Clear the shared buffer's stale Domino repeat mask during a validated load from another mode, before common formatting or nested Stop can treat it as owned notes",
+    "old_Domino_code": "All linked section addresses and bytes retained; one guarded four-byte native prefix-load instruction gains a bridge",
+    "new_stack_frame_bytes": 56,
+    "new_persistent_RAM_bytes": 0,
+    "compaction": "Capacity, assignment initialization and startup reset retain their prior RAM and ABI contracts"
+  }
+}

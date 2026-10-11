@@ -1,0 +1,322 @@
+{
+  "successful": true,
+  "release": "6.0.8-custom.21",
+  "built_at_utc": "2026-10-11T15:44:25.841835+00:00",
+  "official_syx_sha256": "d02247daecdb1f81f7459f57bac6508da104afc367bc61aa3851d1fb187ea9ef",
+  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
+  "clean_intermediates": true,
+  "firmware_build_inputs": [
+    "official MkI 6.0.8 SysEx"
+  ],
+  "published_release_used_as_build_input": false,
+  "stages": [
+    {
+      "stage": "domino_cv_r7",
+      "syx_sha256": "761314b1c34ccc48b6ac55cb2628d0527f64b089a2a3dae373cab53d6a4247e2",
+      "image_sha256": "54f04a3b2999e24694775251e9c588f4515fc4e7a5711e9a568420311eb829bc"
+    },
+    {
+      "stage": "domino_cv_r11",
+      "syx_sha256": "3e291241ab5d1aa4914a8240e0021054e998a10eaedd64d54cebb15750b3d2c2",
+      "image_sha256": "d05aba23d33b855135a9552603a26101b19ddc00fb1b49fc7be8fbb728cf9882"
+    },
+    {
+      "stage": "custom_12",
+      "syx_sha256": "f5d683ec74b26289f458a3be8f88efc9b3bbd103b59cfc99d80db778d84c321f",
+      "image_sha256": "2fbc141e40b2a7131015c321142efc4f6d1a48ac933066b5005173355c4505f6"
+    },
+    {
+      "stage": "domino_parity_8",
+      "syx_sha256": "5adb26394e5401896e24cac2150cd8adaefc3ba5e40e29981f21bd55d8692454",
+      "image_sha256": "39a60d1bfff091cf9a5aad16597df24c5f368034f346badb3e9f776b46a060d2"
+    },
+    {
+      "stage": "custom_18",
+      "syx_sha256": "1f07e5b3802df5cf32a7beccd7f66011fd96941e51620c248e917154bc0394b1",
+      "image_sha256": "e2234053fef30fda00e3f54a8c660b7ddc907320a6f8717d41111c27665fca31"
+    },
+    {
+      "stage": "custom_19",
+      "syx_sha256": "f2a90600918ddf24865c1450a6e4b42b4fc76b9c8056913baee20f43310015d5",
+      "image_sha256": "ec0d2a63fba4dfa8d3b17450b9357f348b20dfbc338169cb54bc5a07ba409cb5"
+    },
+    {
+      "stage": "custom_20",
+      "syx_sha256": "ddbc1d19efb303b2d193748d880a9378a9485a5bebc417b2010568eeacecf0d5",
+      "image_sha256": "086c9533dc3352af7c29c931d1876850e0058e72467a80a26408bd9dab6e4a3e"
+    },
+    {
+      "stage": "custom_21",
+      "syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+      "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90"
+    }
+  ],
+  "sources": {
+    "patch/code_space_copy_probe.S": "e4a8887d292010a09f5473f96f131a6fbfa21fa0ebfef01f5ff29691a628c2e9",
+    "patch/custom21_capacity.S": "665f80a450d7561f01b893b0e0ebd4238afd3d0541d8afd54be21f8d170e3e8e",
+    "patch/custom21_reset.S": "a1bd0f7e62043e4806c9550e5048bb5c338cf6749baccc62ce74b80515788e7c",
+    "patch/custom21_transitions.S": "0f95d81449c3b2906d2890a237e3256b4056dc860589df2c7e97f9bfd3385a66",
+    "patch/domino_cv.S": "0958ea28f3ed15a0e758aad0cf53e6475dc52ee9106bfc937a06b5d1d7d433c7",
+    "patch/domino_cv_r2.S": "71a1dd9a78c24935b7c118b4571d6ba8abe083fd6b2f00fb202cb0e9d7629adf",
+    "patch/domino_cv_r3.S": "57d21c95568be2c71db759e6590d70a52642845a3e90eae7755fdf9b4c11bd9b",
+    "patch/domino_cv_r4.S": "c6cf199d19c78db08190121b1a6097da9bc53efba12169d865eb0276bd998b9b",
+    "patch/domino_cv_r5.S": "1c18778075a8062a2cd639dc52df05607d3d10e3dd95c0746b963470669e544d",
+    "patch/domino_cv_r6.S": "9f85bbfa0ac6bc0abe9c3a12ec8232ac921bd4a8c6db79327ba00a9bdc966102",
+    "patch/domino_cv_r7.S": "132d39108e3aebeb8b540c6fa509b83e8d7de41ca744c730faf3a5075b0085b2",
+    "patch/domino_extended.c": "42fe166f79a9212782494fd182f587e5c65b23a936f08809fd1ec9cf35abefab",
+    "patch/domino_extended.h": "707d3d227e890bf2ea4c4bfe312d401dbba90a8267ca32937028a909ec08eec5",
+    "patch/domino_extended_edit.c": "5f9e580ea5113577b44a4f6ec88ef8d2accff5b86d409e69f85e781808b8bcfe",
+    "patch/domino_extended_edit_hooks.S": "310d6b1f3c08f008a33822fd2c2dffbd1da9b0360dbb9465bab9cbb2db4f9082",
+    "patch/domino_extended_emitter.c": "ea90b09f77110a7e2b85151151ab4d5dc07afa41a5fdab8aa91a3da239b583a9",
+    "patch/domino_extended_emitter_hooks.S": "5a186b62fa6fbe1406b3a80bc1d59519d60dbc9315f596fbc6f4c04084089a19",
+    "patch/domino_extended_format.c": "7aea2970ab2ddd6191cad29fbbd738edf218ac4c9ecaf741f39ebb6532d19f71",
+    "patch/domino_extended_hooks.S": "511b48ad25a6680bcc521db7f028301ea460c25298f1e7e2b86e7a1623814331",
+    "patch/domino_extended_playback.c": "5ed7d9776fafde22f2709a552d33253e8cfe2314aee5636a91d4f7d783f517e9",
+    "patch/domino_extended_repeat.c": "b0dc7e636e8f5815e542ac52caea8eee781a41cd26010bbf8d830decbbb91bd5",
+    "patch/domino_extended_scheduler.c": "8c18e27a0f4422fb737d7c36141993bffedc68a4dd321a063a9907f149e1bf1b",
+    "patch/domino_extended_storage.c": "2e30bca57cd68ed3bea98b416d0f357a77bcfe66c973f4f418ee149366bb2fba",
+    "patch/domino_extended_ui.c": "2ddd924c3cddf984021480f2f0cf000e4c842de6a9125e42e9f571151c6f00b7",
+    "patch/domino_extended_ui_r10.c": "f69a7d538b57cb98a957783c1708e08b70cc5129ac1bad6f784fd7d2928099f7",
+    "patch/domino_extended_ui_r8.c": "c1a73707d948d959d8b9e8ec9256c01d4437d804d4f79b0dbc5ba37640d6a2d9",
+    "patch/domino_extended_ui_r9.c": "dde4fa0d60aacbf8f7e18dcc34a4cc20fc7738ff8192872c90c3272f665eb6fe",
+    "patch/domino_firmware_calls.h": "571f8fca146f9029180c1456ee635f607ce4cc073f2d0ab73ab2385c0328ed49",
+    "patch/domino_gate_selection.S": "be31f796f1e30ad3d2ea234ef3c31f4008ccb2d49e9ad37159b32aa59ca86e14",
+    "patch/domino_legato.c": "0108eabbf579b32ff755de4175dc35ac91becb8a38c650377a9940d2b26504c6",
+    "patch/domino_parity_copy.S": "81e0cb54cbf0564f5c223a165bea1c4b8620fcb520168b74a91fa37dc861dfb4",
+    "patch/unison_accounting.S": "88b24d103251f108aa5a279fad670a0f5a72b7d658b7433fc65d0b4d13408f65",
+    "patch/unison_release.S": "734fc5fa83058abf83f099e59418d84b99dce21f83f7bc3da065351a00373486",
+    "patch/voice_capacity.c": "6b175f6c4b30ee4f610923df4cc8d26d866e0ee32944537d0fb4edf40e992e1d",
+    "patch/voice_reset.c": "4fff6f9f87e32e2c5a20833716880573cc444f0f02529d1925806ea1f3319c0f",
+    "patch/voice_slot_bridges.S": "22b45195a7264a4a7d66b13bdc28b34875c2d26a4307a20f546713d1eb0af3fa",
+    "patch/voice_slots.c": "6750f699088e9745c8e2096de804c04520fd7dc02ed9e34e746c38db993705ee",
+    "patch/voice_sorted.c": "e2be2060c729c330034c95c50e3ff8463480fca41849f3c254d3c23bc671ebdc",
+    "patch/voice_sorted_bridges.S": "29081c41c9a2fff074067cc2c4e58da799c2677f477f2c30191e496c72654c19",
+    "provenance/custom-18-label-validation.json.gz": "0384aa1fb65fe4a5e6e49e88fc7c5e1ad4362a4fe918233a536ae0f0c9db59af",
+    "provenance/custom19-validation.json.gz": "770f177b2e07d89e66e667cd42fadab178b24ff293c4adf05b65339c9ee3cedd",
+    "provenance/custom20-validation.json.gz": "e4c04ff3044fd4f24b96b48d5fca39f5658e436bb55f3eb6c750149e7f91b6a5",
+    "provenance/domino-parity4-validation.json.gz": "bd81d1a889261641f2a10936f3ca83359188def836bb05ce38613ffdfeb968b1",
+    "provenance/domino-parity5-validation.json.gz": "6ef473785c30b32dbe58724c2d31faec492355880d6ba19d3c18c0071917b233",
+    "provenance/domino-parity6-validation.json.gz": "8bc57d302c1644f5aa3d6350741721f0bc1d27b9d02fbfb9efffa2b8a31d8b21",
+    "provenance/domino-parity7-validation.json.gz": "8b1fc2d690747d041053a6215f5750dc4e9ce19b583816b901d2c1b2907df43d",
+    "provenance/domino-parity8-validation.json.gz": "1042c1dfabd68230f8697282af316ebd9610c3471aa78d2883806c81c62293b8",
+    "provenance/domino-start-tempo-burst-validation.json.gz": "095610c0d4a7a88db91aaecebca832db0852f9bc8a63be829de3e9b18ee5cee1",
+    "provenance/live-midi-custom16-start-tempo-60-to-30-2026-10-07.jsonl.gz": "5b1bd71dab7dc3c0d27b67c1ca6853af14e7ba8182ae8514a3d3d12424d93e79",
+    "provenance/live-midi-custom16-start-tempo-60-to-30-clock-2026-10-07.json.gz": "148732c0efc694078ae3a21ada54a5b0f08ab2f037df6045b5b5c3e59e7d65e3",
+    "requirements.txt": "d49610e4c053e85751e46f17ae3a020a782e52bc33acebd98fa78b952e4af325",
+    "tests/test_allocation_repair.py": "3869b5da4c5d50526f7bbd3fcdae2f9098846dd63146162ebf3e243811a04040",
+    "tests/test_chord_scales.py": "0048eedb5fd834736a18c32a8f5a3de36ccd8186ac14fb334a8d5a8d830eb7b1",
+    "tests/test_custom20_mode_patterns.py": "1ec771a5baac2379a001421a78ea174093097083182d0c442f2351d86865ec16",
+    "tests/test_custom20_modes.py": "a4628dcf41fe41e85468322188e14164a303944b68642405dd246f344437aaa6",
+    "tests/test_custom21_transitions.py": "57f0f0b47f7c2c1d9cf747dfc06a87f5ca3152c68dd12e61f8124714798d1ec4",
+    "tests/test_custom_release.py": "f125fdd6dddefde45ec675291aca0d098d8dbfa6725ca5e63e59e69fc4a2dc7c",
+    "tests/test_domino_extended_core.py": "052505c1145c39ddb24eab1f2c63ccd728f3f82901d0e0dd074dab40646c4102",
+    "tests/test_domino_extended_edit.py": "cba79c39ad12ec3bdbe9a8e969495942bfef896f89fde80eba59366e45c65140",
+    "tests/test_domino_extended_emitter.py": "9dad2976a76c2efd02a852ea7132c4403796520b6f438578d77b5cafdbdf067e",
+    "tests/test_domino_extended_format.py": "c53f449995f3aea45a2bcc042f21bb7f86544f7fa170cd64aa6ae4faa585a11c",
+    "tests/test_domino_extended_playback.py": "8c593990a12cc1d599d8b7f8313df2c0b6d779aedfed7138258ccfca99582fc2",
+    "tests/test_domino_extended_regressions.py": "00440e75ed0d0776c0f2c29596821ab8eedfb667da78eda271d56691349e6ed6",
+    "tests/test_domino_extended_scheduler.py": "084c1fee57a8cbb72455cb08f38563eeaf802dd1afc6df80f077cb35d43000fb",
+    "tests/test_domino_extended_storage.py": "afa02f4bd19211d737fc6365528c52cdd0249aab50b7585e8c4bd2718311cd63",
+    "tests/test_domino_extended_ui.py": "e832f864b05c4af1ede73ad406b00a0e6165183f8690f3e5eb898415976f5a32",
+    "tests/test_domino_gate_selection.py": "802b6c0624838c7dd17704118e9b0d1bdef4643b83bbbcfb4eca3cd46a2fa4d6",
+    "tests/test_domino_harmonizer.py": "e7c37c23e1c285da9a22cd43f0acccc6deaf29305a910597343cf6164cddfc46",
+    "tests/test_domino_legato.py": "d5e9046ba80459e17e0f04b8f8a2486711dac08278c8c55abcaa1db4bcf4c836",
+    "tests/test_domino_live_keyboard.py": "f769f8804f81903c672f5dfe78ef077d04a14cce440292f7dd37bf89a25a9630",
+    "tests/test_domino_page_indicator.py": "2a79f337493c88c8bae9af96b8c91ac46372ef6082b96f916abd28f55bb00cd3",
+    "tests/test_domino_parity.py": "affa3fa7330ca882be95889f598f2c62c7052c2ec906a2ba0af491c99a874d30",
+    "tests/test_domino_parity_regressions.py": "40a34826f33dc1fc530967ae10bac8d86443db0b36c27354181a50806b6ef0cc",
+    "tests/test_domino_parity_ui.py": "781bf0220401d856264180bd67ab97013ba918898ff0bd7e30e2394cfadf8f7b",
+    "tests/test_domino_patch.py": "aa6340d7cf44148cd2c0925e100ec869a250ca32af2aa6561a371e7c9d08ca3a",
+    "tests/test_domino_reference_repairs.py": "2a3d99007bd2569c05e017df021da1d04de348dd42fbd4af625a09677967e334",
+    "tests/test_domino_start_clock.py": "9f56457b95036f8fc68f5c6938dcf1aef17912be0ba98a5a0018d2eca10ee02e",
+    "tests/test_domino_start_tempo.py": "5f978a99bc0e3a7d32ace57e6a6dcd52fca21c0a980da454eeaa99480f3c81d4",
+    "tests/test_domino_start_update.py": "e090e3fd4cf9b86d228bb7658acb5808f8e31440d5f19840f9bdf7c2cac97ea9",
+    "tests/test_domino_ties.py": "0ba065cb889106369ce7c25ed1e19e85a93f372fabf7a3b8b5e0cd9145575720",
+    "tests/test_domino_transpose.py": "cc10e72eadeae4b402ee773d73d6f693c1fcfff1ca923a7173cf67280eac42d4",
+    "tests/test_domino_transpose_repair.py": "d599bf9ef1f3f02641c06db3390cc36e1c404c403f3abf63b950a73818e30df6",
+    "tests/test_domino_trigger_contour.py": "c4428fe987f2ec4fb6d6fdff00cb3ba26a0b695d6f87ec044cfb97b546242703",
+    "tests/test_domino_trigger_gate.py": "533d11f22e084198030b6ae9ce3048a15bd00cd32a9a35163eab177ed26c5f83",
+    "tests/test_domino_ui.py": "29429ac37ff75f57759c92c53d5ea9135ed5a7e2bec89e34625182ec79c111c7",
+    "tests/test_domino_voice_mode.py": "3e1130733c1cf473f780bab71591358709081e27b16ed4799872a81635b0323e",
+    "tests/test_firmware_optimization.py": "93ba128a33c30b296264d4f0b1428a9a420eae5918e570e58d40d97f2d3f2e92",
+    "tests/test_oxi_remote_pattern.py": "5baa9f2714dfe97b60ef55477a5e7a14b02af723550605e509591b7588b2d6db",
+    "tests/test_playback_transitions.py": "112565392b8dfef479e68736b55d817888867b6254bda9b1714b5d8d03d83e17",
+    "tests/test_port_audit.py": "2251db9c7dd512848e4df8f54707982b45ab41650b173cec2a35a9ed0d7c6b62",
+    "tests/test_unison_candidate.py": "f05f50be1ae37106cddcd8543d986ee8b5aea942396c0247e5f6a699db29f68c",
+    "tests/test_unison_regressions.py": "b28b421ba4102d4e864634bc6a57ced9e21f333578c68f78dfc09149372fa4d6",
+    "tests/test_voice_allocation.py": "05d89624757a510ac7ea33d8fec5ede0aa2e0908abf942b6b7c3f71551475615",
+    "tests/test_voice_sorted.py": "a7f7c8b5942a6d1d54f436d86873f49869efb9e2c066f05231db45358b291e33",
+    "tools/analyze_domino_clock_capture.py": "e17c9101e796375daafcbad11d8c07720bf73e8b752e8e509c64b318ae181360",
+    "tools/analyze_domino_selection_timing_capture.py": "946470f12f61aa7603c6c18f06f8a1ade6546cfd4c4777d6034e78fc487a1224",
+    "tools/analyze_domino_selection_timing_capture_v2.py": "35f0d075405c19e02bdd72e0877c3f0f605d94804d6506c6f83d38773fed6cad",
+    "tools/analyze_domino_trigger_capture.py": "ce4e4a28d7b38ae5d46d487cddcc287af8d346e97611fac3cabb84a7546fa949",
+    "tools/audit_code_space.py": "f7345bae99143c6aa4c48aa1f8942b6224d3c9018edd8dc5be8b2341dce588d4",
+    "tools/audit_custom19.py": "9cd192cb808d5bf0c3576e099659f86243e7e1034bce365b0b260bf167180e6f",
+    "tools/audit_custom20.py": "02ca9a94f4a4d026d44e90ae6e15f24541d8d09a1e5f78df8b05c5528fcee1a7",
+    "tools/audit_custom21.py": "67ce62a7f866ff5632ba156913aa3ebca9a3163f52df77b4ae6f96e4fba24bdc",
+    "tools/audit_domino_parity2.py": "d4a06ea3d116d3414ef8c2c2697fed908d8f1afe008a8c5c406072dbb688bedd",
+    "tools/audit_domino_parity8.py": "2bff7c054124fbe778646897738c2c41c5bab399e9bea0916494c32f030b1d45",
+    "tools/audit_repository_qa.py": "3ea69de2bf318634b2d9152edd26644b8ce1bab0875acb841d8b639a5d283a41",
+    "tools/benchmark_custom20.py": "ecdd4d6e839fc0fc11c32e96aef69600e565a1d9e3efb85d67dd7a48c3531b49",
+    "tools/benchmark_custom21.py": "70cb831928d63c9dcea89932b2bddc180664a6dfca40cdae4fa7f9f651cee386",
+    "tools/benchmark_domino_parity.py": "d77e6438f6b099f40820c11008ef3a846f89bfcac2046b9a195656043316ec2f",
+    "tools/benchmark_firmware.py": "a33ac885e478d283af63fc6c57e186d3ccce22a3356d323ed6d76f1d0f384009",
+    "tools/benchmark_optimization.py": "633efefb020b7f7b9f5eb44679d25bb21cfcb8fe2528c51a20b03cd4dec0ac44",
+    "tools/build_allocation_repair.py": "b7a82cec24b12cd1e46a2e09d7b328ac6a5ab19dfd6a20188b8412215c6a582f",
+    "tools/build_custom14.py": "b1730be0e884e1c6370bf8ced08848f7f9b701d0b12068dc55b44b7f9df7208a",
+    "tools/build_custom15.py": "c3cdf67d57030fb41ebf96cc39868d29768c843fd4755fbe574c60965044d336",
+    "tools/build_custom16.py": "800950c3d1fb1681217a72e8082e7b7066bedeea1452146d3d6c32855b85e25c",
+    "tools/build_custom17.py": "14eccba3c606a03f1c54ec1cb1182494721aa8a88989d2788f51f0c0355a3451",
+    "tools/build_custom18.py": "3e1cf5732c3be5e2acf209eafeb95ae67a1983d94c18717ed79facb73fc89e1d",
+    "tools/build_custom19.py": "51a847de72ccb40019b1d2af563912fb8bd68fd404d3fb25199091b3ae8cf521",
+    "tools/build_custom20.py": "c68b43f72e13d585c1ec4783738d57337005e0d60df096df4a5f89bc68884d92",
+    "tools/build_custom21.py": "15363405705ea0f70341163d2d029b6119aef5e71f38145d44035b7a41832b48",
+    "tools/build_custom_release.py": "ed289f369f864b9aaec890f7cae3fdb50265bde7c1c930e1134a69de1b8f9cf5",
+    "tools/build_domino_extended.py": "b74a23c86ca5cac01be32f79a31950bedb68b67556c1c61f9c8612a6edb5e619",
+    "tools/build_domino_parity.py": "d65c5a9ad3ec4a24a029458cea162f323905317f2ec938168f83d611e9954ec2",
+    "tools/build_domino_parity2.py": "5d8ecf2679167c38fd35424669c48dbdfca521f32d71a4679b5e521227f17230",
+    "tools/build_domino_parity3.py": "0fdf6f9223a531cb43eef171245bd4fb49f872f2d6454936918c23a03dece1ab",
+    "tools/build_domino_parity4.py": "586b2dc2af1df2caffdf3f66db8578b92bbbea17f986fb3fc80dbea081654cdc",
+    "tools/build_domino_parity5.py": "bae13b2548dd07ea1fccbabbc3a086eeb89971e08608c83b675d51483358c972",
+    "tools/build_domino_parity6.py": "6c10d0562ea0396541a48cef77df8fb51cc97ba85a2c1ff3ffc2f1e18247b0a8",
+    "tools/build_domino_parity7.py": "61a89d5efaeccb4462c4d65af775d95d3f6d560fe85c542f40dab2d70609844e",
+    "tools/build_domino_parity8.py": "f170b2f38b3569c14eb8626d097b39f411a1dc61871a85deb4c220345437b90f",
+    "tools/build_domino_patch.py": "485a53353c6998eee849893cd9736844cdd6f5f64bb4f8b9c3a68182e673e479",
+    "tools/build_optimized_candidate.py": "ff197c5e88df6a75fd157ce71fcc0615e9f8e3518ce9a23902740cccdda1af24",
+    "tools/build_unison_candidate.py": "e9e9398e5c4808a7ec1acb3bed30079526efa8b00d487fb6d00c409d42ca53ee",
+    "tools/build_voice_sort.py": "e660cfe330f785ccf64daec0e5145f5ea3ac52246418b7abef9fb335b88a3676",
+    "tools/domino_legato_space.py": "261b77fd90e5a2c0628457130ab91cf0b2874b7767c261b65d845ed02a3d704b",
+    "tools/domino_repeat_reference.py": "89c1919a81caf67b53096f7f357e16fa176de19cb67d8c8f384f68da525566c1",
+    "tools/domino_start_clock_playback.py": "0c36d3a2a1c342f42c09db229ce6d504dbfddefb110c78837baaca61f4c8f423",
+    "tools/domino_start_clock_reference.py": "c979a101ac6ff70f496d08e54f34e7a9e9b8efc1f01748cd7cbaf29db0a7a3f1",
+    "tools/domino_start_clock_ui.py": "cd9adb107d79c8bb885de3161f0f59c70f9f93003576c20e8373d5da14ca55d3",
+    "tools/domino_start_tempo_reference.py": "2b670df6755e19bd4b893646507d9b933f33293e3d4c7d0654bbf7b2dc4c76c6",
+    "tools/emulate_domino.py": "05b452dc11d86fe90cb9ee8a2fc2610141cbbf50e55df48c8a7b64b839c4d96c",
+    "tools/emulate_voice_limits.py": "a7bc51957174b57a6fdc3d2aad63c2a10cab9a9928a5f23895b38c93398493d3",
+    "tools/firmware_machine.py": "9ee37c7c01939f0186603832fcc49fed0715a84ff4765bd8aaa79c81845b0836",
+    "tools/investigate_domino_batch_b.py": "4fc6672cd5022c0b83fb879c9b5c4b72d0b3b0dbbe6c215ca6fb4a4a4d557708",
+    "tools/native_mode_qa.py": "e54d1a6aed7cf89ebf028bb140f7b7544d25404006c2338e9425758266aa9d5d",
+    "tools/oxi_mode_patterns.py": "ddad07ee2f36702f67b62a39a349b03fcbe05122b2637748ff01ea71ea35fe1a",
+    "tools/oxi_remote_pattern.py": "afbfd2fef5ac7873b62581fe650570e45c846cd5a630d48aa89b2a90a244b83e",
+    "tools/oxi_syx.py": "1ac0217ee0523bc040513e4d8308e9479faca54abb10601143c58f427b1d2aef",
+    "tools/prepare_custom20_midi_qa.py": "b2260e2978c46bd8f80b12027747de8f8ca558b224eafebca75deef3b8d2b242",
+    "tools/probe_domino_extension_memory.py": "8059ae709e231ebf285a415fc215c9d2c4ea11455a518086f262940a5ab726ad",
+    "tools/probe_domino_first_play.py": "ccd7a0f80a169864396644d30490c369298cefa97813496ac4ffacf0a087fa45",
+    "tools/probe_domino_selection_timing_batch.py": "57d736427123db906704956e0ea661fbc333f0c4c895624c5972d9e746cfa5af",
+    "tools/probe_domino_start_clock.py": "d2321621c61bfbbba8c9b377f5c0d098afc11acedd98b96880c0d9f2d60cc6b4",
+    "tools/probe_domino_start_tempo_burst.py": "27cb263fe32de425426a38f51dfb187420c673218d4dc336d2521837838dda6a",
+    "tools/probe_domino_ui_retention.py": "2bf66132d58f83807c1e7c98d49644337123e4a77230f59543a5b5942818c19d",
+    "tools/probe_playback_transitions.py": "23fdf6dfd52bd42ece25af123dff844969d262403b7d99a3a59fce5d88deca83",
+    "tools/probe_unison_release.py": "eda20d5384f485f2f6c851c3d6b19d3f47c5dd9d367dfeaa8f63e19de91ec5e2",
+    "tools/review_domino_reference.py": "a0e36468249928da929a94f3120933c08c7c8d772dba7b6e805c32f0b5b26299",
+    "tools/review_domino_trigger_gate.py": "ce810f8265be22239eb777833ec5b055366f8164d7ff5c05c45cd98be9a736a3",
+    "tools/thumb_link.py": "d5b383e070e24dd99aa80dbb488064bb227f5654731b8f6911b8831ee8faff9f",
+    "tools/unison_acceptance.py": "6da56b628b7bd87966df0df3fb3580fe3e79f45ce23c489ce90d1023d04a5563",
+    "build-lock.json": "2bcd725f1d80d4c58b44170df79bcd93f50173361af2bdeefde51dab53ffe48f"
+  },
+  "build_script_sha256": "8befbf71c632bbeb9b1904642f2fd1badd185990ca3d933d6fb603b34213528d",
+  "python": "3.13.14",
+  "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+  "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "dependencies": {
+    "capstone": "5.0.9",
+    "unicorn": "2.1.4",
+    "pyelftools": "0.33"
+  },
+  "device_io": false,
+  "acceptance": {
+    "successful": true,
+    "tests_run": 122,
+    "resource_checks_passed": true,
+    "reference_mkii_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
+    "historical_test_fixture_stages": [
+      {
+        "stage": "domino_cv_r8",
+        "syx_sha256": "1be277d07d53e5eb657c2e899af7e43c7461715c647957fe22328220613cd0a6",
+        "image_sha256": "631b8b5887570f4dddcef16e1ecfb03706d203b86f9d4f48952c18fc486afcba"
+      },
+      {
+        "stage": "domino_cv_r9",
+        "syx_sha256": "7741e726e5500af878d30cab7746e9b634b03b32d11bd31bb8a258e4ac0ecdaf",
+        "image_sha256": "ae5ef60e03e4c7c5bc2d50efff8795020fa780b673fd25e0d365648c919d33f3"
+      },
+      {
+        "stage": "domino_cv_r10",
+        "syx_sha256": "c0134bd3d9e8f2c7c05345ac30c166d4b5ad91299460f94d6b4f6231ad43c25f",
+        "image_sha256": "07b0adaffb191e318ebe8d1f59540f8837c4de8515b85ab2e2958fdf1facf273"
+      },
+      {
+        "stage": "custom_11",
+        "syx_sha256": "316582529d1c91cb3202f1ca661b62544927f5a7a62bb203889eca2ff8a6ac05",
+        "image_sha256": "ead3482a4c77bc2d2d956b603c5d9c493a1469a818a3af0070ed0f7d14f8791c"
+      },
+      {
+        "stage": "opt_1",
+        "syx_sha256": "534c01278a2e7fa853e494069550a0cf813cd624227abb36425eba667199b6a6",
+        "image_sha256": "55ce778ddced49af178b6035be5392efe4f93fa79b125b7d70b94e88deb0582a"
+      },
+      {
+        "stage": "unison_1",
+        "syx_sha256": "013a7cfd5bc89e1bb26bcdcc45375e4674af6606193f27abdbe695e486516206",
+        "image_sha256": "5c91de8a1b189a3109b9f4b4f92ee012bcd08728ef733aa607d47d251bd8311f"
+      },
+      {
+        "stage": "domino_parity_1",
+        "syx_sha256": "3faf0db566b1bb2124f212a0087809890ca3905d3bf6c15be1f7cffa91bf3f36",
+        "image_sha256": "d7cedd8f5000070274f70c9dc36d4f361ae192b27f5f168ae8c373858e0d293b"
+      },
+      {
+        "stage": "domino_parity_2",
+        "syx_sha256": "50ba94ed82cfaefe8e4686f8d7e0a103862ee9760d8c349616ab2509314d8e19",
+        "image_sha256": "2b2716d9cd2ad9ae6799b863a57b16b78995d9b9cbed908f42d801d3ada6fad7"
+      },
+      {
+        "stage": "domino_parity_3",
+        "syx_sha256": "20c95ad7afc9000296b2165609f50eed59d507581b9d2370a7be447a974154d8",
+        "image_sha256": "ef215df484bf34ba13671e3a5f8604d01e8ca7ac07873d8fbb75c8bedb2c7c32"
+      },
+      {
+        "stage": "domino_parity_4",
+        "syx_sha256": "43f127ec96577307a789e2829cbe1035c20def9bc9eca00608393b61851978eb",
+        "image_sha256": "687733edd691c32e0a7ebc4896327a68d4e2f156bdc8d0e60c20e561693e073d"
+      },
+      {
+        "stage": "custom_14",
+        "syx_sha256": "f05a20e4652121fd75ed40853ffefd313a3162c5d112708c2ecbfb3681d8bfa2",
+        "image_sha256": "7c62c16051f2ec7a15cbf01be3a3637fd3bb2d13a3df85f2ac97ae4be663a951"
+      },
+      {
+        "stage": "domino_parity_5",
+        "syx_sha256": "17622837483bf826dbd58c2994791946bba8fbe46fddffa9441b7187be8eacb5",
+        "image_sha256": "b0a05d53a9c702b09cb6b994a70eb0e80131b8533eaa41e302eef0d5eaf3b51e"
+      },
+      {
+        "stage": "custom_15",
+        "syx_sha256": "4701da132f18566d1d3ef40bb979b743b674a42ee91aae1e5e518121bc3bde20",
+        "image_sha256": "19c9f9aa634ba95752275749fb22a995447a928389d7affecbe927a76854489a"
+      },
+      {
+        "stage": "domino_parity_6",
+        "syx_sha256": "4c71d32f0f31ffa4d3f92edba8bab04cb1061b513d56060deef72d33f232ddd9",
+        "image_sha256": "a149b9474f99a4384dcef07a1303785604cc5664bb6d352259c59ab201836a75"
+      },
+      {
+        "stage": "custom_16",
+        "syx_sha256": "28b65731d1cd86d43fedfb622dc51fb9e513c497225b5f1b680c1fde4f78e69d",
+        "image_sha256": "7e2d839fdf522dab52984cac1edded97b9509bf28073ab95e2c803802ca927ad"
+      },
+      {
+        "stage": "domino_parity_7",
+        "syx_sha256": "015b3648ee7ef48adf4327ce0bed29ab0e58b7020ecd4b4dced620ff85e58ec5",
+        "image_sha256": "64b7ce2bd639610195bd8a2eb9092bc14f5ef58c4b192ff941898463175e56d4"
+      },
+      {
+        "stage": "custom_17",
+        "syx_sha256": "1a84ada4affb84615bd128212db6941c521e84c05cda9398687c176546a09759",
+        "image_sha256": "6c1a3de25c7a52ff5bc0fe50383b4e763e132bdb9fa56f1282a1c82b7de9faea"
+      }
+    ],
+    "limits": "Bounded native execution; not physical CV calibration or full-device timing."
+  }
+}

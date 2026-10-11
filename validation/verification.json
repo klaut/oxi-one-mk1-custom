@@ -1,0 +1,83 @@
+{
+  "successful": true,
+  "verified_at_utc": "2026-10-11T15:59:17.363701+00:00",
+  "release": "6.0.8-custom.21",
+  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
+  "build_script_sha256": "8befbf71c632bbeb9b1904642f2fd1badd185990ca3d933d6fb603b34213528d",
+  "clean_build": {
+    "separate_source_only_copy": true,
+    "fresh_python_environment": true,
+    "previous_custom_firmware_used_as_input": false,
+    "packaged_custom21_present_in_source_copy": false,
+    "only_firmware_build_input": "official MkI 6.0.8 SysEx",
+    "release_stages_verified": 8,
+    "historical_test_control_stages_verified": 17,
+    "source_inputs_verified": 161,
+    "original_source_files_unchanged": 148,
+    "build_path_contained_spaces": true,
+    "tested_package_reproduced_byte_for_byte": true
+  },
+  "acceptance": {
+    "successful": true,
+    "tests_run": 122,
+    "failures": 0,
+    "reference_mkii_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
+    "sources_unchanged_during_audit": true
+  },
+  "entrypoint_checks": {
+    "successful": true,
+    "tests_run": 5,
+    "report": "entrypoint-checks.json"
+  },
+  "resources": {
+    "successful": true,
+    "workloads_per_image_per_pass": 40,
+    "identical_fresh_passes_per_image": 2,
+    "sort_workloads": 6,
+    "transition_workloads_per_image": {
+      "custom20": 7,
+      "custom21": 7
+    },
+    "transition_identical_fresh_passes": 2,
+    "additional_heap_bytes": 0,
+    "transition_new_persistent_ram_bytes": 0,
+    "metric": "Reached Thumb instructions, not cycles or wall time",
+    "physical_timing_verified": false
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+    "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "dependencies": {
+      "capstone": "5.0.9",
+      "unicorn": "2.1.4",
+      "pyelftools": "0.33"
+    }
+  },
+  "device_io_during_clean_build": false,
+  "device_results": "device-checks.json",
+  "report_note": "The unchanged acceptance runner retains its original 2026-10-10 date and candidate_packaged=false field. This fresh wrapper run occurred on 2026-10-11 and exported the verified package only after acceptance and resource checks passed. Historical provenance inputs are not new passes.",
+  "reports": {
+    "clean-build.json": {
+      "sha256": "bd0149df145b5af5bf0b43fd78d9f6851beb281eed9c057d89938ad0e9d8c6e8",
+      "uncompressed_sha256": "bd0149df145b5af5bf0b43fd78d9f6851beb281eed9c057d89938ad0e9d8c6e8"
+    },
+    "Custom21-manifest.json": {
+      "sha256": "ec1433d5170ab67d738983f8864731bf810b6355bb5a8b869010c24393bc6a10",
+      "uncompressed_sha256": "ec1433d5170ab67d738983f8864731bf810b6355bb5a8b869010c24393bc6a10"
+    },
+    "build.log": {
+      "sha256": "4e530072009943e698fca2ecccbe1900233a1734d9a5451c7e8891a6f0152a1c",
+      "uncompressed_sha256": "4e530072009943e698fca2ecccbe1900233a1734d9a5451c7e8891a6f0152a1c"
+    },
+    "custom21-validation.json.gz": {
+      "sha256": "1d7078c93957c89038ae819aa30ab938752339598694c89770a53504a2bcfdd0",
+      "uncompressed_sha256": "df85dc04d829f06e1a5adc108042c07cd9d5dbb9dcf865c5581f4f6e942f4de0"
+    },
+    "custom21-benchmark.json.gz": {
+      "sha256": "9f0b94c7ebc0406196e090ddf712766e8979cd00e1acf4a2173797d638ae5f51",
+      "uncompressed_sha256": "daf67a3ccb952bd2f0150a33c75d916531b5d2ca4314688cc5d84da312e26d65"
+    }
+  }
+}

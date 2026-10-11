@@ -1,0 +1,61 @@
+{
+  "release": "6.0.8-custom.21",
+  "date": "2026-10-11",
+  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
+  "scope": "Summary of completed device sessions. Separate from fresh offline acceptance results.",
+  "device_midi": {
+    "status": "pass",
+    "modes": [
+      "Mono",
+      "Poly",
+      "Chord",
+      "Multitrack",
+      "Stochastic",
+      "Matriceal",
+      "Domino"
+    ],
+    "persistent_mode_history": true,
+    "playback_attacks": 171,
+    "playback_releases": 171,
+    "note_events_during_all_seven_loads": 0,
+    "Stop_and_responsive_identity_checks": "pass",
+    "restored_saved_pattern_playback_pairs": 132,
+    "saved_pattern_bytes_unchanged_in_MIDI_session": true
+  },
+  "essential_rack_checks": {
+    "CV05_live_reassignment": "essential independent-owner and clean Stop listening check passes; extra variants not physically tested",
+    "SORT_Unison": "pass by owner listening: SORT all four outputs and one assigned voice; Unison all four and other-sequencer ownership",
+    "Domino_CV_Gate": "essential checks pass by owner listening: eight programmed clips, live keyboard on all four pairs, HARMON upper voice, clean Stops",
+    "save_power_cycle_retention": "pass by owner: SORT, four output assignments, saved pattern playback and clean Stop after off/on/reload"
+  },
+  "physical_scope": {
+    "domino": "Eight programmed clips: four voices, reduced voices, glide off/on, note repeats, trigger repeats, TIE and LEG; live keyboard release/retrigger/Stop on all four pairs.",
+    "sort": "Four assigned outputs and one assigned voice; held-note ordering and restoration.",
+    "unison": "All four pairs; final release and separate sequencer ownership.",
+    "live_assignment": "Normal polarity, pair 1; independent CV and Gate owners, then clean Stop.",
+    "harmon": "One changing upper voice, monitored on pair 2.",
+    "power_cycle": "Owner saved test scene, powered off/on and reloaded; SORT, four output assignments, HARMON playback and Stop retained."
+  },
+  "not_physically_tested": [
+    "Live disconnection/reconnection",
+    "Inverted-gate reassignment",
+    "Separate unchanged-output observation during live reassignment",
+    "Calibrated pitch voltage",
+    "Measured glide curve",
+    "Full electrical timing or jitter"
+  ],
+  "recording_limits": [
+    "Outputs were auditioned individually through a mono voice/VCA.",
+    "Some receive-only captures cover only part of the owner-controlled playback. Physical verdicts are owner observations, not inferred MIDI results.",
+    "No before-restart saved-byte snapshot was taken; power-cycle results do not assert whole-project byte identity."
+  ],
+  "preparation_correction": "The initial silent clip had zero probabilities because native defaults were omitted by the host. Corrected preparation and explicit negative controls passed; no firmware change.",
+  "supporting_records_sha256": {
+    "analysis/custom21-device-midi-2026-10-11/final-validation.json": "e4df0021aff266c08aefc91ba487dfb8ac1789a88789e2415e1baf820110d46a",
+    "analysis/custom21-device-cv-2026-10-11/session-observations.json": "c5753a97509951362f0cc61ef2e3b9d90f9f269a15a106c6e5c435ee86f39c35",
+    "analysis/custom21-device-cv-2026-10-11/post-restart-saved-data-validation.json": "8424352a0ee2880365f610e455f5d4b63a3fe875c1ac4c052289101b8a2c7c39",
+    "analysis/custom21-device-cv-2026-10-11/manual-capture-inventory.json": "f46f0fb6a94be1b96314cbd51c0d2d14adda89e7346f84a8b74b066339977d3c"
+  },
+  "supporting_records_location": "Retained in the original development workspace. Personal patterns, raw session captures and project backups are not bundled in this handoff."
+}
