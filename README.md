@@ -1,8 +1,8 @@
 # OXI ONE MkI — Custom21
 
-Custom21 is community firmware for the **OXI ONE MkI**, based on official version **6.0.8**. It adds more Domino controls, four-voice chords over CV/Gate, more Chord scales, and fixes for note release and playback.
+Custom21 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware **6.0.8**. It adds Domino step controls, four Domino voices over CV/Gate, more Chord scales, and a new way to assign CV/Gate voices. It also fixes several note and gate issues.
 
-**This is an unofficial release for MkI only. Do not install it on a MkII.. Use at your own risk.**
+**For MkI only. Do not install it on a MkII. Use at your own risk.**
 
 - [Download the firmware](#download-the-firmware)
 - [Install it on your MkI](#install-it-on-your-mki)
@@ -13,115 +13,172 @@ Custom21 is community firmware for the **OXI ONE MkI**, based on official versio
 
 ## Download the firmware
 
-The file to install is **[OXI_ONE_MkI_6.0.8-custom.21.syx](OXI_ONE_MkI_6.0.8-custom.21.syx)**. It is in the main folder of this repository, beside this README.
+Download **[OXI_ONE_MkI_6.0.8-custom.21.syx](OXI_ONE_MkI_6.0.8-custom.21.syx)**. This is the file you install on the MkI. It sits beside this README in the main folder.
 
-Click the link, then click **Download raw file** on GitHub. Save the file on your computer. Keep the `.syx` ending; this is the file you will open in OXI App.
+Open the link, then click **Download raw file** on GitHub. Keep the `.syx` file ending.
 
-You will also need:
+You also need:
 
-- An OXI ONE **MkI** and a USB data cable.
+- A USB data cable.
 - [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0). Open **Assets** on that page to find the app download.
-- The original **`oxi_one_6_0_8.syx`** from [OXI's official 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8). Keep it in case you want to return to official firmware.
+- The original **`oxi_one_6_0_8.syx`** from [OXI's 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8). Keep it in case you want to go back to official firmware.
 
-The ready-made `.syx` file is all you need from this repository to install Custom21.
+You can install the ready-made file above or [build your own copy](#build-from-source-mac).
 
 ## Install it on your MkI
 
-### Back up your projects first
+### Back up your projects
 
-Save your current project on the OXI. Connect it by USB, then use OXI App to back up your projects. Check that the backup files are saved on your computer.
+Save your current project on the OXI. Connect it by USB and use OXI App to back up your projects. Check that the backup files are on your computer.
 
-**Keep those backups unchanged.** Custom21 can load old Domino patterns, but official 6.0.8 cannot read Domino patterns saved with the new custom settings. Save backups of new custom projects in a separate place.
+**Keep those backups.** Custom21 can load old Domino patterns, but official 6.0.8 cannot read Domino patterns saved with the new settings. Keep backups of your custom projects in a separate folder.
 
 ### Load the update
 
-These steps use the menu names in **OXI App 2.1.0**.
+These steps use **OXI App 2.1.0**.
 
-1. Stop playback. Unplug the CV/Gate and MIDI cables from your MkI. Leave USB connected.
-2. Open OXI App and choose **OXI ONE**, then **Firmware**.
-3. Click **⋯** beside the installed version. Choose **Update Firmware from File**.
-4. Select **`OXI_ONE_MkI_6.0.8-custom.21.syx`**, which you downloaded above.
-5. Follow the app's prompts. Keep power and USB connected until the update and restart have finished.
-6. On your MkI, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**.
-7. Check that the screen shows **SW: 6.0.8-custom.21** and **Oct 10 2026**.
+1. Stop playback. Unplug the CV/Gate and MIDI cables. Leave USB connected.
+2. In OXI App, choose **OXI ONE → Firmware**.
+3. Click **⋯** beside the installed version, then **Update Firmware from File**.
+4. Open **`OXI_ONE_MkI_6.0.8-custom.21.syx`**.
+5. Follow the app's prompts. Keep power and USB connected until the MkI has finished the update and restarted.
+6. On the MkI, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**.
+7. Check for **SW: 6.0.8-custom.21** and **Oct 10 2026** on the screen.
 
-OXI App 2.1.0 shows only **6.0.8** in its Installed field. Use the MkI's own screen to check the full version name.
+OXI App shows only **6.0.8**, so check the full version on the MkI itself. You can now reconnect your instruments.
 
-Reconnect your instruments once the MkI has started normally. If the app cannot find the device, close other apps that use its MIDI ports and check your USB cable.
+If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable.
 
 ## New features and controls
 
-### Domino step pages
+### Domino note steps
 
-**Hold a note-step or trigger-step pad until its editor opens. Keep holding it, then tap and release the 16/◀ left-arrow button, without Shift, to cycle through the pages.** The four knobs match the four fields on screen, from left to right. Press a knob to reset its field.
+Hold a **note pad** to open its controls. Keep the pad held and press **16/◀** to move to the next page. There are five pages. The four knobs match the fields from left to right. Press a knob to reset its field.
 
-Note steps have **five pages**; trigger steps have **three**. Page 1 keeps the usual step controls. The added pages are:
+| Page | Knob 1 | Knob 2 | Knob 3 | Knob 4 |
+| --- | --- | --- | --- | --- |
+| **Step 1/5** | Vel | Note | Gate | Prob |
+| **Repeat 2/5** | Rept | Durat | C0 | C1 |
+| **Motion 3/5** | Offst | CvGld | Rng | Rpt% |
+| **Accum 4/5** | Accum | Mode | Upper | Lower |
+| **AccOpts 5/5** | Trig | AProb | Untrig | Global |
 
-| Page | Knobs 1–4 | What it does |
-| --- | --- | --- |
-| **Repeat** — note 2/5, trigger 2/3 | Rept, Durat, C0, C1 | **Rept** sets 1–15 hits; **Durat** sets their time span. **C0** shapes velocity, while **C1** shapes spacing and gate length. Note repeats replay the current note or chord. Trigger repeats move through the note lane. |
-| **Motion** — note 3/5 | Offst, CvGld, Rng, Rpt% | **Offst** adjusts when the gate ends. **CvGld** adds CV pitch glide; later note-repeat hits use no glide. **Rng** adds random pitch changes to Voice 1 on later repeats. **Rpt%** sets the chance or condition for extra repeats. |
-| **Accum** — note 4/5 | Accum, Mode, Upper, Lower | Adds a pitch shift each time the accumulator advances. **Accum** sets the amount in scale steps; **Upper/Lower** set the range. Modes let the pitch wrap, bounce, reset, stop at a limit or move randomly. Set Accum to **0** to turn it off. |
-| **AccOpts** — note 5/5 | Trig, AProb, Untrig, Global | **Trig** chooses when the pitch shift advances. **AProb** sets its chance or condition. **Untrig On** keeps the previous shift when that condition fails. **Global On** shares one pitch shift and range across the note lane. |
-| **Motion** — trigger 3/3 | Offst, Tie, —, Rpt% | **Offst** adjusts trigger timing. **Tie** holds the current note or chord across the next trigger, without advancing the note lane. **Rpt%** sets the chance or condition for extra triggers. |
+**Step** has the usual velocity, pitch, gate and chance controls. Use Gate to choose TIE or the new LEG mode:
 
-For the accumulator's **Trig** setting, **All** advances on notes and repeats; **Step** advances on note steps; **Repeat** advances within each repeat group and starts fresh with the next group. **Silent** advances the stored shift without changing the pitch you hear.
+- **TIE:** turn **knob 3 (Gate)** past the normal gate lengths. It holds the chord into the next note step. If the chord changes, all its notes get a new attack.
+- **LEG:** turn Gate one choice past TIE. Pitches shared by both chords stay held while the other notes join or leave.
 
-New step settings are saved with the pattern and support copy, paste, Undo and Redo.
+Set TIE or LEG on the note that leads into the next one.
 
-### Other Domino controls
+**Repeat** plays the same note or chord more than once. **Rept** sets the total number of hits, from 1 to 15. **Durat** sets the time span of the group. **C0** shapes the velocity of the hits. **C1** shapes their spacing and gate length.
 
-| Feature | Where to find it | How it behaves |
-| --- | --- | --- |
-| **Mono/Poly note entry** | Hold **Shift** and press the selected **sequencer button** until **Setup 3/3** appears. Turn **knob 1 (Voice)**. | **Mono** replaces the note in a step. **Poly** adds notes to make a chord of up to four voices. Hold a step and tap keyboard notes, or hold a chord and tap a step. Existing chords stay in place when you change this setting. |
-| **Four voices over CV/Gate** | Press **Shift + LFO**. In the routing grid, choose your Domino sequencer, then **Pitch** for CV and **Gate** for gates. Use **knob 1** to select Voices **1–4**. | Each voice can use its own output pair. Set each CV and its matching Gate to the same sequencer and voice number. Official 6.0.8 sent the full chord over MIDI but only Voice 1 over CV/Gate. |
-| **Note TIE and LEG** | Hold a note step on **Step 1/5**. Turn **knob 3 (Gate)** past normal gate lengths to **TIE**, then **LEG**. | **TIE** holds an unchanged chord and gives a changed chord a new attack. **LEG** keeps shared pitches held while other notes join or leave. Put the setting on the note leading into the next one. |
-| **HARMON** | Hold **Shift** and turn **knob 3 (Scale)** left past Chromatic. With HARMON selected, **Shift + knob 4** chooses the source. | Domino follows a different sequencer in **Chord** or **Poly** mode. Keep that source active. If scale confirmation is enabled, hold Shift and press knob 3 to apply the choice. |
+**Motion** adds these controls:
 
-### Chord scales and voice allocation
+- **Offst:** move the end of the gate earlier or later.
+- **CvGld:** add CV pitch glide to the first hit. Later repeats have no glide.
+- **Rng:** add random pitch changes to Voice 1 on later repeats. Positive values move up; negative values move up or down. Set it to **0** to turn it off.
+- **Rpt%:** set a chance or condition for the extra repeats. It does not affect the first hit.
 
-| Feature | Where to find it | How it behaves |
-| --- | --- | --- |
-| **31 Chord scales** | In Chord mode, hold **Shift** and turn **knob 3 (Scale)**. The list now continues past Melodic. Hold Shift and press knob 3 if confirmation is enabled. | Chord mode now offers all **31 scales**, instead of 12. Default chords fit the chosen scale; some **Type** choices can still add notes outside it. **Shift + knob 4** sets the root. |
-| **SORT** | Press **Shift + Back**, then open **Analog → CV & Gate voice allocation** and choose **SORT**. | In Poly and Chord, Voice 1 gets the lowest held pitch and the other voices follow in pitch order. Higher held notes return as lower ones are released, even with one output assigned. |
+**Accum** adds a pitch shift as the pattern plays. The Accum knob sets the shift in scale steps; **0** turns it off. **Upper** and **Lower** set the limits. **Mode** sets what happens at a limit: **Wrap** loops, **Bounce** turns back, **Reset** jumps to the other end, and **Clamp** stays at the limit. **RWrap**, **RBounc** and **RReset** add random movement.
 
-Choose SORT while stopped: entering or leaving it releases held notes on all four sequencers. It remembers up to **eight different pitches**. If you hold more, it keeps the eight lowest; release and play a dropped higher note again to bring it back. Other modes keep their normal LRU behavior.
+**AccOpts** controls how that pitch shift is used:
 
-**LRU, LOW and Unison** remain in the same allocation menu. Unison sends a single held note to all assigned voices, then spreads further notes across them.
+- **Trig:** **All** shifts on notes and repeats. **Step** shifts on note steps only. **Repeat** shifts on later repeat hits. **Silent** tracks the shift but does not apply it to the notes you hear.
+- **AProb:** set the chance or condition for a new shift.
+- **Untrig:** **On** keeps the last shift when the AProb rule skips a change. **Off** plays that note with no added shift.
+- **Global:** **On** shares one shift and its limits across the note lane. **Off** gives each step its own shift and limits.
+
+### Domino trigger steps
+
+Hold a **trigger pad** to open its controls. Keep the pad held and press **16/◀** to move to the next page. There are three pages. The knobs match the fields from left to right. Press a knob to reset its field.
+
+| Page | Knob 1 | Knob 2 | Knob 3 | Knob 4 |
+| --- | --- | --- | --- | --- |
+| **Step 1/3** | — | — | — | Prob |
+| **Repeat 2/3** | Rept | Durat | C0 | C1 |
+| **Motion 3/3** | Offst | Tie | — | Rpt% |
+
+**Step** keeps the usual trigger chance control on **knob 4 (Prob)**.
+
+**Repeat** adds triggers that move through the note lane. **Rept** sets the total number of hits, from 1 to 15. **Durat** sets their time span. **C0** shapes velocity. **C1** shapes spacing and gate length.
+
+**Motion** adds these controls:
+
+- **Offst:** move the trigger earlier or later.
+- **Tie:** hold the current note or chord across the next trigger. That next trigger keeps the same note-lane position. Set Tie on the trigger that leads into it.
+- **Rpt%:** set a chance or condition for the extra triggers.
+
+All new step settings are saved with the pattern. They support copy, paste, Undo and Redo.
+
+### Domino Mono/Poly note entry
+
+Hold **Shift** and press the selected **sequencer button** until **Setup 3/3** appears. Turn **knob 1 (Voice)** to choose Mono or Poly.
+
+**Mono** replaces the note in a step. **Poly** adds notes to form a chord of up to four voices. To enter notes, hold a step and tap keyboard notes, or hold a chord and tap a step. Changing Mono/Poly leaves existing chords in place.
+
+### Four Domino voices over CV/Gate
+
+Press **Shift + LFO** to open the routing grid. Choose your Domino sequencer, then **Pitch** for a CV output and **Gate** for a gate output. Use **knob 1** to choose a voice from **1–4**.
+
+Give each voice its own output pair. Set each CV and its matching Gate to the same sequencer and voice number. In official 6.0.8, Domino sent the full chord over MIDI but only Voice 1 over CV/Gate.
+
+### Domino HARMON
+
+Hold **Shift** and turn **knob 3 (Scale)** left past Chromatic to **HARMON**. Then use **Shift + knob 4** to choose a source sequencer in **Chord** or **Poly** mode.
+
+Domino follows the harmony of that sequencer. Keep the source active. If scale confirmation is enabled, hold Shift and press knob 3 to apply your choice.
+
+### 31 scales in Chord mode
+
+In Chord mode, hold **Shift** and turn **knob 3 (Scale)**. The list now has **31 scales**, up from 12, and continues past Melodic. Use **Shift + knob 4** to set the root. If scale confirmation is enabled, hold Shift and press knob 3 to apply the scale.
+
+The default chords fit the chosen scale. Some **Type** choices can still add notes outside it.
+
+### SORT: assign CV/Gate voices by pitch
+
+Press **Shift + Back**, then open **Analog → CV & Gate voice allocation** and choose **SORT**.
+
+In Poly and Chord modes, Voice 1 plays the lowest held note. The other voices follow in pitch order. As you release lower notes, higher notes that are still held take their place. This also works with just one output assigned.
+
+Choose SORT while stopped. Turning it on or off releases held notes on all four sequencers.
+
+SORT can remember eight different pitches. If you hold more, it keeps the eight lowest. To bring back a higher note that was dropped, release it and play it again. In other modes, SORT uses the usual LRU behavior.
+
+**LRU, LOW and Unison** are still in the same menu. With Unison, one held note plays on all assigned voices. More notes spread across those voices.
 
 ## Fixes and playback changes
 
-These fixes work through the usual controls; there is no separate switch to enable them.
+These fixes apply as soon as you install Custom21:
 
-- **Domino chord changes:** upper voices now change correctly during TIE, even when the lowest note stays the same.
-- **Domino MIDI transpose:** pitch shifts keep their full octave and direction, including downward shifts.
-- **MOD lane shifts:** moving a Domino MOD lane leaves the other note data alone.
-- **Unison note release:** outputs return to notes that are still held and close when the last note is released. One sequencer's release leaves another's outputs alone.
-- **Output reassignment:** moving a sounding gate to another sequencer closes the old note. CV and Gate can still be assigned separately.
-- **Domino pattern loading:** switching from another mode avoids stray MIDI note-off messages.
-- **Repeat playback:** repeats keep the correct pitch, velocity and gate length. Tempo changes made while stopped take effect when playback starts.
-- **Gate selection:** slow knob turns reach TIE and LEG reliably, with Undo and Redo preserved.
+- **Domino chords:** upper voices change during TIE even when the lowest note stays the same.
+- **Domino MIDI pitch:** transpose keeps the full pitch shift, including downward shifts and whole octaves.
+- **Domino MOD lanes:** shifting a MOD lane leaves the other note data in place.
+- **Unison note release:** outputs return to notes that are still held. Each sequencer closes its gates when its last note is released. Releasing a note on one sequencer leaves the others alone.
+- **Changing outputs:** when you move a sounding gate to another sequencer, the old note stops. You can still assign CV and Gate on their own.
+- **Loading Domino patterns:** changing from another mode no longer sends stray MIDI note-off messages.
+- **Repeats:** pitch, velocity and gate length follow the repeat settings. Tempo changes made while stopped take effect when you press Start.
+- **Gate knob:** slow turns select TIE and LEG reliably. Undo and Redo work with both choices.
 
 ## Build from source (Mac)
 
-The source contains the code for these changes. The build adds them to the original MkI 6.0.8 firmware, which you must download separately. OXI's full firmware source is not included.
+The source in this folder is the code for the changes. The build adds it to the original MkI 6.0.8 firmware file, which you download from OXI. OXI's full firmware source is not included.
 
 ### 1. Get the tools and files
 
-Use an **Apple silicon Mac** with these tools:
+Use an **Apple silicon Mac** with:
 
-- **Xcode 26.6**, available through [Apple's Xcode downloads](https://developer.apple.com/xcode/resources/). Open it once to finish setup. Its compiler must report **Apple clang 21.0.0 (`clang-2100.1.1.101`)** when you run `clang --version` in Terminal.
-- **uv**, a tool that sets up Python and its packages. Follow the [uv install guide](https://docs.astral.sh/uv/getting-started/installation/), then open a new Terminal window.
+- **Xcode 26.6** from [Apple's Xcode downloads](https://developer.apple.com/xcode/resources/). Open it once to finish setup. In Terminal, run `clang --version`. It must show **Apple clang 21.0.0 (`clang-2100.1.1.101`)**.
+- **uv**, which sets up Python and its packages. Follow the [uv install guide](https://docs.astral.sh/uv/getting-started/installation/), then open a new Terminal window.
 
-On this repository's GitHub page, choose **Code → Download ZIP** and unzip it. Download the original **`oxi_one_6_0_8.syx`** from [OXI's 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8) into your **Downloads** folder.
+On this GitHub page, choose **Code → Download ZIP** and unzip it. Download the original **`oxi_one_6_0_8.syx`** from [OXI's 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8) into your **Downloads** folder.
 
-### 2. Open the source folder in Terminal
+### 2. Open the source folder
 
-Type `cd` followed by a space. Drag the unzipped source folder into Terminal, then press Return. Choose the folder that contains **`build.py`** and **`requirements.txt`**.
+In Terminal, type `cd` followed by a space. Drag in the unzipped folder that contains **`build.py`** and **`requirements.txt`**, then press Return.
 
-### 3. Set up Python and build the file
+### 3. Run the build
 
-Run these commands from that folder. The first command uses Python **3.13.14** and downloads it if needed.
+Copy these commands into Terminal. The first one downloads Python **3.13.14** if needed.
 
 ```sh
 uv venv --python 3.13.14 .venv
@@ -131,32 +188,35 @@ uv pip install --python .venv/bin/python -r requirements.txt
   --out build
 ```
 
-If you saved the official file elsewhere, replace the path after `--official` with its full path. Keep the quotes around it.
+If you put the official file elsewhere, change the path after `--official`. Keep the quotes around the path.
 
-### 4. Find the finished firmware
+Each build needs a new or empty output folder. If `build` is already in use, change `--out build` to `--out build-second`.
 
-When the build succeeds, the file to install is:
+### 4. Install the result
+
+A successful build creates this file:
 
 ```text
 build/OXI_ONE_MkI_6.0.8-custom.21.syx
 ```
 
-Open that file in OXI App using the [install steps above](#install-it-on-your-mki). The build itself does not send anything to your MkI.
+Install it with OXI App using the [steps above](#install-it-on-your-mki).
 
-Each build needs a new or empty output folder. If `build` already exists, use `--out build-second` for the next run.
-
-If the build reports **SHA-256 mismatch**, a file does not match the expected release. Check that you have the original MkI 6.0.8 file and the tool versions listed above. A different compiler may produce a different file and stop the build.
+If you see **SHA-256 mismatch**, the build found a file it did not expect. Check the official firmware file and the tool versions listed above. Using a different compiler can also cause this error.
 
 ## Go back to official firmware
 
-Before you go back, choose **LRU, LOW or Unison** in the voice allocation setting and save it. Keep your custom projects separate from your original backups.
+1. On the MkI, choose **LRU, LOW or Unison** in **Analog → CV & Gate voice allocation** and save the setting.
+2. Stop playback. Unplug CV/Gate and MIDI cables, leaving USB connected.
+3. In OXI App, use **Update Firmware from File** to load the original **`oxi_one_6_0_8.syx`**.
+4. Keep power and USB connected until the update and restart finish.
+5. Check the MkI's version screen. It should show **6.0.8** with no Custom name.
+6. Restore the project backups you made before installing Custom21.
 
-Stop playback and unplug CV/Gate and MIDI cables. In OXI App, use **Update Firmware from File** to install the original **`oxi_one_6_0_8.syx`**. Wait for the update and restart, then check the version on the MkI's screen. It should show **6.0.8** with no Custom name.
-
-Restore the project backups you made before installing Custom21. Official firmware cannot read Domino patterns saved with the new custom settings.
+Official firmware cannot read Domino patterns saved with the new custom settings.
 
 ### If the MkI will not start
 
 If no update is in progress, turn the MkI off. Hold **Mute** while you turn it on to enter **FW Update** mode. This is [OXI's manual update method](https://legacy.oxiinstruments.com/forum/d/1936-oxi-one-frozen-after-power-on).
 
-Connect USB, open OXI App 2.1.0, and install the original MkI 6.0.8 file using **Update Firmware from File**. Keep power and USB connected until it finishes. If the device still will not start, contact [OXI support](https://oxiinstruments.com/support).
+Connect USB and open OXI App 2.1.0. Use **Update Firmware from File** to load the original MkI 6.0.8 file. Keep power and USB connected until it finishes. If the MkI still will not start, contact [OXI support](https://oxiinstruments.com/support).
