@@ -4,8 +4,6 @@ Custom21 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware 
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
 
-**Known SORT issue:** held notes can move to other CV/Gate outputs when you add or release another note. In a Eurorack patch, this can move a sustained note to a different oscillator. [See the example below](#sort-assign-cvgate-voices-by-pitch).
-
 - [Download the firmware](#download-the-firmware)
 - [Install it on your MkI](#install-it-on-your-mki)
 - [New features and controls](#new-features-and-controls)
