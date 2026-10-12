@@ -158,8 +158,8 @@ These fixes apply as soon as you install Custom21:
 - **Unison note release:** outputs return to notes that are still held. Each sequencer closes its gates when its last note is released. Releasing a note on one sequencer leaves the others alone.
 - **Changing outputs:** when you move a sounding gate to another sequencer, the old note stops. You can still assign CV and Gate on their own.
 - **Loading Domino patterns:** changing from another mode no longer sends stray MIDI note-off messages.
-- **Repeats:** pitch, velocity and gate length follow the repeat settings. Tempo changes made while stopped take effect when you press Start.
-- **Gate knob:** slow turns select TIE and LEG reliably. Undo and Redo work with both choices.
+- **Repeats:** pitch, velocity and gate length follow the repeat settings.
+- **Gate knob:** slow turns go past 99% and select TIE and LEG in that order.
 
 ## Build from source (Mac)
 
