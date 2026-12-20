@@ -1,64 +1,68 @@
-# Custom21 engineering handoff
+# Custom22 engineering notes
 
-Custom21 is the tested MkI 6.0.8 patch release. Start with
-[BUILD.md](BUILD.md) to reproduce the package and [TESTING.md](TESTING.md) for the
-verification scope. The firmware payload has not changed during this handoff.
+Custom22 builds on [Custom21](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.21).
+The two changes concern sustained CV/Gate voices in Poly and Chord, and
+the records used to release notes after editing output assignments.
+[Playing examples](CUSTOM22.md) describe what you should hear.
 
-The included source is the project’s C/Thumb patches, guarded binary builders,
-small ELF relocator and native-code test harness. OXI’s original application
-source is not included. The official MkI image is an explicit external input;
-the optional MkII reference is only for comparative tests.
+## Source map
 
-The [Custom22 candidate](CUSTOM22.md) has a separate review and hardware checklist. The release evidence below covers Custom21.
-
-## Review map
-
-| Area | Entry points |
+| Area | Files |
 | --- | --- |
-| Clean build and release pins | [build.py](build.py), [build-lock.json](build-lock.json) |
-| Custom21 assignment/load repairs | [build_custom21.py](tools/build_custom21.py), [custom21_transitions.S](patch/custom21_transitions.S), [test_custom21_transitions.py](tests/test_custom21_transitions.py) |
-| Allocation compaction and reset | [custom21_capacity.S](patch/custom21_capacity.S), [custom21_reset.S](patch/custom21_reset.S), [voice_slots.c](patch/voice_slots.c) |
-| SORT and Unison | [voice_sorted.c](patch/voice_sorted.c), [unison_release.S](patch/unison_release.S), [test_voice_sorted.py](tests/test_voice_sorted.py), [unison_acceptance.py](tools/unison_acceptance.py) |
-| Domino, repeats, editing and storage | [domino_extended.h](patch/domino_extended.h), `patch/domino_extended*.c`, [build_domino_extended.py](tools/build_domino_extended.py) |
-| LEG and Gate selection | [domino_legato.c](patch/domino_legato.c), [domino_gate_selection.S](patch/domino_gate_selection.S), [test_domino_legato.py](tests/test_domino_legato.py), [test_domino_gate_selection.py](tests/test_domino_gate_selection.py) |
-| Container and linker guards | [oxi_syx.py](tools/oxi_syx.py), [thumb_link.py](tools/thumb_link.py) |
-| Integrated tests and resources | [audit_custom21.py](tools/audit_custom21.py), [benchmark_custom21.py](tools/benchmark_custom21.py) |
+| Release entry point, pins and package checks | [build.py](build.py), [build-lock.json](build-lock.json), [test_release.py](test_release.py) |
+| Custom22 allocation and native hook guards | [build_custom22.py](tools/build_custom22.py), [build_custom21.py](tools/build_custom21.py) |
+| SORT playback, CV/Gate updates and Stop | [custom22_sort.S](patch/custom22_sort.S) |
+| Capacity, slot selection and reset | [custom21_capacity.S](patch/custom21_capacity.S), [custom22_slots.c](patch/custom22_slots.c), [custom21_reset.S](patch/custom21_reset.S) |
+| Assignment changes and Domino mode loads | [custom21_transitions.S](patch/custom21_transitions.S), [test_custom21_transitions.py](tests/test_custom21_transitions.py) |
+| Live and sequenced voice tests | [test_custom22.py](tests/test_custom22.py), [unison_acceptance.py](tools/unison_acceptance.py) |
+| Domino, gate selection and LEG | [domino_extended.h](patch/domino_extended.h), [build_domino_extended.py](tools/build_domino_extended.py), [domino_gate_selection.S](patch/domino_gate_selection.S), [domino_legato.c](patch/domino_legato.c) |
+| Container and linker checks | [oxi_syx.py](tools/oxi_syx.py), [thumb_link.py](tools/thumb_link.py) |
+| Acceptance, measurements and comparisons | [audit_custom21.py](tools/audit_custom21.py), [benchmark_custom21.py](tools/benchmark_custom21.py), [compare.py](validation/custom22/compare.py) |
 
-## Custom21 changes to review first
+## How held voices stay in place
 
-**Live output reassignment:** the native assignment handler changes the owner
-map before subsequent note release can find the old owner. The wrapper snapshots
-the sixteen CV/Gate owners and gate type/polarity, runs the native handler, then
-releases each changed physical output directly. Independent CV and Gate ownership
-and unchanged outputs retain their behavior. Velocity-gate disconnection restores
-the appropriate idle polarity.
+SORT reuses the two 18-byte allocation records per sequencer. The high bit
+of the gate count marks the opening group. The output worker clears it
+before sampling the outputs. A release also closes the group. After that
+point, an attack fills the first free slot and only changed voices receive
+indexed CV calls. The gate pass updates the affected assignments and ALL
+gates once, keeping the ALL gate open while notes remain held. ALL velocity
+follows the lowest held pitch even with Voice 1 empty.
 
-**Cross-mode Domino loading:** shared buffer bytes left by Stochastic/Matriceal
-could be interpreted as two owned Domino repeat notes. The patch clears stale
-repeat ownership at the validated load boundary when the previous mode differs.
-Same-mode Domino loading still releases genuinely owned notes; rejected imports
-retain their prior behavior.
+A waiting pitch occupies a slot beyond both CV and Gate capacity. Releasing
+a routed voice promotes the lowest waiting pitch, preserving its velocity,
+gate length and glide. The allocator retains up to eight distinct pitches.
+An attack on an existing pitch updates that slot. The first matching release
+frees it. See the [voice tests](tests/test_custom22.py) for the duplicate,
+overflow and independent CV/Gate cases.
 
-The builder only repacks previously recovered allocation regions and adds the
-declared hooks. Existing linked Domino sections keep their bytes and addresses.
-There is no extra persistent RAM or heap allocation and no change to the MkI
-firmware/container size. Exact addresses, original-byte guards and permitted
-ranges are in the builder and generated `Custom21-manifest.json`.
+## How routing edits preserve releases
 
-## Evidence and boundaries
+Custom21 already released each changed physical output using its previous
+owner and gate polarity. A separate capacity update could erase the records
+of other notes that were still sounding. Custom22 preserves the paired SORT
+records across those updates. For LRU, LOW and Unison, it retains active
+slots below the new limit, retires removed slots and resets idle records.
+The slot chooser finds the least recent free and occupied slots in one scan.
 
-The fresh handoff run is independent of the earlier 739-method research-repository
-audit. That broader historical suite is not this package’s advertised test command.
-The focused source set includes the original source files needed by the current
-build, its protected historical dependencies, and the complete 122-method
-Custom21 acceptance runner.
+The Custom21 fix for stale Domino repeat ownership after changing modes is
+retained. The builder verifies the exact Custom21 package, decoded image and
+allocation manifest before reuse. It checks the three new native branch sites,
+repacks existing allocation space and compares all retained Domino sections
+byte for byte. No new persistent RAM, heap allocation or project fields are
+needed. The [manifest](validation/Custom22-manifest.json) records the new
+regions, symbols and free space. Historical fields describe parent stages.
 
-The device passed seven USB MIDI mode-load/playback checks and the essential
-owner-observed rack/persistence checks on 11 October. Physical inverted-gate and
-live disconnect/reconnect variants remain covered only offline. Read
-[TESTING.md](TESTING.md) before interpreting emulator instruction counts as
-physical timing or listening observations as calibrated CV measurements.
+## Reproduce and review
 
-The package excludes personal project backups, general research dumps, downloaded
-vendor inputs, development environments and old installable releases. Generated
-old images are retained only inside a local test build as regression controls.
+Run the [root build and tests](BUILD.md). Custom22 is the default. The
+shared audit runner still uses its internal `--candidate` switch to select
+Custom22. The root build selects it automatically for `--test`. Five tests
+that expect voices to move with pitch are run on Custom21 as historical
+controls. Custom20 reproduces the earlier assignment and mode-load faults.
+
+[TESTING.md](TESTING.md) separates the offline reports from the installed
+MkI observations. Installer and hardware flags in generated build reports
+describe only what that build process did. The [device summary](validation/device-checks.json)
+records the separate hardware session. Project backups, personal patterns,
+raw device logs and vendor inputs stay outside the release.

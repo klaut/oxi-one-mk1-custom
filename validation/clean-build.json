@@ -1,10 +1,10 @@
 {
   "successful": true,
-  "release": "6.0.8-custom.21",
-  "built_at_utc": "2026-10-11T15:44:25.841835+00:00",
+  "release": "6.0.8-custom.22",
+  "built_at_utc": "2026-12-20T22:24:23.987870+00:00",
   "official_syx_sha256": "d02247daecdb1f81f7459f57bac6508da104afc367bc61aa3851d1fb187ea9ef",
-  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
-  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
+  "output_syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
+  "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240",
   "clean_intermediates": true,
   "firmware_build_inputs": [
     "official MkI 6.0.8 SysEx"
@@ -50,13 +50,20 @@
       "stage": "custom_21",
       "syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
       "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90"
+    },
+    {
+      "stage": "custom_22",
+      "syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
+      "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240"
     }
   ],
   "sources": {
     "patch/code_space_copy_probe.S": "e4a8887d292010a09f5473f96f131a6fbfa21fa0ebfef01f5ff29691a628c2e9",
-    "patch/custom21_capacity.S": "665f80a450d7561f01b893b0e0ebd4238afd3d0541d8afd54be21f8d170e3e8e",
+    "patch/custom21_capacity.S": "38b47faf7121bd1922fa405713d5179af544818976937cccafeb356fb0db95a6",
     "patch/custom21_reset.S": "a1bd0f7e62043e4806c9550e5048bb5c338cf6749baccc62ce74b80515788e7c",
     "patch/custom21_transitions.S": "0f95d81449c3b2906d2890a237e3256b4056dc860589df2c7e97f9bfd3385a66",
+    "patch/custom22_slots.c": "b508061219e7ad3a6dfbe943970a9e340267535766500a61fd0ec7f7a85b978e",
+    "patch/custom22_sort.S": "a88efa2944b74204fb9bc3eda07090c75e5aa9a4d866c813f911f00180a7459e",
     "patch/domino_cv.S": "0958ea28f3ed15a0e758aad0cf53e6475dc52ee9106bfc937a06b5d1d7d433c7",
     "patch/domino_cv_r2.S": "71a1dd9a78c24935b7c118b4571d6ba8abe083fd6b2f00fb202cb0e9d7629adf",
     "patch/domino_cv_r3.S": "57d21c95568be2c71db759e6590d70a52642845a3e90eae7755fdf9b4c11bd9b",
@@ -109,6 +116,7 @@
     "tests/test_custom20_mode_patterns.py": "1ec771a5baac2379a001421a78ea174093097083182d0c442f2351d86865ec16",
     "tests/test_custom20_modes.py": "a4628dcf41fe41e85468322188e14164a303944b68642405dd246f344437aaa6",
     "tests/test_custom21_transitions.py": "57f0f0b47f7c2c1d9cf747dfc06a87f5ca3152c68dd12e61f8124714798d1ec4",
+    "tests/test_custom22.py": "85fb804ab013a859bd38001f850d525bcb0c4fa469a5b01e79c89d9b0ad7f9f1",
     "tests/test_custom_release.py": "f125fdd6dddefde45ec675291aca0d098d8dbfa6725ca5e63e59e69fc4a2dc7c",
     "tests/test_domino_extended_core.py": "052505c1145c39ddb24eab1f2c63ccd728f3f82901d0e0dd074dab40646c4102",
     "tests/test_domino_extended_edit.py": "cba79c39ad12ec3bdbe9a8e969495942bfef896f89fde80eba59366e45c65140",
@@ -154,12 +162,12 @@
     "tools/audit_code_space.py": "f7345bae99143c6aa4c48aa1f8942b6224d3c9018edd8dc5be8b2341dce588d4",
     "tools/audit_custom19.py": "9cd192cb808d5bf0c3576e099659f86243e7e1034bce365b0b260bf167180e6f",
     "tools/audit_custom20.py": "02ca9a94f4a4d026d44e90ae6e15f24541d8d09a1e5f78df8b05c5528fcee1a7",
-    "tools/audit_custom21.py": "67ce62a7f866ff5632ba156913aa3ebca9a3163f52df77b4ae6f96e4fba24bdc",
+    "tools/audit_custom21.py": "f7e49f3c3825c094609aa7a07269685cdb72191b65fed1a5eaccf9e0f0374db2",
     "tools/audit_domino_parity2.py": "d4a06ea3d116d3414ef8c2c2697fed908d8f1afe008a8c5c406072dbb688bedd",
     "tools/audit_domino_parity8.py": "2bff7c054124fbe778646897738c2c41c5bab399e9bea0916494c32f030b1d45",
     "tools/audit_repository_qa.py": "3ea69de2bf318634b2d9152edd26644b8ce1bab0875acb841d8b639a5d283a41",
     "tools/benchmark_custom20.py": "ecdd4d6e839fc0fc11c32e96aef69600e565a1d9e3efb85d67dd7a48c3531b49",
-    "tools/benchmark_custom21.py": "70cb831928d63c9dcea89932b2bddc180664a6dfca40cdae4fa7f9f651cee386",
+    "tools/benchmark_custom21.py": "858ebc491a67fd1271f0bfd7b1f3bcc36cbe20f54f41b9bf3b9d9941f82642c4",
     "tools/benchmark_domino_parity.py": "d77e6438f6b099f40820c11008ef3a846f89bfcac2046b9a195656043316ec2f",
     "tools/benchmark_firmware.py": "a33ac885e478d283af63fc6c57e186d3ccce22a3356d323ed6d76f1d0f384009",
     "tools/benchmark_optimization.py": "633efefb020b7f7b9f5eb44679d25bb21cfcb8fe2528c51a20b03cd4dec0ac44",
@@ -171,7 +179,8 @@
     "tools/build_custom18.py": "3e1cf5732c3be5e2acf209eafeb95ae67a1983d94c18717ed79facb73fc89e1d",
     "tools/build_custom19.py": "51a847de72ccb40019b1d2af563912fb8bd68fd404d3fb25199091b3ae8cf521",
     "tools/build_custom20.py": "c68b43f72e13d585c1ec4783738d57337005e0d60df096df4a5f89bc68884d92",
-    "tools/build_custom21.py": "15363405705ea0f70341163d2d029b6119aef5e71f38145d44035b7a41832b48",
+    "tools/build_custom21.py": "62fc089b91f03955ad03a94d0cb16004c14fc9a75a005cff1635ff1406bfaee0",
+    "tools/build_custom22.py": "8c4ced88ec2f127d80c89ac17eac97ba4a1d6e14c78076190afa996ff49f0ea9",
     "tools/build_custom_release.py": "ed289f369f864b9aaec890f7cae3fdb50265bde7c1c930e1134a69de1b8f9cf5",
     "tools/build_domino_extended.py": "b74a23c86ca5cac01be32f79a31950bedb68b67556c1c61f9c8612a6edb5e619",
     "tools/build_domino_parity.py": "d65c5a9ad3ec4a24a029458cea162f323905317f2ec938168f83d611e9954ec2",
@@ -213,12 +222,12 @@
     "tools/review_domino_trigger_gate.py": "ce810f8265be22239eb777833ec5b055366f8164d7ff5c05c45cd98be9a736a3",
     "tools/thumb_link.py": "d5b383e070e24dd99aa80dbb488064bb227f5654731b8f6911b8831ee8faff9f",
     "tools/unison_acceptance.py": "6da56b628b7bd87966df0df3fb3580fe3e79f45ce23c489ce90d1023d04a5563",
-    "build-lock.json": "2bcd725f1d80d4c58b44170df79bcd93f50173361af2bdeefde51dab53ffe48f"
+    "build-lock.json": "a035513b77e7f2294d479843bca718b71cb312c2498f0b8f5197d532633d1437"
   },
-  "build_script_sha256": "8befbf71c632bbeb9b1904642f2fd1badd185990ca3d933d6fb603b34213528d",
+  "build_script_sha256": "47061e1a30bb7b5ddbbb464af6788cbbbc5cfeb4718bdc34a76fdaf2c7175efe",
   "python": "3.13.14",
-  "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
-  "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
   "dependencies": {
     "capstone": "5.0.9",
     "unicorn": "2.1.4",
@@ -227,7 +236,7 @@
   "device_io": false,
   "acceptance": {
     "successful": true,
-    "tests_run": 122,
+    "tests_run": 133,
     "resource_checks_passed": true,
     "reference_mkii_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
     "historical_test_fixture_stages": [

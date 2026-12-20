@@ -1,4 +1,4 @@
-"""Build the opt-in stable SORT candidate from an exact MkI Custom21 rebuild."""
+"""Build Custom22 from an exact MkI Custom21 rebuild."""
 import json
 
 from build_custom21 import (BASE, OUTPUT as SOURCE, apply_allocation, link_allocation,
@@ -63,7 +63,7 @@ def build_custom22(original):
         raise ValueError("MkI size or container round trip changed")
     label = LABEL.rstrip(b"\0").decode()
     manifest.update(
-        status="Offline candidate only. Device checks pending.", release=label,
+        status="Offline build. See TESTING.md for separate hardware results.", release=label,
         revision="custom22", source_revision="Custom21", device_version_label=label,
         app_protocol_version=label, device_build_date=DATE.rstrip(b"\0").decode(),
         input_image_sha256=SOURCE_IMAGE_SHA, input_syx_sha256=SOURCE_SYX_SHA,
@@ -75,6 +75,10 @@ def build_custom22(original):
         permitted_custom22_regions=[list(map(hex, r)) for r in allowed],
         sort_hooks=[dict(address=hex(a), expected=e, symbol=n) for a, e, n in BOUNDARIES],
         installed=False, hardware_verified=False)
+    # The parent inherits these historical status notes from earlier builds.
+    # Its Unison and live reassignment repairs are already part of Custom21.
+    manifest.pop("unmerged_repairs", None)
+    manifest.pop("start_clock_hardware_acceptance", None)
     manifest["symbols"].update({k: hex(v) for k, v in result.symbols.items()})
     manifest["linked_section_bytes"] = sum(s["data"] for s in manifest["sections"])
     manifest["total_new_code_and_data_bytes"] = manifest["linked_section_bytes"] + manifest["copy_block_code_bytes"]
@@ -86,6 +90,7 @@ def build_custom22(original):
         ordering="Ascending first group until output worker or first release, then lowest free voice",
         overflow="Keep the first eight distinct held pitches. Ignore the ninth until it is played again.",
         restoration="Fill a released routed voice with the lowest waiting pitch beyond both capacities.",
+        setting_transition="Entering or leaving SORT releases notes on all four sequencers and resets voice allocation.",
         assignment_changes="Release changed owners and retain the paired ledger on capacity changes.",
         grouping="High bit of the gate count marks the initial unsampled group. No extra timer or RAM.")
     return syx, image, manifest

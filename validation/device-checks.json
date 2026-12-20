@@ -1,61 +1,85 @@
 {
-  "release": "6.0.8-custom.21",
-  "date": "2026-10-11",
-  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
-  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
-  "scope": "Summary of completed device sessions. Separate from fresh offline acceptance results.",
-  "device_midi": {
-    "status": "pass",
-    "modes": [
-      "Mono",
-      "Poly",
-      "Chord",
-      "Multitrack",
-      "Stochastic",
-      "Matriceal",
-      "Domino"
+  "release": "6.0.8-custom.22",
+  "date": "2026-12-20",
+  "output_syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
+  "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240",
+  "scope": "OXI ONE MkI, OXI App 2.1.0, USB MIDI Port 1 at 60 BPM and 24 clocks per quarter note.",
+  "usb_identity_confirmed": true,
+  "playback": {
+    "sequencer_3_modes": [
+      "mono",
+      "poly",
+      "chord",
+      "multitrack",
+      "stochastic",
+      "matriceal",
+      "domino"
     ],
-    "persistent_mode_history": true,
-    "playback_attacks": 171,
-    "playback_releases": 171,
-    "note_events_during_all_seven_loads": 0,
-    "Stop_and_responsive_identity_checks": "pass",
-    "restored_saved_pattern_playback_pairs": 132,
-    "saved_pattern_bytes_unchanged_in_MIDI_session": true
+    "mode_runs": {
+      "plays": 7,
+      "sq3_on": 171,
+      "sq3_off": 171,
+      "total_on": 423,
+      "total_off": 423,
+      "max_event_error_ms": 3.265
+    },
+    "other_runs": {
+      "plays": 11,
+      "sq3_on": 225,
+      "sq3_off": 225,
+      "total_on": 621,
+      "total_off": 621,
+      "max_event_error_ms": 3.416
+    },
+    "passing_runs_only": {
+      "plays": 18,
+      "sq3_on": 396,
+      "sq3_off": 396,
+      "total_on": 1044,
+      "total_off": 1044,
+      "max_event_error_ms": 3.416
+    },
+    "totals_include_sequencer_2": true,
+    "timing_tolerance_ms": 5,
+    "silent_volatile_transfers_including_restore": 21,
+    "saved_scene_matched_events_before_and_after": [
+      112,
+      112
+    ],
+    "two_project_headers_and_eight_populated_patterns_verified": true
   },
-  "essential_rack_checks": {
-    "CV05_live_reassignment": "essential independent-owner and clean Stop listening check passes; extra variants not physically tested",
-    "SORT_Unison": "pass by owner listening: SORT all four outputs and one assigned voice; Unison all four and other-sequencer ownership",
-    "Domino_CV_Gate": "essential checks pass by owner listening: eight programmed clips, live keyboard on all four pairs, HARMON upper voice, clean Stops",
-    "save_power_cycle_retention": "pass by owner: SORT, four output assignments, saved pattern playback and clean Stop after off/on/reload"
+  "observations_outside_passing_totals": {
+    "startup": {
+      "test_status": "fail",
+      "note_ons": 34,
+      "note_offs": 34,
+      "channel": 1,
+      "resolution": "Loading the saved project explicitly restored the expected two-part playback. The initial active project was not confirmed."
+    },
+    "repeat_at_stop": {
+      "status": "fail",
+      "expected": 138,
+      "matched": 138,
+      "extra_note": 50,
+      "host_Stop_s": 8.250437,
+      "extra_on_s": 8.250931,
+      "extra_off_s": 8.251072,
+      "cause": "undetermined at simultaneous repeat and Stop",
+      "every_note_released": true,
+      "check": "Both repeat types passed with Stop 125 ms before and after the scheduled attack. Host times do not establish device order or audible duration."
+    }
   },
-  "physical_scope": {
-    "domino": "Eight programmed clips: four voices, reduced voices, glide off/on, note repeats, trigger repeats, TIE and LEG; live keyboard release/retrigger/Stop on all four pairs.",
-    "sort": "Four assigned outputs and one assigned voice; held-note ordering and restoration.",
-    "unison": "All four pairs; final release and separate sequencer ownership.",
-    "live_assignment": "Normal polarity, pair 1; independent CV and Gate owners, then clean Stop.",
-    "harmon": "One changing upper voice, monitored on pair 2.",
-    "power_cycle": "Owner saved test scene, powered off/on and reloaded; SORT, four output assignments, HARMON playback and Stop retained."
+  "physical_checks": {
+    "front_panel_version_and_date": "pending",
+    "eurorack_hold_and_routing": "pending",
+    "save_power_cycle_reload": "pending"
   },
-  "not_physically_tested": [
-    "Live disconnection/reconnection",
-    "Inverted-gate reassignment",
-    "Separate unchanged-output observation during live reassignment",
-    "Calibrated pitch voltage",
-    "Measured glide curve",
-    "Full electrical timing or jitter"
-  ],
-  "recording_limits": [
-    "Outputs were auditioned individually through a mono voice/VCA.",
-    "Some receive-only captures cover only part of the owner-controlled playback. Physical verdicts are owner observations, not inferred MIDI results.",
-    "No before-restart saved-byte snapshot was taken; power-cycle results do not assert whole-project byte identity."
-  ],
-  "preparation_correction": "The initial silent clip had zero probabilities because native defaults were omitted by the host. Corrected preparation and explicit negative controls passed; no firmware change.",
+  "limits": "USB MIDI cannot establish physical gate behavior, pitch voltage or interrupt timing. The raw captures and personal backups remain local.",
   "supporting_records_sha256": {
-    "analysis/custom21-device-midi-2026-10-11/final-validation.json": "e4df0021aff266c08aefc91ba487dfb8ac1789a88789e2415e1baf820110d46a",
-    "analysis/custom21-device-cv-2026-10-11/session-observations.json": "c5753a97509951362f0cc61ef2e3b9d90f9f269a15a106c6e5c435ee86f39c35",
-    "analysis/custom21-device-cv-2026-10-11/post-restart-saved-data-validation.json": "8424352a0ee2880365f610e455f5d4b63a3fe875c1ac4c052289101b8a2c7c39",
-    "analysis/custom21-device-cv-2026-10-11/manual-capture-inventory.json": "f46f0fb6a94be1b96314cbd51c0d2d14adda89e7346f84a8b74b066339977d3c"
-  },
-  "supporting_records_location": "Retained in the original development workspace. Personal patterns, raw session captures and project backups are not bundled in this handoff."
+    "automated_validation": "f858c8b7e82f5f05093524ada1fe08a64f6693e22802fe62dff2cbb60fdb2eb5",
+    "after_install_usb": "fb07573431e08c377c258882f628410b788ad19385f33229c0212f236823beca",
+    "startup": "11e1b61da288976000a7c7339ef2e4e89457133dc779ba294c44c5550b2e0b54",
+    "saved_data_readback": "63b9e3bd5dab213e468a8df66c4fee87be345551bf48415a05118dc3e133ba2e",
+    "repeat_controls": "e868bbd1f8d393b1a3e4925b606457b9eefbc74e8d27926d898a1845be2ecfc1"
+  }
 }

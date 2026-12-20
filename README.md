@@ -1,8 +1,10 @@
-# OXI ONE MkI — Custom21
+# OXI ONE MkI — Custom22
 
-Custom21 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware **6.0.8**. It adds Domino step controls, four Domino voices over CV/Gate, more Chord scales, and a new way to assign CV/Gate voices. It also fixes several note and gate issues.
+Custom22 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware **6.0.8**. It adds Domino step controls, four Domino voices over CV/Gate, more Chord scales, and a new way to assign CV/Gate voices. It also fixes several note and gate issues.
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
+
+**New in Custom22** — In Poly and Chord modes, [SORT](#sort) keeps held notes on the same CV/Gate outputs as you change a chord. This update also fixes gates that could stay open after you reassigned another output. [See what changed since Custom21](CUSTOM22.md).
 
 - [Download the firmware](#download-the-firmware)
 - [Install it on your MkI](#install-it-on-your-mki)
@@ -13,11 +15,11 @@ Custom21 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware 
 
 ## Download the firmware
 
-Download **[OXI_ONE_MkI_6.0.8-custom.21.syx](OXI_ONE_MkI_6.0.8-custom.21.syx)**. This is the file you install on the MkI. It sits beside this README in the main folder.
+Download **[OXI_ONE_MkI_6.0.8-custom.22.syx](OXI_ONE_MkI_6.0.8-custom.22.syx)**. This is the file you install on the MkI. It sits beside this README in the main folder.
 
-Open the link, then click **Download raw file** on GitHub. Keep the `.syx` file ending.
+Open the link, then click **Download raw file** on GitHub. Keep the `.syx` file ending. The [SHA-256 checksum](SHA256SUMS) lets you verify your download.
 
-You also need:
+Have these ready before starting.
 
 - A USB data cable.
 - [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0). Open **Assets** on that page to find the app download.
@@ -31,7 +33,7 @@ You can install the ready-made file above or [build your own copy](#build-from-s
 
 Save your current project on the OXI. Connect it by USB and use OXI App to back up your projects. Check that the backup files are on your computer.
 
-**Keep those backups.** Custom21 can load old Domino patterns, but official 6.0.8 cannot read Domino patterns saved with the new settings. Keep backups of your custom projects in a separate folder.
+**Keep your original backups.** Custom22 reads Custom21 projects and uses the same pattern format. Official 6.0.8 cannot read Domino patterns saved with the custom settings. Save backups of custom projects separately so you can go back to your original projects later.
 
 ### Load the update
 
@@ -40,12 +42,12 @@ These steps use **OXI App 2.1.0**.
 1. Stop playback. Unplug the CV/Gate and MIDI cables. Leave USB connected.
 2. In OXI App, choose **OXI ONE → Firmware**.
 3. Click **⋯** beside the installed version, then **Update Firmware from File**.
-4. Open **`OXI_ONE_MkI_6.0.8-custom.21.syx`**.
+4. Open **`OXI_ONE_MkI_6.0.8-custom.22.syx`**.
 5. Follow the app's prompts. Keep power and USB connected until the MkI has finished the update and restarted.
 6. On the MkI, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**.
-7. Check for **SW: 6.0.8-custom.21** and **Oct 10 2026** on the screen.
+7. Check for **SW: 6.0.8-custom.22** and **Dec 20 2026** on the screen.
 
-OXI App shows only **6.0.8**, so check the full version on the MkI itself. You can now reconnect your instruments.
+OXI App shows only **6.0.8**, so check the full version on the MkI itself. Load the project you want to play, check its output assignments, then reconnect your instruments.
 
 If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable.
 
@@ -134,29 +136,31 @@ In Chord mode, hold **Shift** and turn **knob 3 (Scale)**. The list now has **31
 
 The default chords fit the chosen scale. Some **Type** choices can still add notes outside it.
 
-### SORT: assign CV/Gate voices by pitch
+### SORT
 
-Press **Shift + Back**, then open **Analog → CV & Gate voice allocation** and choose **SORT**.
+In **Poly** and **Chord**, SORT assigns the notes of an opening chord to CV/Gate voices from low to high. Voice 1 gets the lowest note. Once a note is sounding, it stays on its own oscillator as you add or release other notes. This works for live playing and overlapping sequenced notes.
 
-In Poly and Chord modes, Voice 1 plays the lowest held note. The other voices follow in pitch order. As you release lower notes, higher notes that are still held take their place. This also works with just one output assigned.
+Stop playback. Press **Shift + Back**, open **Analog → CV & Gate voice allocation** and choose **SORT**. Switching into or out of SORT releases held notes on all four sequencers.
 
-**Sustained notes:** Adding or releasing a note can make SORT move other held notes to different CV/Gate outputs. This can switch which oscillator plays a note while it is still sounding, in both live and sequenced playing.
+Play **C, E and G** together. They go to Voices 1, 2 and 3. Release E and play A above G. A takes the free Voice 2. C and G keep playing on Voices 1 and 3 without retriggering.
 
-Choose SORT while stopped. Turning it on or off releases held notes on all four sequencers.
+**Playing one note at a time.** SORT groups notes that arrive before the first CV/Gate update or key release. Later notes take the lowest-numbered free voice, even if you play a lower note. Release everything and the next note starts on Voice 1.
 
-SORT can remember eight different pitches. If you hold more, it keeps the eight lowest. To bring back a higher note that was dropped, release it and play it again. In other modes, SORT uses the usual LRU behavior.
+**When all voices are busy.** With one output, the first note keeps playing while you hold it. When you free a voice, the lowest waiting pitch takes it. SORT remembers up to eight different pitches. If you play a ninth, free a slot and play that note again. Repeating the same pitch uses one voice and the first release frees it.
+
+Other sequencer modes use LRU while SORT is selected.
 
 **LRU, LOW and Unison** are still in the same menu. With Unison, one held note plays on all assigned voices. More notes spread across those voices.
 
 ## Fixes and playback changes
 
-These fixes apply as soon as you install Custom21:
+Custom22 includes the earlier Domino and Unison fixes as well as the new CV/Gate changes.
 
 - **Domino chords:** upper voices change during TIE even when the lowest note stays the same.
 - **Domino MIDI pitch:** transpose keeps the full pitch shift, including downward shifts and whole octaves.
 - **Domino MOD lanes:** shifting a MOD lane leaves the other note data in place.
 - **Unison note release:** outputs return to notes that are still held. Each sequencer closes its gates when its last note is released. Releasing a note on one sequencer leaves the others alone.
-- **Changing outputs:** when you move a sounding gate to another sequencer, the old note stops. You can still assign CV and Gate on their own.
+- **Changing outputs.** Moving a sounding gate to another sequencer stops the old note. Moving an unused output now leaves the other voices able to release normally, including on Stop. This works with SORT, LRU, LOW and Unison. CV and Gate can still be assigned separately.
 - **Loading Domino patterns:** changing from another mode no longer sends stray MIDI note-off messages.
 - **Repeats:** pitch, velocity and gate length follow the repeat settings.
 - **Gate knob:** slow turns go past 99% and select TIE and LEG in that order.
@@ -165,13 +169,13 @@ These fixes apply as soon as you install Custom21:
 
 The source in this folder is the code for the changes. The build adds it to the original MkI 6.0.8 firmware file, which you download from OXI. OXI's full firmware source is not included.
 
-The default build produces Custom21. The optional [Custom22 test build](CUSTOM22.md) keeps held notes on their CV/Gate outputs in SORT. It still needs testing on a MkI.
+The default build makes the same Custom22 file as the download. See [BUILD.md](BUILD.md) for exact input checksums and [TESTING.md](TESTING.md) for the test results.
 
 ### 1. Get the tools and files
 
-Use an **Apple silicon Mac** with:
+We tested the build on an **Apple silicon Mac** with these tools.
 
-- **Xcode 26.6** from [Apple's Xcode downloads](https://developer.apple.com/xcode/resources/). Open it once to finish setup. In Terminal, run `clang --version`. It must show **Apple clang 21.0.0 (`clang-2100.1.1.101`)**.
+- **Xcode 27.0** from [Apple's Xcode downloads](https://developer.apple.com/xcode/resources/). Open it once to finish setup. In Terminal, run `clang --version`. The verified version is **Apple clang 21.0.0 (`clang-2100.3.34.2`)**.
 - **uv**, which sets up Python and its packages. Follow the [uv install guide](https://docs.astral.sh/uv/getting-started/installation/), then open a new Terminal window.
 
 On this GitHub page, choose **Code → Download ZIP** and unzip it. Download the original **`oxi_one_6_0_8.syx`** from [OXI's 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8) into your **Downloads** folder.
@@ -198,10 +202,10 @@ Each build needs a new or empty output folder. If `build` is already in use, cha
 
 ### 4. Install the result
 
-A successful build creates this file:
+A successful build places the firmware here.
 
 ```text
-build/OXI_ONE_MkI_6.0.8-custom.21.syx
+build/OXI_ONE_MkI_6.0.8-custom.22.syx
 ```
 
 Install it with OXI App using the [steps above](#install-it-on-your-mki).
@@ -215,7 +219,7 @@ If you see **SHA-256 mismatch**, the build found a file it did not expect. Check
 3. In OXI App, use **Update Firmware from File** to load the original **`oxi_one_6_0_8.syx`**.
 4. Keep power and USB connected until the update and restart finish.
 5. Check the MkI's version screen. It should show **6.0.8** with no Custom name.
-6. Restore the project backups you made before installing Custom21.
+6. Restore the project backups you made while running official firmware.
 
 Official firmware cannot read Domino patterns saved with the new custom settings.
 

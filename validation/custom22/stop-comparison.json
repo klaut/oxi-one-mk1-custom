@@ -1,0 +1,177 @@
+{
+  "scope": "Offline execution, sequencer 3. Supplied USB MIDI queue, 60 BPM, settled step interval supplied at start, 198 clock messages at the recorded scheduled times. The host submission offset is only a timing control. Actual USB delivery, audio, physical gate and hardware interrupt timing are outside this test.",
+  "official_sha256": "3608b0b6b64d9754523da05d08ce5673ae57e77a3e0c3c379056f2e1096e168d",
+  "custom22_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240",
+  "patterns": {
+    "original_repeat": "Domino trigger repeats with fixed +3 repeat modulation",
+    "original_steps": "Domino 1/16 steps",
+    "custom22": "CV3c note repeats with pitch accumulation"
+  },
+  "cases": [
+    {
+      "pattern": "original_repeat",
+      "order": "one tick early",
+      "stop_s": 8.2501,
+      "attacks": 33,
+      "releases": 33,
+      "last_pitch": 48,
+      "last_attack_s": 8.0002,
+      "last_release_s": 8.1252,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_repeat",
+      "order": "Stop first",
+      "stop_s": 8.2502,
+      "attacks": 33,
+      "releases": 33,
+      "last_pitch": 48,
+      "last_attack_s": 8.0002,
+      "last_release_s": 8.1252,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_repeat",
+      "order": "attack first",
+      "stop_s": 8.2502,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2502,
+      "last_release_s": 8.2502,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_repeat",
+      "order": "one tick late",
+      "stop_s": 8.2503,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2502,
+      "last_release_s": 8.2503,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_repeat",
+      "order": "host submission offset",
+      "stop_s": 8.2504,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2502,
+      "last_release_s": 8.2504,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_steps",
+      "order": "one tick early",
+      "stop_s": 8.2501,
+      "attacks": 33,
+      "releases": 33,
+      "last_pitch": 48,
+      "last_attack_s": 8.0002,
+      "last_release_s": 8.1252,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_steps",
+      "order": "Stop first",
+      "stop_s": 8.2502,
+      "attacks": 33,
+      "releases": 33,
+      "last_pitch": 48,
+      "last_attack_s": 8.0002,
+      "last_release_s": 8.1252,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_steps",
+      "order": "attack first",
+      "stop_s": 8.2502,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2502,
+      "last_release_s": 8.2502,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_steps",
+      "order": "one tick late",
+      "stop_s": 8.2503,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2502,
+      "last_release_s": 8.2503,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "original_steps",
+      "order": "host submission offset",
+      "stop_s": 8.2504,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2502,
+      "last_release_s": 8.2504,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "custom22",
+      "order": "one tick early",
+      "stop_s": 8.2502,
+      "attacks": 33,
+      "releases": 33,
+      "last_pitch": 48,
+      "last_attack_s": 8.0002,
+      "last_release_s": 8.1252,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "custom22",
+      "order": "Stop first",
+      "stop_s": 8.2503,
+      "attacks": 33,
+      "releases": 33,
+      "last_pitch": 48,
+      "last_attack_s": 8.0002,
+      "last_release_s": 8.1252,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "custom22",
+      "order": "attack first",
+      "stop_s": 8.2503,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2503,
+      "last_release_s": 8.2503,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "custom22",
+      "order": "one tick late",
+      "stop_s": 8.2504,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2503,
+      "last_release_s": 8.2504,
+      "post_stop_checks_silent": true
+    },
+    {
+      "pattern": "custom22",
+      "order": "host submission offset",
+      "stop_s": 8.2504,
+      "attacks": 34,
+      "releases": 34,
+      "last_pitch": 50,
+      "last_attack_s": 8.2503,
+      "last_release_s": 8.2504,
+      "post_stop_checks_silent": true
+    }
+  ]
+}

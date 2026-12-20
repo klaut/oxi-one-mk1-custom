@@ -1,4 +1,4 @@
-"""Extra offline comparisons. Supply the output directory of build.py --candidate."""
+"""Extra offline comparisons. Supply the output directory of build.py."""
 import hashlib
 from itertools import product
 import json

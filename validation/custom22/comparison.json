@@ -1,0 +1,697 @@
+{
+  "images": {
+    "official": "3608b0b6b64d9754523da05d08ce5673ae57e77a3e0c3c379056f2e1096e168d",
+    "custom_21": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
+    "custom_22": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240"
+  },
+  "shared_harmonizer_checks_per_image": 1080,
+  "first_clock_attacks_equal": [
+    {
+      "mode": "Mono",
+      "leader": "Poly",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        64
+      ]
+    },
+    {
+      "mode": "Mono",
+      "leader": "Poly",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        65
+      ]
+    },
+    {
+      "mode": "Mono",
+      "leader": "Poly",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        69
+      ]
+    },
+    {
+      "mode": "Mono",
+      "leader": "Chord",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        64
+      ]
+    },
+    {
+      "mode": "Mono",
+      "leader": "Chord",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        65
+      ]
+    },
+    {
+      "mode": "Mono",
+      "leader": "Chord",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        69
+      ]
+    },
+    {
+      "mode": "Poly",
+      "leader": "Poly",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        88,
+        60,
+        76
+      ]
+    },
+    {
+      "mode": "Poly",
+      "leader": "Poly",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        89,
+        62,
+        77
+      ]
+    },
+    {
+      "mode": "Poly",
+      "leader": "Poly",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        93,
+        65,
+        81
+      ]
+    },
+    {
+      "mode": "Poly",
+      "leader": "Chord",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        88,
+        60,
+        76
+      ]
+    },
+    {
+      "mode": "Poly",
+      "leader": "Chord",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        89,
+        62,
+        77
+      ]
+    },
+    {
+      "mode": "Poly",
+      "leader": "Chord",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        93,
+        65,
+        81
+      ]
+    },
+    {
+      "mode": "Multitrack",
+      "leader": "Poly",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        60,
+        64,
+        67,
+        72
+      ]
+    },
+    {
+      "mode": "Multitrack",
+      "leader": "Poly",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        62,
+        65,
+        69,
+        74
+      ]
+    },
+    {
+      "mode": "Multitrack",
+      "leader": "Poly",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        65,
+        69,
+        72,
+        77
+      ]
+    },
+    {
+      "mode": "Multitrack",
+      "leader": "Chord",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        60,
+        64,
+        67,
+        72
+      ]
+    },
+    {
+      "mode": "Multitrack",
+      "leader": "Chord",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        62,
+        65,
+        69,
+        74
+      ]
+    },
+    {
+      "mode": "Multitrack",
+      "leader": "Chord",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        65,
+        69,
+        72,
+        77
+      ]
+    },
+    {
+      "mode": "Stochastic",
+      "leader": "Poly",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        60,
+        64
+      ]
+    },
+    {
+      "mode": "Stochastic",
+      "leader": "Poly",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        62,
+        65
+      ]
+    },
+    {
+      "mode": "Stochastic",
+      "leader": "Poly",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        65,
+        69
+      ]
+    },
+    {
+      "mode": "Stochastic",
+      "leader": "Chord",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        60,
+        64
+      ]
+    },
+    {
+      "mode": "Stochastic",
+      "leader": "Chord",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        62,
+        65
+      ]
+    },
+    {
+      "mode": "Stochastic",
+      "leader": "Chord",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        65,
+        69
+      ]
+    },
+    {
+      "mode": "Matriceal",
+      "leader": "Poly",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        60,
+        72,
+        84,
+        84
+      ]
+    },
+    {
+      "mode": "Matriceal",
+      "leader": "Poly",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        62,
+        74,
+        86,
+        86
+      ]
+    },
+    {
+      "mode": "Matriceal",
+      "leader": "Poly",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        65,
+        77,
+        89,
+        89
+      ]
+    },
+    {
+      "mode": "Matriceal",
+      "leader": "Chord",
+      "chord": [
+        60,
+        64,
+        67
+      ],
+      "attacks": [
+        60,
+        72,
+        84,
+        84
+      ]
+    },
+    {
+      "mode": "Matriceal",
+      "leader": "Chord",
+      "chord": [
+        62,
+        65,
+        69
+      ],
+      "attacks": [
+        62,
+        74,
+        86,
+        86
+      ]
+    },
+    {
+      "mode": "Matriceal",
+      "leader": "Chord",
+      "chord": [
+        65,
+        69,
+        72
+      ],
+      "attacks": [
+        65,
+        77,
+        89,
+        89
+      ]
+    }
+  ],
+  "sort_events": {
+    "custom_21": [
+      {
+        "mode": "Poly",
+        "action": "off",
+        "note": 64,
+        "instructions": 967,
+        "voices": [
+          60,
+          67,
+          -1
+        ],
+        "gate_writes": [
+          1,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Poly",
+        "action": "on",
+        "note": 69,
+        "instructions": 698,
+        "voices": [
+          60,
+          67,
+          69
+        ],
+        "gate_writes": [
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Poly",
+        "action": "off",
+        "note": 60,
+        "instructions": 1289,
+        "voices": [
+          67,
+          69,
+          -1
+        ],
+        "gate_writes": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Poly",
+        "action": "on",
+        "note": 55,
+        "instructions": 1350,
+        "voices": [
+          55,
+          67,
+          69
+        ],
+        "gate_writes": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "off",
+        "note": 64,
+        "instructions": 967,
+        "voices": [
+          60,
+          67,
+          -1
+        ],
+        "gate_writes": [
+          1,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "on",
+        "note": 69,
+        "instructions": 698,
+        "voices": [
+          60,
+          67,
+          69
+        ],
+        "gate_writes": [
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "off",
+        "note": 60,
+        "instructions": 1289,
+        "voices": [
+          67,
+          69,
+          -1
+        ],
+        "gate_writes": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "on",
+        "note": 55,
+        "instructions": 1350,
+        "voices": [
+          55,
+          67,
+          69
+        ],
+        "gate_writes": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "custom_22": [
+      {
+        "mode": "Poly",
+        "action": "off",
+        "note": 64,
+        "instructions": 434,
+        "voices": [
+          60,
+          -1,
+          67
+        ],
+        "gate_writes": [
+          1
+        ]
+      },
+      {
+        "mode": "Poly",
+        "action": "on",
+        "note": 69,
+        "instructions": 484,
+        "voices": [
+          60,
+          69,
+          67
+        ],
+        "gate_writes": [
+          1
+        ]
+      },
+      {
+        "mode": "Poly",
+        "action": "off",
+        "note": 60,
+        "instructions": 443,
+        "voices": [
+          -1,
+          69,
+          67
+        ],
+        "gate_writes": [
+          0
+        ]
+      },
+      {
+        "mode": "Poly",
+        "action": "on",
+        "note": 55,
+        "instructions": 486,
+        "voices": [
+          55,
+          69,
+          67
+        ],
+        "gate_writes": [
+          0
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "off",
+        "note": 64,
+        "instructions": 434,
+        "voices": [
+          60,
+          -1,
+          67
+        ],
+        "gate_writes": [
+          1
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "on",
+        "note": 69,
+        "instructions": 484,
+        "voices": [
+          60,
+          69,
+          67
+        ],
+        "gate_writes": [
+          1
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "off",
+        "note": 60,
+        "instructions": 443,
+        "voices": [
+          -1,
+          69,
+          67
+        ],
+        "gate_writes": [
+          0
+        ]
+      },
+      {
+        "mode": "Chord",
+        "action": "on",
+        "note": 55,
+        "instructions": 486,
+        "voices": [
+          55,
+          69,
+          67
+        ],
+        "gate_writes": [
+          0
+        ]
+      }
+    ]
+  },
+  "limits": "Static leader, supplied clock and scan inputs, offline Thumb execution only."
+}

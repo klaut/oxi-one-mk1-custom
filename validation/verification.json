@@ -1,54 +1,124 @@
 {
   "successful": true,
-  "verified_at_utc": "2026-10-11T15:59:17.363701+00:00",
-  "release": "6.0.8-custom.21",
-  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
-  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
-  "build_script_sha256": "8befbf71c632bbeb9b1904642f2fd1badd185990ca3d933d6fb603b34213528d",
+  "scope": "Offline verification only. See device-checks.json for physical test status.",
+  "verified_at_utc": "2026-12-20T22:36:51.683686+00:00",
+  "release": "6.0.8-custom.22",
+  "output_syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
+  "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240",
+  "build_script_sha256": "47061e1a30bb7b5ddbbb464af6788cbbbc5cfeb4718bdc34a76fdaf2c7175efe",
+  "source_manifest_sha256": "6cecb056619dfa7c2ea25263704942b6b3205a51a9ee98dc7582e8c1264f494a",
   "clean_build": {
     "separate_source_only_copy": true,
     "fresh_python_environment": true,
     "previous_custom_firmware_used_as_input": false,
-    "packaged_custom21_present_in_source_copy": false,
     "only_firmware_build_input": "official MkI 6.0.8 SysEx",
-    "release_stages_verified": 8,
+    "release_stages_verified": 9,
     "historical_test_control_stages_verified": 17,
-    "source_inputs_verified": 161,
-    "original_source_files_unchanged": 148,
-    "build_path_contained_spaces": true,
-    "tested_package_reproduced_byte_for_byte": true
+    "source_inputs_verified": 165,
+    "path_with_spaces": true,
+    "default_and_test_builds_identical_to_device_package": true
   },
   "acceptance": {
-    "successful": true,
-    "tests_run": 122,
+    "tests_run": 133,
     "failures": 0,
+    "historical_sort_controls": 5,
+    "audited_sources_unchanged": 152,
+    "entrypoint_checks": 5,
     "reference_mkii_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
-    "sources_unchanged_during_audit": true
-  },
-  "entrypoint_checks": {
-    "successful": true,
-    "tests_run": 5,
-    "report": "entrypoint-checks.json"
+    "official_harmon_degree_checks_per_image": 1080,
+    "matching_first_clock_cases": 30,
+    "stable_voices": {
+      "capacity": {
+        "cases": 64,
+        "waiting": "lowest held, preserve attributes"
+      },
+      "continuity": {
+        "cases": 24,
+        "held_CV_gate_bytes_unchanged": true
+      },
+      "bounds": {
+        "unique_keys": 8,
+        "ninth_ignored": true,
+        "first_release": true
+      },
+      "build": {
+        "reproduced": true,
+        "retained_Domino_bytes": true,
+        "free_bytes": 82
+      },
+      "initial_group": {
+        "cases": 192,
+        "cutoff": "first worker or release"
+      },
+      "capacity_edits": {
+        "cases_per_version": 56,
+        "Custom21_failures": 24,
+        "Custom22_failures": 0
+      },
+      "live": {
+        "Poly_key_releases": true,
+        "Chord_generated": true,
+        "slots": 4
+      },
+      "overlapping_playback": {
+        "cases": 8,
+        "unchanged_outer_voices": true
+      },
+      "partial_release_after_assignment": 16,
+      "seeded_events": 1920,
+      "routes": {
+        "cases": 96,
+        "ALL_with_voice_one_released": true
+      },
+      "velocity_ALL": true
+    }
   },
   "resources": {
     "successful": true,
     "workloads_per_image_per_pass": 40,
     "identical_fresh_passes_per_image": 2,
-    "sort_workloads": 6,
     "transition_workloads_per_image": {
       "custom20": 7,
-      "custom21": 7
+      "custom22": 7
     },
-    "transition_identical_fresh_passes": 2,
+    "custom21_sort": {
+      "workloads": 6,
+      "total_event_instructions": 165508,
+      "max_event_instructions": 3475,
+      "peak_stack_bytes": 264
+    },
+    "custom22_sort": {
+      "workloads": 6,
+      "total_event_instructions": 72054,
+      "max_event_instructions": 2394,
+      "peak_stack_bytes": 248
+    },
+    "idle_output": {
+      "custom21_policy_0": {
+        "instructions": 1264,
+        "peak_stack_bytes": 84
+      },
+      "custom22_policy_0": {
+        "instructions": 1270,
+        "peak_stack_bytes": 84
+      },
+      "custom21_policy_3": {
+        "instructions": 1264,
+        "peak_stack_bytes": 84
+      },
+      "custom22_policy_3": {
+        "instructions": 1296,
+        "peak_stack_bytes": 84
+      }
+    },
+    "free_bytes": 82,
     "additional_heap_bytes": 0,
-    "transition_new_persistent_ram_bytes": 0,
-    "metric": "Reached Thumb instructions, not cycles or wall time",
     "physical_timing_verified": false
   },
   "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
     "python": "3.13.14",
-    "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
-    "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
     "dependencies": {
       "capstone": "5.0.9",
       "unicorn": "2.1.4",
@@ -57,27 +127,15 @@
   },
   "device_io_during_clean_build": false,
   "device_results": "device-checks.json",
-  "report_note": "The unchanged acceptance runner retains its original 2026-10-10 date and candidate_packaged=false field. This fresh wrapper run occurred on 2026-10-11 and exported the verified package only after acceptance and resource checks passed. Historical provenance inputs are not new passes.",
-  "reports": {
-    "clean-build.json": {
-      "sha256": "bd0149df145b5af5bf0b43fd78d9f6851beb281eed9c057d89938ad0e9d8c6e8",
-      "uncompressed_sha256": "bd0149df145b5af5bf0b43fd78d9f6851beb281eed9c057d89938ad0e9d8c6e8"
-    },
-    "Custom21-manifest.json": {
-      "sha256": "ec1433d5170ab67d738983f8864731bf810b6355bb5a8b869010c24393bc6a10",
-      "uncompressed_sha256": "ec1433d5170ab67d738983f8864731bf810b6355bb5a8b869010c24393bc6a10"
-    },
-    "build.log": {
-      "sha256": "4e530072009943e698fca2ecccbe1900233a1734d9a5451c7e8891a6f0152a1c",
-      "uncompressed_sha256": "4e530072009943e698fca2ecccbe1900233a1734d9a5451c7e8891a6f0152a1c"
-    },
-    "custom21-validation.json.gz": {
-      "sha256": "1d7078c93957c89038ae819aa30ab938752339598694c89770a53504a2bcfdd0",
-      "uncompressed_sha256": "df85dc04d829f06e1a5adc108042c07cd9d5dbb9dcf865c5581f4f6e942f4de0"
-    },
-    "custom21-benchmark.json.gz": {
-      "sha256": "9f0b94c7ebc0406196e090ddf712766e8979cd00e1acf4a2173797d638ae5f51",
-      "uncompressed_sha256": "daf67a3ccb952bd2f0150a33c75d916531b5d2ca4314688cc5d84da312e26d65"
-    }
+  "reports_sha256": {
+    "clean-build.json": "e56e9cc7fada492f09ea3dcae8f07774470f01e88f797450c71a4140c8d56be6",
+    "Custom22-manifest.json": "95f0580f5b26755e56d437be5ff6a15edd3c75af36e9ed6fa69d0bfef4aa13a9",
+    "build.log": "7f03e96e76858a5b719784a0da7877de3e60964523d35543261159be19935fcb",
+    "custom22-validation.json.gz": "28a51a74e57851bf53d914ca59afd441a5d76aedcaa4e14b379293daf81e7fd2",
+    "custom22-benchmark.json.gz": "045f6598098e0e9a1634cc0688ea6e26f5b492d579f345304928a5217dd32146",
+    "entrypoint-checks.json": "7ab869d310e074972af25485f3ffa4c48a193c202c4eec438ecd3b4a11e48fa3",
+    "custom22/compare.py": "0b9995cbd166554a46548a721790644f66cd6bc3c5f50c505bf6f8186c4621fd",
+    "custom22/comparison.json": "9700b1901f2eedc19456073bfb3917091859d383e70bda32fb48940635a2b688",
+    "custom22/stop-comparison.json": "b48dcc219cea64d5b46c322eabbe3518437b49a2b497b536369acbf72f25752d"
   }
 }

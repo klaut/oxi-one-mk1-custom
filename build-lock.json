@@ -1,5 +1,5 @@
 {
-  "release": "6.0.8-custom.21",
+  "release": "6.0.8-custom.22",
   "official_syx_sha256": "d02247daecdb1f81f7459f57bac6508da104afc367bc61aa3851d1fb187ea9ef",
   "reference_mkii_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
   "stages": {
@@ -107,6 +107,5 @@
       "syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
       "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240"
     }
-  },
-  "candidate": "6.0.8-custom.22"
+  }
 }

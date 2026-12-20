@@ -1,114 +1,149 @@
-# Custom21 verification — 11 October 2026
+# Custom22 verification
 
-All results here refer to the exact Custom21 SysEx SHA-256
-`88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905`.
-The decoded image SHA-256 is
-`d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90`.
+The file under test is [OXI_ONE_MkI_6.0.8-custom.22.syx](OXI_ONE_MkI_6.0.8-custom.22.syx).
+Its [SHA-256](SHA256SUMS) is
+`3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e`.
+The [build instructions](BUILD.md) cover reproducing the file and checking
+the reports. [Custom21 results](https://github.com/klaut/oxi-one-mk1-custom/blob/v6.0.8-custom.21/TESTING.md)
+are separate.
 
-## Fresh handoff verification
+## Hardware status
+
+OXI App 2.1.0 installed Custom22 on a MkI on 20 December 2026. The device
+reported `6.0.8-custom.22` over USB. The [device summary](validation/device-checks.json)
+covers the USB session and identifies the checks still awaiting observation.
 
 | Check | Result |
 | --- | --- |
-| Clean release build from official MkI 6.0.8 | PASS; all eight required stages match their pinned hashes |
-| Separate source copy and fresh Python environment | PASS; generated Custom21 matches the tested package byte for byte |
-| Build entry-point rejection checks | PASS; 5 tests |
-| Complete Custom21 acceptance run | PASS; all 122 methods, zero failures |
-| Resource checks | PASS; 40 workloads per image repeated twice, 6 SORT workloads, and 7 transition workloads per image repeated twice |
-| Release and historical test-control builds | PASS; all 25 stages match their pinned hashes |
+| USB firmware identity and responsiveness | Passed |
+| All seven sequencer modes on USB MIDI | Passed |
+| Saved HARMON playback after loading the project | Passed before and after the test clips |
+| Stop at the exact repeat boundary | One additional attack and immediate release, described below |
+| Front-panel version and date | Pending |
+| Physical CV/Gate sustain, reassignment and Stop | Pending |
+| Save, power off, restart and reload | Pending |
 
-The [verification summary](validation/verification.json) records the fresh run,
-environment and report checksums. The [clean-build record](validation/clean-build.json)
-lists every source input and build stage; the [complete log](validation/build.log)
-includes all 122 test results. Detailed [acceptance](validation/custom21-validation.json.gz)
-and [resource](validation/custom21-benchmark.json.gz) reports are gzip-compressed
-JSON. The [build-entry checks](validation/entrypoint-checks.json) and
-[patch manifest](validation/Custom21-manifest.json) are included separately.
+### USB MIDI playback
 
-The separate copy contained only supplied source/provenance inputs and the new
-entry point. It had no downloadable Custom21 file, old custom binaries or decoded
-MkI firmware. The MkI vendor input and, for tests only, the MkII reference were
-supplied explicitly. All intermediate firmware was generated from source in a
-new output directory. The path contained spaces to exercise ordinary path handling.
+The host sent 24 clocks per quarter note at 60 BPM on USB MIDI Port 1.
+Sequencer 2 played a Poly source on channel 2 while sequencer 3 played
+temporary patterns on channel 3. The seven modes ran in order on the same
+device, followed by targeted clips.
 
-The unchanged acceptance runner retains its original report date and its own
-`candidate_packaged: false` field. The wrapper exported the verified package only
-after tests and resource checks passed. The fresh run time is recorded separately
-in `clean-build.json` and the verification summary.
-
-The verified environment is Python 3.13.14, Apple clang 21.0.0
-`clang-2100.1.1.101` from Xcode 26.6, macOS 26.7.1 on Apple silicon, and the exact
-three versions in [requirements.txt](requirements.txt).
-
-The packaging trials exposed omitted r8–r10 and Parity1–3 historical test
-fixtures. The build orchestration was corrected to generate them from source,
-and the complete clean run was restarted. No firmware source or acceptance assertion changed.
-
-## What the offline tests exercise
-
-The integrated suite runs original and patched ARM Thumb instructions in bounded
-Unicorn fixtures. It covers Domino playback/repeats, probability and contours,
-TIE/LEG and HARMON, live keys, editors and Undo/Redo, pattern storage, seven modes
-and four sequencer slots, SORT/Unison, assignment changes, output cleanup, release
-identity, container checks and permitted patch regions.
-
-The Custom21 transition tests retain explicit Custom20 negative controls for
-live owner reassignment and cross-mode Domino loading. They include independent
-CV/Gate changes, normal/inverted gates, disconnected outputs, unchanged owners,
-valid and rejected imports, real output workers and Stop.
-
-The resource checks use 40 workloads per image with two identical fresh passes,
-six SORT workloads, and seven additional assignment/load workloads repeated twice
-per image. They record reached instructions and bounded stack depth. They do not
-measure CPU percentage, wall-clock execution time, interrupt jitter or whole-device
-stack margin.
-
-The earlier research repository’s 739-method audit is historical background.
-It is not counted as a fresh run of this focused handoff. Compressed audit inputs
-under [provenance/](provenance/) are also historical records, not new test passes.
-
-## Completed device MIDI session
-
-The installed device identified itself as `6.0.8-custom.21` before and after the
-checks. One persistent mode history ran **Mono → Poly → Chord → Multitrack →
-Stochastic → Matriceal → Domino**. All seven loads emitted zero Note On or Note
-Off messages; expected All Notes Off controller messages were checked separately.
-Playback produced **171 attacks and 171 releases**, with the expected routing,
-timing and clean Stop.
-
-The original saved-pattern playback subsequently passed **132 attack/release
-pairs**, and its saved data remained byte-identical during that MIDI session.
-The later rack/power-cycle session has a separate scope below.
-
-## Completed essential rack checks
-
-These are owner listening and gate observations through Braids/Quad VCA, with
-individual outputs auditioned in turn. They are not inferred from MIDI traffic.
-
-| Check | Observed result |
+| Scope | Observed result |
 | --- | --- |
-| Domino chord CV/Gate and reduced voice count | All four output pairs pass; removed voices close |
-| Glide comparison, note repeats and trigger repeats | Expected audible behavior and clean Stop |
-| TIE and LEG | Changed/reduced chords and shared-note behavior pass on all four pairs |
-| Domino live keys | Release, retrigger and Stop pass on all four pairs |
-| SORT in Poly | Ascending order and restoration pass with four assigned voices and one assigned voice |
-| Unison | Final release passes on all four pairs; separate sequencer ownership passes |
-| Live assignment | Normal-polarity pair 1 passes independent CV/Gate reassignment and Stop |
-| HARMON | One changing upper voice passes on pair 2 |
-| Save, power off/on and reload | SORT, four output assignments, HARMON playback and Stop retained |
+| Mono, Poly, Chord, Multitrack, Stochastic, Matriceal and Domino | 171 attacks and 171 releases on sequencer 3 |
+| Poly held notes, Domino voice count, glide settings, repeats, TIE and LEG | 225 attacks and 225 releases on sequencer 3 in 11 passing runs |
+| Both sequencers across those 18 runs | 1,044 attacks and 1,044 releases |
+| Temporary transfers including restoration | 21 acknowledged, with no Note On or Note Off during transfer |
+| Saved Poly source and Domino HARMON with TIE | 112 of 112 events matched in each of two separate runs |
+| Saved data | The reference header and two tested patterns matched the pre-installation reads. A later readback matched both project headers and all eight populated patterns against their local copies. |
 
-The initial silent rack clip was a host-preparation error: omitted native defaults
-left lane probabilities at zero. Corrected clips and explicit negative controls
-passed; firmware bytes were unchanged. Early cabling/assignment mistakes were
-corrected before the corresponding listening checks were accepted.
+The largest matching timing error in the 18 runs was 3.416 ms against a
+5 ms tolerance. Stochastic was checked for pitch range, cadence, velocity
+and matching releases. MIDI results cannot establish which oscillator
+sounded or whether a physical gate stayed open. Personal projects and raw
+recordings are excluded from this repository.
 
-Physical live disconnection/reconnection, inverted-gate reassignment and a
-separate unchanged-output observation during live reassignment were not run.
-Those variants have offline coverage only. Calibrated pitch voltage, glide curves
-and electrical timing/jitter were not measured. Some receive-only recordings
-cover only part of the owner-controlled playback. There was no before-restart
-saved-byte snapshot, so the power-cycle result does not claim whole-project byte
-identity.
+### Two observations outside the passing totals
 
-The [device summary](validation/device-checks.json) records these limits and
-hashes of the supporting session records. Full raw captures and personal project
-backups remain in the development workspace and are not part of this handoff.
+**Startup project.** The first playback after installation produced 34
+notes on channel 1, all released. That failed the expected two-part HARMON
+check. The active project at startup was unconfirmed. Explicitly loading
+the saved project restored the expected playback. The restart test below
+checks what is retained after saving.
+
+**Stop during a repeat.** In one run, the host received all 138 expected
+events plus a Note On and Note Off for MIDI note 50. The repeat was due at
+8.250 s. The host submitted Stop at 8.250437 s and received the two messages
+at 8.250931 s and 8.251072 s. The host timestamps do not establish audible
+duration or the order in which the device processed events. No note remained
+held. Both note and trigger repeats passed with Stop 125 ms before and
+125 ms after the attack.
+
+An [offline comparison](validation/custom22/stop-comparison.json) exercised
+the two possible orders. When Stop ran first, there was no final attack.
+When the attack ran first, Stop released it immediately. This happened
+with Custom22 note repeats and with official MkI 6.0.8 using its own Domino
+trigger repeats or ordinary steps at the same spacing. The stock firmware
+lacks the added per-note Domino repeat control. The comparison used a
+simulated USB input queue. The firmware and timing tolerance were unchanged.
+
+## Physical checks to complete
+
+Use a spare project and keep the original backup. One oscillator can be
+used to listen to each output in turn. Stop playback before repatching.
+
+1. Check **Shift + Back → System → FW & HW Version** for
+   **6.0.8-custom.22** and **Dec 20 2026**.
+2. With SORT and four assigned voices, hold C, E and G. Release E and add
+   A. Check that G continues on Voice 3 without a gap or a fresh attack.
+   Try a lower replacement, then free Voice 1. Compare live and sequenced
+   overlapping notes in Poly and Chord, including a rolled opening chord.
+3. Test one assigned voice, then four, with more held pitches than voices.
+   Release a sounding key. Check that the lowest waiting pitch takes the
+   free voice. After all releases the next note should start on Voice 1.
+4. While three voices sound, move the unused fourth CV to another
+   sequencer. Check the remaining voices and Stop. Restore the routing
+   and repeat for Gate 4. Record which policies and gate polarities were
+   actually heard. The offline tests include LRU, LOW, Unison, inverted
+   gates and disconnected outputs.
+5. Restore the intended assignments, save the test project, power off
+   completely and restart. Check the active project. Reload the saved
+   copy and confirm SORT, routing, playback and a clean Stop.
+
+## Offline verification
+
+The clean build started from the official MkI 6.0.8 SysEx in a fresh Python
+environment. The source copy contained no prebuilt firmware. The default
+build and the full test build both reproduced the file used for the device
+session byte for byte.
+
+| Check | Result |
+| --- | --- |
+| Build stages | Nine firmware stages and 17 historical test controls matched their hashes |
+| Build entry point and release files | Five rejection checks and five package checks passed |
+| Integrated acceptance | 133 tests passed, including five historical pitch-order controls on Custom21 |
+| Assignment change followed by Stop | 24 failures in 56 Custom21 cases, zero in 56 Custom22 cases |
+| HARMON across official MkI, Custom21 and Custom22 | 1,080 degree and octave checks per image and 30 matching first-clock cases |
+| Resource checks | 40 workloads per image in two identical passes, six SORT workloads and seven transition workloads per image |
+
+The [voice tests](tests/test_custom22.py) cover the opening group, per-voice
+continuity, waiting pitches, duplicates, overflow, route edits and Stop.
+The [separate comparison](validation/custom22/comparison.json) supplies
+stationary Poly and Chord leaders to Mono, Poly, Multitrack, Stochastic and
+Matriceal followers. The integrated suite covers Domino HARMON separately.
+
+### SORT measurements
+
+Across six workloads, each run played eight descending notes and released
+them in ascending order. The tests used one, four and eight voices in Poly
+and Chord. Counts include the original output and gate routines up to
+their hardware boundaries.
+
+| Measurement | Custom21 | Custom22 |
+| --- | ---: | ---: |
+| Instructions for all 96 note events | 165,508 | 72,054 |
+| Largest single event | 3,475 | 2,394 |
+| Peak stack in the SORT workloads | 264 bytes | 248 bytes |
+| Idle output update with SORT | 1,264 | 1,296 |
+| Idle output update with LRU | 1,264 | 1,270 |
+| Free bytes in audited flash regions | 70 | 82 |
+
+The note events used 56% fewer instructions in this comparison. The periodic
+output update does slightly more work. Instruction counts do not measure
+device CPU percentage or interrupt timing. Stack depth applies to the tested
+paths. Physical voltage, glide curves and jitter remain unmeasured.
+
+### Evidence
+
+The [verification summary](validation/verification.json) records the build
+environment and report hashes. The [clean build](validation/clean-build.json),
+[manifest](validation/Custom22-manifest.json), [entry checks](validation/entrypoint-checks.json)
+and [complete build log](validation/build.log) describe the release inputs
+and results. The [acceptance](validation/custom22-validation.json.gz) and
+[resource](validation/custom22-benchmark.json.gz) reports are gzip-compressed JSON.
+
+The offline runner uses bounded ARM Thumb execution with simulated peripherals,
+clock, scan and storage inputs. Its packaging and hardware flags apply only to
+that run. The build exports the file after the tests and resource checks pass.

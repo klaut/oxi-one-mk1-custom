@@ -1,14 +1,14 @@
 # Historical build evidence
 
-These gzip files preserve exact historical audit/capture bytes. The original
-builders use their hashes, release identity and acceptance fields to guard the
-dependency chain. The clean build expands them into its own `work/analysis`
-directory. They are historical inputs, not evidence that a fresh run has passed.
+The gzip files preserve the exact bytes from earlier audits and recordings.
+The builders check their hashes, firmware identities and results before
+rebuilding the dependent patches. The clean build expands these inputs into
+its own `work/analysis` directory.
 
-`SOURCE_SHA256SUMS` pins every compressed input. All historical source files
-referenced by the current release’s protected source checks are supplied without
-modification. The Custom16 MIDI capture is a small regression fixture showing
-that an earlier clock model passed while its device result failed; it is not a
-Custom21 capture. No personal saved project or pattern backup is included.
+[SOURCE_SHA256SUMS](../SOURCE_SHA256SUMS) pins every compressed input. The
+Custom16 MIDI capture records an older clock model that passed its offline
+checks but failed on the device. It is a regression fixture. Personal saved
+projects and pattern backups are excluded.
 
-Fresh evidence is produced by `build.py --test`; see [BUILD.md](../BUILD.md).
+Run the [full build and tests](../BUILD.md#run-the-full-tests) to generate
+fresh evidence for Custom22.

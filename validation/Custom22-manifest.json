@@ -1,8 +1,8 @@
 {
-  "status": "offline Custom21 candidate; installation and physical checks pending",
+  "status": "Offline build. See TESTING.md for separate hardware results.",
   "baseline_syx_sha256": "761314b1c34ccc48b6ac55cb2628d0527f64b089a2a3dae373cab53d6a4247e2",
-  "image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
-  "free_bytes": 70,
+  "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240",
+  "free_bytes": 82,
   "format_enabled": true,
   "ui_enabled": true,
   "playback_enabled": true,
@@ -124,81 +124,81 @@
     },
     {
       "address": 134320280,
-      "data": 164,
-      "object": "voice_sorted.c",
-      "section": ".text.sorted_gates"
+      "data": 140,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_assignment"
+    },
+    {
+      "address": 134320420,
+      "data": 20,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_after_cv_on"
     },
     {
       "address": 134320680,
-      "data": 104,
-      "object": "voice_sorted.c",
+      "data": 113,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_setting"
     },
     {
-      "address": 134320784,
-      "data": 32,
-      "object": "voice_slots.c",
-      "section": ".text.front"
+      "address": 134320796,
+      "data": 20,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_enabled"
     },
     {
       "address": 134321090,
-      "data": 32,
-      "object": "unison_release.S",
-      "section": ".text.unison_gate_fallback"
-    },
-    {
-      "address": 134321122,
-      "data": 32,
-      "object": "voice_slot_bridges_4.S",
-      "section": ".text.voice_cv_release"
-    },
-    {
-      "address": 134321154,
-      "data": 20,
-      "object": "voice_slot_bridges_3.S",
-      "section": ".text.voice_gate_release"
-    },
-    {
-      "address": 134321174,
-      "data": 16,
-      "object": "custom21_reset.S",
-      "section": ".text.voice_reset_all"
-    },
-    {
-      "address": 134321322,
-      "data": 26,
-      "object": "voice_slot_bridges_6.S",
-      "section": ".text.voice_reset_startup_bridge"
-    },
-    {
-      "address": 134321348,
-      "data": 18,
-      "object": "custom21_transitions.S",
-      "section": ".text.custom21_load_mode"
-    },
-    {
-      "address": 134321870,
-      "data": 86,
-      "object": "voice_slots.c",
+      "data": 70,
+      "object": "custom22_slots.c",
       "section": ".text.voice_release"
     },
     {
-      "address": 134321956,
-      "data": 68,
-      "object": "voice_sorted_bridges.S",
+      "address": 134321160,
+      "data": 28,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_lowest"
+    },
+    {
+      "address": 134321322,
+      "data": 44,
+      "object": "custom22_sort.S",
+      "section": ".text.voice_sorted_off_bridge"
+    },
+    {
+      "address": 134321870,
+      "data": 40,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_on_bridge"
+    },
+    {
+      "address": 134321910,
+      "data": 40,
+      "object": "unison_release.S",
+      "section": ".text.unison_active_note"
+    },
+    {
+      "address": 134321950,
+      "data": 32,
+      "object": "custom22_slots.c",
+      "section": ".text.front"
+    },
+    {
+      "address": 134321982,
+      "data": 26,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_copy"
+    },
+    {
+      "address": 134322008,
+      "data": 18,
+      "object": "custom21_capacity.S",
+      "section": ".text.voice_idle"
     },
     {
       "address": 134322206,
       "data": 22,
       "object": "unison_release.S",
       "section": ".text.unison_cv_fallback"
-    },
-    {
-      "address": 134322256,
-      "data": 5,
-      "object": "voice_sorted.c",
-      "section": ".rodata.sort_name"
     },
     {
       "address": 134322276,
@@ -208,81 +208,105 @@
     },
     {
       "address": 134323228,
-      "data": 232,
-      "object": "voice_sorted.c",
+      "data": 200,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_event"
     },
     {
-      "address": 134323460,
-      "data": 64,
-      "object": "voice_sorted_bridges.S",
-      "section": ".text.voice_sorted_off_bridge"
+      "address": 134323428,
+      "data": 76,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_emit"
     },
     {
-      "address": 134323524,
-      "data": 16,
-      "object": "voice_sorted.c",
-      "section": ".rodata.choices"
-    },
-    {
-      "address": 134323760,
-      "data": 152,
-      "object": "voice_slots.c",
-      "section": ".text.voice_acquire"
-    },
-    {
-      "address": 134323912,
-      "data": 124,
-      "object": "custom21_capacity.S",
-      "section": ".text.voice_capacity"
-    },
-    {
-      "address": 134324036,
+      "address": 134323504,
       "data": 36,
       "object": "voice_slot_bridges_2.S",
       "section": ".text.voice_cv_acquire"
     },
     {
-      "address": 134325340,
-      "data": 140,
-      "object": "custom21_transitions.S",
-      "section": ".text.custom21_assignment"
+      "address": 134323760,
+      "data": 172,
+      "object": "custom21_capacity.S",
+      "section": ".text.voice_capacity"
     },
     {
-      "address": 134325480,
-      "data": 84,
-      "object": "voice_sorted.c",
+      "address": 134323932,
+      "data": 140,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_gates"
+    },
+    {
+      "address": 134325340,
+      "data": 60,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_stop"
     },
     {
-      "address": 134325564,
+      "address": 134325400,
       "data": 56,
       "object": "voice_slot_bridges_1.S",
       "section": ".text.voice_gate_acquire"
     },
     {
-      "address": 134325620,
+      "address": 134325456,
       "data": 44,
       "object": "custom21_reset.S",
       "section": ".text.voice_reset_sequence"
     },
     {
-      "address": 134325664,
-      "data": 40,
+      "address": 134325500,
+      "data": 44,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_output_boundary"
+    },
+    {
+      "address": 134325544,
+      "data": 32,
       "object": "unison_release.S",
-      "section": ".text.unison_active_note"
+      "section": ".text.unison_gate_fallback"
+    },
+    {
+      "address": 134325576,
+      "data": 32,
+      "object": "voice_slot_bridges_4.S",
+      "section": ".text.voice_cv_release"
+    },
+    {
+      "address": 134325608,
+      "data": 26,
+      "object": "voice_slot_bridges_6.S",
+      "section": ".text.voice_reset_startup_bridge"
+    },
+    {
+      "address": 134325634,
+      "data": 20,
+      "object": "voice_slot_bridges_3.S",
+      "section": ".text.voice_gate_release"
+    },
+    {
+      "address": 134325654,
+      "data": 18,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_load_mode"
+    },
+    {
+      "address": 134325672,
+      "data": 16,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_reset_all"
+    },
+    {
+      "address": 134325688,
+      "data": 16,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_after_cv_off"
     },
     {
       "address": 134326808,
-      "data": 104,
-      "object": "voice_sorted.c",
-      "section": ".text.sorted_emit"
-    },
-    {
-      "address": 134326912,
-      "data": 30,
-      "object": "voice_sorted.c",
-      "section": ".text.copy_note"
+      "data": 134,
+      "object": "custom22_slots.c",
+      "section": ".text.voice_acquire"
     },
     {
       "address": 134408754,
@@ -933,8 +957,16 @@
       "0x8019098"
     ],
     [
+      "0x8019138",
+      "0x801913c"
+    ],
+    [
       "0x8019226",
       "0x8019228"
+    ],
+    [
+      "0x8019299",
+      "0x801929c"
     ],
     [
       "0x80192b0",
@@ -949,11 +981,11 @@
       "0x8019324"
     ],
     [
-      "0x8019768",
-      "0x801976a"
+      "0x8019424",
+      "0x8019426"
     ],
     [
-      "0x8019855",
+      "0x8019850",
       "0x8019858"
     ],
     [
@@ -1100,10 +1132,10 @@
     }
   ],
   "base": "official MkI 6.0.8",
-  "revision": "custom21",
+  "revision": "custom22",
   "model": "mki",
-  "input_syx_sha256": "ddbc1d19efb303b2d193748d880a9378a9485a5bebc417b2010568eeacecf0d5",
-  "output_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+  "input_syx_sha256": "88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905",
+  "output_syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
   "image_bytes": 477184,
   "syx_bytes": 956940,
   "packets": 233,
@@ -1252,14 +1284,14 @@
     "domino_repeat_advance": "0x8035c63",
     "domino_repeat_tick": "0x8034cdd",
     "domino_transport_reset": "0x80315ed",
-    "voice_capacity": "0x8019ec9",
+    "voice_capacity": "0x8019e31",
     "firmware_0x08019377": "0x8019377",
     "firmware_0x08019355": "0x8019355",
     "firmware_0x0801949B": "0x801949b",
     "firmware_0x080194D7": "0x80194d7",
-    "unison_active_note": "0x801a5a1",
+    "unison_active_note": "0x80196f7",
     "unison_cv_fallback": "0x801981f",
-    "unison_gate_fallback": "0x80193c3",
+    "unison_gate_fallback": "0x801a529",
     "gate_on_continue": "0x801976b",
     "note_on_return": "0x801968b",
     "cv_on_continue": "0x80198e1",
@@ -1279,26 +1311,38 @@
     "domino_off_adapter": "0x8078349",
     "native_sequence_stop": "0x80316c3",
     "native_setting": "0x801627d",
-    "voice_acquire": "0x8019e31",
-    "voice_release": "0x80196cf",
-    "voice_reset_sequence": "0x801a575",
-    "voice_reset_all": "0x8019417",
+    "voice_acquire": "0x801aa19",
+    "voice_release": "0x80193c3",
+    "voice_reset_sequence": "0x801a4d1",
+    "voice_reset_all": "0x801a5a9",
     "voice_cleanup_assignment": "0x8019865",
-    "voice_gate_acquire": "0x801a53d",
-    "voice_cv_acquire": "0x8019f45",
-    "voice_gate_release": "0x8019403",
-    "voice_cv_release": "0x80193e3",
-    "voice_reset_startup_bridge": "0x80194ab",
+    "voice_gate_acquire": "0x801a499",
+    "voice_cv_acquire": "0x8019d31",
+    "voice_gate_release": "0x801a583",
+    "voice_cv_release": "0x801a549",
+    "voice_reset_startup_bridge": "0x801a569",
     "voice_sorted_event": "0x8019c1d",
-    "voice_sorted_stop": "0x801a4e9",
+    "voice_sorted_stop": "0x801a45d",
     "voice_sorted_setting": "0x8019229",
-    "voice_sorted_on_bridge": "0x8019725",
-    "voice_sorted_off_bridge": "0x8019d05",
+    "voice_sorted_on_bridge": "0x80196cf",
+    "voice_sorted_off_bridge": "0x80194ab",
     "native_cv_release": "0x80169b9",
     "native_assignment_continue": "0x8019f6d",
-    "custom21_assignment": "0x801a45d",
+    "custom21_assignment": "0x8019099",
     "custom21_assignment_original": "0x801648d",
-    "custom21_load_mode": "0x80194c5"
+    "custom21_load_mode": "0x801a597",
+    "output_continue": "0x801877d",
+    "indexed_gate_on": "0x801963d",
+    "indexed_gate_off": "0x801901f",
+    "sort_output_boundary": "0x801a4fd",
+    "sort_after_cv_on": "0x8019125",
+    "sort_after_cv_off": "0x801a5b9",
+    "sort_enabled": "0x801929d",
+    "sort_lowest": "0x8019409",
+    "sort_copy": "0x801973f",
+    "sort_emit": "0x8019ce5",
+    "sort_gates": "0x8019edd",
+    "voice_idle": "0x8019759"
   },
   "permitted_r8_regions": [
     [
@@ -1581,16 +1625,16 @@
   },
   "validation_limits": "Bounded instruction execution is not boot, physical timing, flash persistence, voltage or gate verification",
   "changed_bytes_from_r7_before_identity": 9197,
-  "source_revision": "Custom20",
+  "source_revision": "Custom21",
   "comparison_syx_sha256": "f5d683ec74b26289f458a3be8f88efc9b3bbd103b59cfc99d80db778d84c321f",
   "comparison_image_sha256": "2fbc141e40b2a7131015c321142efc4f6d1a48ac933066b5005173355c4505f6",
   "mkii_reference_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
-  "device_version_label": "6.0.8-custom.21",
-  "device_build_date": "Oct 10 2026",
+  "device_version_label": "6.0.8-custom.22",
+  "device_build_date": "Dec 20 2026",
   "changed_bytes_from_custom12": 7559,
-  "linked_section_bytes": 10844,
+  "linked_section_bytes": 10832,
   "copy_block_code_bytes": 244,
-  "total_new_code_and_data_bytes": 11088,
+  "total_new_code_and_data_bytes": 11076,
   "permitted_parity_regions": [
     [
       "0x800f594",
@@ -1887,7 +1931,7 @@
   ],
   "ram_layout_change": false,
   "additional_heap_allocation": 0,
-  "scope": "Reviewed MkII Domino behavior with retained MkI fixes; reject repeated modulation and dropped transpose; preserve independent initial/repeat ownership, MkI routing and storage; owner-approved trigger C0 shapes fresh-note velocity and is inherited by nested note repeats; fresh trigger-repeat gates use the actual attack time, including nested note bursts; native Domino Start refreshes its tempo/rate interval before preparing the first deadline and repeats; internal master-clock Start makes the new timer period active before enabling the counter; Domino LEG is selectable and replaces complete chords with new-note-before-old-note release ordering, shared-pitch ownership and CV voice retargeting; slow Gate turns select 99, TIE and LEG in both directions; active-only Unison release/accounting repair; optional ascending Poly/Chord CV/Gate ranks; CV-05 live owner-change cleanup and cross-mode unowned-repeat-release repair",
+  "scope": "Reviewed MkII Domino behavior with retained MkI fixes; reject repeated modulation and dropped transpose; preserve independent initial/repeat ownership, MkI routing and storage; owner-approved trigger C0 shapes fresh-note velocity and is inherited by nested note repeats; fresh trigger-repeat gates use the actual attack time, including nested note bursts; native Domino Start refreshes its tempo/rate interval before preparing the first deadline and repeats; internal master-clock Start makes the new timer period active before enabling the counter; Domino LEG is selectable and replaces complete chords with new-note-before-old-note release ordering, shared-pitch ownership and CV voice retargeting; slow Gate turns select 99, TIE and LEG in both directions; active-only Unison release/accounting repair; optional ascending Poly/Chord CV/Gate ranks; CV-05 live owner-change cleanup and cross-mode unowned-repeat-release repair. Stable SORT voices for Poly/Chord and live capacity changes.",
   "retained_repairs": [
     "HARMON TIE compares upper sounding notes",
     "No release of unsounded repeat notes",
@@ -1902,17 +1946,15 @@
     "Domino LEG follows TIE in the existing Gate editor",
     "LEG compares and transitions every sounding voice, including HARMON and dropped voices"
   ],
-  "unmerged_repairs": "Unison1 CV-02/CV-03/CV-04 changes are separate; CV-05 live reassignment remains open",
   "trigger_c0_decision": "Owner approved 6 October 2026: positive C0 strengthens successive trigger repeats, negative C0 softens them; apply the existing curve to each selected note's base velocity",
   "trigger_gate_repair": "Custom13 USB MIDI captures showed immediate middle-repeat releases; the pinned Custom12 comparison and independent attack-relative gate contracts establish the correction",
   "start_tempo_repair": "Custom14 USB capture after a stopped 60-to-30 BPM edit exposed stale initial repeat timing; official 6.0.8 and Custom14 native per-sequencer Start retain the old interval in the bounded reproduction",
   "start_clock_repair": "Custom16 still fails the physical first-clock interval despite the transient-ARPE model passing. This candidate requests an explicit timer update with URS set and UDIS clear, completes peripheral writes, restores CR1, and calls native Start. The chip-level cause of Custom16's failed transfer is not established.",
-  "start_clock_hardware_acceptance": "Pending; Custom16's failed capture remains a failed historical result. Model passes are not device acceptance.",
   "legato_decision": "Owner requested proper LEG selection and chord handling on 10 October 2026; intentionally repairs the shared MkI/MkII same-root upper-voice limitation rather than preserving it",
-  "release": "6.0.8-custom.21",
-  "app_protocol_version": "6.0.8-custom.21",
+  "release": "6.0.8-custom.22",
+  "app_protocol_version": "6.0.8-custom.22",
   "official_source_syx_sha256": "d02247daecdb1f81f7459f57bac6508da104afc367bc61aa3851d1fb187ea9ef",
-  "input_image_sha256": "086c9533dc3352af7c29c931d1876850e0058e72467a80a26408bd9dab6e4a3e",
+  "input_image_sha256": "d929aeb4e7c46b5863539d498d4c1ed6f8924052cb7905ccc9222e47a1488a90",
   "previous_identity_promotion": {
     "previous_internal_name": "6.0.8-parity.8",
     "changed_bytes": 9,
@@ -2375,81 +2417,81 @@
     },
     {
       "address": 134320280,
-      "data": 164,
-      "object": "voice_sorted.c",
-      "section": ".text.sorted_gates"
+      "data": 140,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_assignment"
+    },
+    {
+      "address": 134320420,
+      "data": 20,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_after_cv_on"
     },
     {
       "address": 134320680,
-      "data": 104,
-      "object": "voice_sorted.c",
+      "data": 113,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_setting"
     },
     {
-      "address": 134320784,
-      "data": 32,
-      "object": "voice_slots.c",
-      "section": ".text.front"
+      "address": 134320796,
+      "data": 20,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_enabled"
     },
     {
       "address": 134321090,
-      "data": 32,
-      "object": "unison_release.S",
-      "section": ".text.unison_gate_fallback"
-    },
-    {
-      "address": 134321122,
-      "data": 32,
-      "object": "voice_slot_bridges_4.S",
-      "section": ".text.voice_cv_release"
-    },
-    {
-      "address": 134321154,
-      "data": 20,
-      "object": "voice_slot_bridges_3.S",
-      "section": ".text.voice_gate_release"
-    },
-    {
-      "address": 134321174,
-      "data": 16,
-      "object": "custom21_reset.S",
-      "section": ".text.voice_reset_all"
-    },
-    {
-      "address": 134321322,
-      "data": 26,
-      "object": "voice_slot_bridges_6.S",
-      "section": ".text.voice_reset_startup_bridge"
-    },
-    {
-      "address": 134321348,
-      "data": 18,
-      "object": "custom21_transitions.S",
-      "section": ".text.custom21_load_mode"
-    },
-    {
-      "address": 134321870,
-      "data": 86,
-      "object": "voice_slots.c",
+      "data": 70,
+      "object": "custom22_slots.c",
       "section": ".text.voice_release"
     },
     {
-      "address": 134321956,
-      "data": 68,
-      "object": "voice_sorted_bridges.S",
+      "address": 134321160,
+      "data": 28,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_lowest"
+    },
+    {
+      "address": 134321322,
+      "data": 44,
+      "object": "custom22_sort.S",
+      "section": ".text.voice_sorted_off_bridge"
+    },
+    {
+      "address": 134321870,
+      "data": 40,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_on_bridge"
+    },
+    {
+      "address": 134321910,
+      "data": 40,
+      "object": "unison_release.S",
+      "section": ".text.unison_active_note"
+    },
+    {
+      "address": 134321950,
+      "data": 32,
+      "object": "custom22_slots.c",
+      "section": ".text.front"
+    },
+    {
+      "address": 134321982,
+      "data": 26,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_copy"
+    },
+    {
+      "address": 134322008,
+      "data": 18,
+      "object": "custom21_capacity.S",
+      "section": ".text.voice_idle"
     },
     {
       "address": 134322206,
       "data": 22,
       "object": "unison_release.S",
       "section": ".text.unison_cv_fallback"
-    },
-    {
-      "address": 134322256,
-      "data": 5,
-      "object": "voice_sorted.c",
-      "section": ".rodata.sort_name"
     },
     {
       "address": 134322276,
@@ -2459,81 +2501,105 @@
     },
     {
       "address": 134323228,
-      "data": 232,
-      "object": "voice_sorted.c",
+      "data": 200,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_event"
     },
     {
-      "address": 134323460,
-      "data": 64,
-      "object": "voice_sorted_bridges.S",
-      "section": ".text.voice_sorted_off_bridge"
+      "address": 134323428,
+      "data": 76,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_emit"
     },
     {
-      "address": 134323524,
-      "data": 16,
-      "object": "voice_sorted.c",
-      "section": ".rodata.choices"
-    },
-    {
-      "address": 134323760,
-      "data": 152,
-      "object": "voice_slots.c",
-      "section": ".text.voice_acquire"
-    },
-    {
-      "address": 134323912,
-      "data": 124,
-      "object": "custom21_capacity.S",
-      "section": ".text.voice_capacity"
-    },
-    {
-      "address": 134324036,
+      "address": 134323504,
       "data": 36,
       "object": "voice_slot_bridges_2.S",
       "section": ".text.voice_cv_acquire"
     },
     {
-      "address": 134325340,
-      "data": 140,
-      "object": "custom21_transitions.S",
-      "section": ".text.custom21_assignment"
+      "address": 134323760,
+      "data": 172,
+      "object": "custom21_capacity.S",
+      "section": ".text.voice_capacity"
     },
     {
-      "address": 134325480,
-      "data": 84,
-      "object": "voice_sorted.c",
+      "address": 134323932,
+      "data": 140,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_gates"
+    },
+    {
+      "address": 134325340,
+      "data": 60,
+      "object": "custom22_sort.S",
       "section": ".text.voice_sorted_stop"
     },
     {
-      "address": 134325564,
+      "address": 134325400,
       "data": 56,
       "object": "voice_slot_bridges_1.S",
       "section": ".text.voice_gate_acquire"
     },
     {
-      "address": 134325620,
+      "address": 134325456,
       "data": 44,
       "object": "custom21_reset.S",
       "section": ".text.voice_reset_sequence"
     },
     {
-      "address": 134325664,
-      "data": 40,
+      "address": 134325500,
+      "data": 44,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_output_boundary"
+    },
+    {
+      "address": 134325544,
+      "data": 32,
       "object": "unison_release.S",
-      "section": ".text.unison_active_note"
+      "section": ".text.unison_gate_fallback"
+    },
+    {
+      "address": 134325576,
+      "data": 32,
+      "object": "voice_slot_bridges_4.S",
+      "section": ".text.voice_cv_release"
+    },
+    {
+      "address": 134325608,
+      "data": 26,
+      "object": "voice_slot_bridges_6.S",
+      "section": ".text.voice_reset_startup_bridge"
+    },
+    {
+      "address": 134325634,
+      "data": 20,
+      "object": "voice_slot_bridges_3.S",
+      "section": ".text.voice_gate_release"
+    },
+    {
+      "address": 134325654,
+      "data": 18,
+      "object": "custom21_transitions.S",
+      "section": ".text.custom21_load_mode"
+    },
+    {
+      "address": 134325672,
+      "data": 16,
+      "object": "custom21_reset.S",
+      "section": ".text.voice_reset_all"
+    },
+    {
+      "address": 134325688,
+      "data": 16,
+      "object": "custom22_sort.S",
+      "section": ".text.sort_after_cv_off"
     },
     {
       "address": 134326808,
-      "data": 104,
-      "object": "voice_sorted.c",
-      "section": ".text.sorted_emit"
-    },
-    {
-      "address": 134326912,
-      "data": 30,
-      "object": "voice_sorted.c",
-      "section": ".text.copy_note"
+      "data": 134,
+      "object": "custom22_slots.c",
+      "section": ".text.voice_acquire"
     }
   ],
   "capacity_compaction": {
@@ -2546,8 +2612,8 @@
     "replacement_bytes": 208,
     "recovered_bytes": 108,
     "current_entry": "0x8019e2c",
-    "current_body": "0x8019ec8",
-    "placement": "Equivalent compact Thumb implementation, globally packed allocation helpers"
+    "current_body": "0x8019e30",
+    "placement": "Repacked. Preserve shared SORT records on a capacity change."
   },
   "unison_repair": {
     "assembly_unchanged_from_Unison1": true,
@@ -2694,17 +2760,18 @@
       "Poly",
       "Chord"
     ],
-    "ordering": "Lowest held pitch is Voice 1; subsequent voices ascend by pitch",
+    "ordering": "Ascending first group until output worker or first release, then lowest free voice",
     "held_pitch_limit": 8,
-    "overflow": "Keep the eight lowest pitches; displaced higher pitches are forgotten",
+    "overflow": "Keep the first eight distinct held pitches. Ignore the ninth until it is played again.",
     "duplicate_note_policy": "Repeated attack updates the existing pitch; first release releases it",
-    "restoration": "Higher held pitches return when a lower pitch is released",
+    "restoration": "Fill a released routed voice with the lowest waiting pitch beyond both capacities.",
     "attributes": "Each retained note keeps its velocity, gate length and glide when reassigned",
     "unused_ranks": "CV releases and gate closes; ALL stays active while a note is held",
     "velocity_ALL_gate": "Uses the lowest held note's velocity",
-    "setting_transition": "Entering or leaving SORT stops all four sequencers and resets allocator records",
-    "assignment_changes": "Changed owners release the affected physical CV/Gate outputs",
-    "RAM": "Reuses the two existing allocator records per sequencer; no new allocation"
+    "setting_transition": "Entering or leaving SORT releases notes on all four sequencers and resets voice allocation.",
+    "assignment_changes": "Release changed owners and retain the paired ledger on capacity changes.",
+    "RAM": "Reuses the two existing allocator records per sequencer; no new allocation",
+    "grouping": "High bit of the gate count marks the initial unsampled group. No extra timer or RAM."
   },
   "installed": false,
   "hardware_verified": false,
@@ -2907,5 +2974,213 @@
     "new_stack_frame_bytes": 56,
     "new_persistent_RAM_bytes": 0,
     "compaction": "Capacity, assignment initialization and startup reset retain their prior RAM and ABI contracts"
-  }
+  },
+  "changed_bytes_from_custom21": 1702,
+  "permitted_custom22_regions": [
+    [
+      "0x800f800",
+      "0x800f810"
+    ],
+    [
+      "0x8016488",
+      "0x8016494"
+    ],
+    [
+      "0x8018778",
+      "0x801877c"
+    ],
+    [
+      "0x8018fcc",
+      "0x8018fd0"
+    ],
+    [
+      "0x8019012",
+      "0x8019016"
+    ],
+    [
+      "0x8019092",
+      "0x801913c"
+    ],
+    [
+      "0x8019222",
+      "0x80192b2"
+    ],
+    [
+      "0x8019314",
+      "0x8019318"
+    ],
+    [
+      "0x8019320",
+      "0x8019324"
+    ],
+    [
+      "0x801936e",
+      "0x8019372"
+    ],
+    [
+      "0x80193c2",
+      "0x8019426"
+    ],
+    [
+      "0x8019492",
+      "0x8019496"
+    ],
+    [
+      "0x80194aa",
+      "0x80194d6"
+    ],
+    [
+      "0x8019554",
+      "0x8019558"
+    ],
+    [
+      "0x8019638",
+      "0x801963c"
+    ],
+    [
+      "0x80196ca",
+      "0x801976a"
+    ],
+    [
+      "0x801981a",
+      "0x8019834"
+    ],
+    [
+      "0x8019850",
+      "0x8019858"
+    ],
+    [
+      "0x8019864",
+      "0x80198e0"
+    ],
+    [
+      "0x8019bec",
+      "0x8019bf0"
+    ],
+    [
+      "0x8019c1c",
+      "0x8019d54"
+    ],
+    [
+      "0x8019e2c",
+      "0x8019f6c"
+    ],
+    [
+      "0x801a458",
+      "0x801a5c8"
+    ],
+    [
+      "0x801aa14",
+      "0x801aa9e"
+    ],
+    [
+      "0x8031741",
+      "0x8031742"
+    ],
+    [
+      "0x8031862",
+      "0x8031864"
+    ],
+    [
+      "0x8034067",
+      "0x803406a"
+    ],
+    [
+      "0x803439c",
+      "0x80343a0"
+    ],
+    [
+      "0x8034552",
+      "0x8034554"
+    ],
+    [
+      "0x8034760",
+      "0x8034764"
+    ],
+    [
+      "0x8034aa4",
+      "0x8034aa8"
+    ],
+    [
+      "0x8034fb0",
+      "0x8034fb2"
+    ],
+    [
+      "0x80354c2",
+      "0x80354c4"
+    ],
+    [
+      "0x8035b2e",
+      "0x8035b32"
+    ],
+    [
+      "0x8035b9a",
+      "0x8035b9c"
+    ],
+    [
+      "0x8035c61",
+      "0x8035c62"
+    ],
+    [
+      "0x8038ee4",
+      "0x8038ee8"
+    ],
+    [
+      "0x8039f6c",
+      "0x8039f70"
+    ],
+    [
+      "0x803ce0a",
+      "0x803ce0c"
+    ],
+    [
+      "0x803d1b4",
+      "0x803d1b6"
+    ],
+    [
+      "0x803d57a",
+      "0x803d57c"
+    ],
+    [
+      "0x803d9f2",
+      "0x803d9f4"
+    ],
+    [
+      "0x803db30",
+      "0x803db34"
+    ],
+    [
+      "0x804975d",
+      "0x804975e"
+    ],
+    [
+      "0x804a0b5",
+      "0x804a0b6"
+    ],
+    [
+      "0x8068bf8",
+      "0x8068c04"
+    ],
+    [
+      "0x807839a",
+      "0x807839c"
+    ]
+  ],
+  "sort_hooks": [
+    {
+      "address": "0x8018778",
+      "expected": "2de9f04f",
+      "symbol": "sort_output_boundary"
+    },
+    {
+      "address": "0x8019638",
+      "expected": "00254646",
+      "symbol": "sort_after_cv_on"
+    },
+    {
+      "address": "0x8019012",
+      "expected": "002603e0",
+      "symbol": "sort_after_cv_off"
+    }
+  ]
 }
