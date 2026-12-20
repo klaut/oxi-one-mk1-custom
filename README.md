@@ -4,7 +4,7 @@ Custom22 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware 
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
 
-**New in Custom22** — In Poly and Chord modes, [SORT](#sort) keeps held notes on the same CV/Gate outputs as you change a chord. This update also fixes gates that could stay open after you reassigned another output. [See what changed since Custom21](CUSTOM22.md).
+**New in Custom22** — In Poly and Chord modes, [SORT](#sort) keeps held notes on the same CV/Gate outputs as you change a chord. New notes take the lowest-numbered free voice. This update also fixes gates that could stay open after you reassigned another output. [See what changed since Custom21](CUSTOM22.md).
 
 - [Download the firmware](#download-the-firmware)
 - [Install it on your MkI](#install-it-on-your-mki)
@@ -149,6 +149,8 @@ Play **C, E and G** together. They go to Voices 1, 2 and 3. Release E and play A
 **When all voices are busy.** With one output, the first note keeps playing while you hold it. When you free a voice, the lowest waiting pitch takes it. SORT remembers up to eight different pitches. If you play a ninth, free a slot and play that note again. Repeating the same pitch uses one voice and the first release frees it.
 
 Other sequencer modes use LRU while SORT is selected.
+
+Custom22 implements the [Live CV and Gate voice allocation spec](LIVE-VOICE-ALLOCATION-SPEC.md) through SORT. It assigns notes automatically. The routing grid still lets you choose which outputs carry each voice. There is no separate page for assigning individual notes or chord parts to voices.
 
 **LRU, LOW and Unison** are still in the same menu. With Unison, one held note plays on all assigned voices. More notes spread across those voices.
 

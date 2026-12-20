@@ -11,7 +11,7 @@ are separate.
 
 OXI App 2.1.0 installed Custom22 on a MkI on 20 December 2026. The device
 reported `6.0.8-custom.22` over USB. The [device summary](validation/device-checks.json)
-covers the USB session and identifies the checks still awaiting observation.
+records the USB measurements and the owner's front-panel and listening checks.
 
 | Check | Result |
 | --- | --- |
@@ -19,9 +19,16 @@ covers the USB session and identifies the checks still awaiting observation.
 | All seven sequencer modes on USB MIDI | Passed |
 | Saved HARMON playback after loading the project | Passed before and after the test clips |
 | Stop at the exact repeat boundary | One additional attack and immediate release, described below |
-| Front-panel version and date | Pending |
-| Physical CV/Gate sustain, reassignment and Stop | Pending |
-| Save, power off, restart and reload | Pending |
+| Front-panel version and date | Confirmed after restart. The MkI displayed `6.0.8-custom.22` and `Dec 20 2026` |
+| Poly SORT with Plaits and Befaco Out | Passed by ear. Voice 3 held steady, Voice 2 played the three expected notes and Stop silenced the output |
+| Reassigning unused CV 4 to sequencer 1 | Passed by ear. Voice 3 stayed steady and Stop silenced it |
+| Reassigning unused Gate 4 independently | Passed by ear. Voice 3 stayed steady and Stop silenced it |
+| Live Poly with SORT | Passed by ear. G stayed on Voice 3 without retriggering as E was released and a higher A added. Releasing all keys silenced it |
+| Six held notes with four assigned voices | Passed by ear. Adding B then D left G steady on Voice 3. Releasing G selected D first, then releasing D selected B. Releasing B silenced Voice 3 |
+| Live Poly with crossing pitches | Passed by ear. Voice 3 held A as F changed to a lower C and D to a higher B. Releasing A silenced Voice 3 while C and B were held |
+| Poly with only Voice 1 assigned | Passed by ear. G held as E and C were added. Releasing G, C and E gave C, E and silence. A new note sounded immediately |
+| Live Chord on CV 1 and Gate 1 | Passed by ear. Quick changes and overlapping chord pads played cleanly. Releasing all pads silenced the output |
+| Save, power off, restart and reload | Passed. The saved test project opened automatically with SORT and all four CV/Gate pairs intact. Playback and Stop also passed after an explicit reload |
 
 ### USB MIDI playback
 
@@ -50,8 +57,8 @@ recordings are excluded from this repository.
 **Startup project.** The first playback after installation produced 34
 notes on channel 1, all released. That failed the expected two-part HARMON
 check. The active project at startup was unconfirmed. Explicitly loading
-the saved project restored the expected playback. The restart test below
-checks what is retained after saving.
+the saved project restored the expected playback. In a separate test after
+saving, the MkI loaded the saved test project automatically on power-up.
 
 **Stop during a repeat.** In one run, the host received all 138 expected
 events plus a Note On and Note Off for MIDI note 50. The repeat was due at
@@ -69,28 +76,32 @@ trigger repeats or ordinary steps at the same spacing. The stock firmware
 lacks the added per-note Domino repeat control. The comparison used a
 simulated USB input queue. The firmware and timing tolerance were unchanged.
 
-## Physical checks to complete
+## Live CV and Gate voice allocation
 
-Use a spare project and keep the original backup. One oscillator can be
-used to listen to each output in turn. Stop playback before repatching.
+The [spec](LIVE-VOICE-ALLOCATION-SPEC.md) describes the two chord changes
+and the rules for waiting notes. The owner listened to individual output
+pairs through Plaits and Befaco Out. In the sequenced Poly loop, Voice 3
+held G while Voice 2 changed from E to an A above G and then an A below C.
+The live Poly checks covered the higher A, lower replacements, four busy
+voices and a single voice. See the hardware table above for each result.
 
-1. Check **Shift + Back → System → FW & HW Version** for
-   **6.0.8-custom.22** and **Dec 20 2026**.
-2. With SORT and four assigned voices, hold C, E and G. Release E and add
-   A. Check that G continues on Voice 3 without a gap or a fresh attack.
-   Try a lower replacement, then free Voice 1. Compare live and sequenced
-   overlapping notes in Poly and Chord, including a rolled opening chord.
-3. Test one assigned voice, then four, with more held pitches than voices.
-   Release a sounding key. Check that the lowest waiting pitch takes the
-   free voice. After all releases the next note should start on Voice 1.
-4. While three voices sound, move the unused fourth CV to another
-   sequencer. Check the remaining voices and Stop. Restore the routing
-   and repeat for Gate 4. Record which policies and gate polarities were
-   actually heard. The offline tests include LRU, LOW, Unison, inverted
-   gates and disconnected outputs.
-5. Restore the intended assignments, save the test project, power off
-   completely and restart. Check the active project. Reload the saved
-   copy and confirm SORT, routing, playback and a clean Stop.
+After discarding the temporary Chord edit, the owner saved the Poly project
+with SORT and four CV/Gate pairs, powered the MkI off completely and
+restarted it. The project loaded automatically. After reloading it by hand
+and selecting the internal clock, Voice 1 played the expected long note,
+rest, higher note and rest. Stop silenced the output.
+
+The Chord listening check covered live input on one output. Sequenced
+Chord CV/Gate and rolled chord timing were not separately checked by ear.
+
+The [two example tests](test_live_allocation.py) ran offline against the
+packaged SysEx. Both passed in Poly and Chord on all four sequencer slots
+(16 cases). One replaces E with F before adding A. The other replaces E
+directly with A above G. Both check the CV and gate assignments, unchanged
+outputs for C and G, gate events, full release and a fresh E on Voice 1.
+These checks exercise the allocator directly. The [integrated tests](tests/test_custom22.py)
+also exercise live keyboard input and overlapping sequenced steps. See
+[how to run the examples](BUILD.md#verify-a-checkout-or-download).
 
 ## Offline verification
 

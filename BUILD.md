@@ -75,7 +75,12 @@ can also check the supplied package, source hashes and verification reports.
 ```sh
 .venv/bin/python -B -m unittest test_build_entrypoint -v
 .venv/bin/python -B -m unittest test_release -v
+.venv/bin/python -B -m unittest test_live_allocation -v
 ```
+
+The last command runs [both voice allocation examples](LIVE-VOICE-ALLOCATION-SPEC.md#two-ways-to-change-c-e-and-g)
+directly against the supplied Custom22 SysEx. It uses the packages above
+and needs neither a device nor a separate copy of the official firmware.
 
 ## Run the full tests
 

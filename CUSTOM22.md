@@ -6,6 +6,9 @@ pattern format as [Custom21](https://github.com/klaut/oxi-one-mk1-custom/release
 
 ## Hold a note on its own oscillator
 
+Custom22 implements the [Live CV and Gate voice allocation spec](LIVE-VOICE-ALLOCATION-SPEC.md)
+in the existing **SORT** setting for live playing and overlapping sequences.
+
 In Poly or Chord, **SORT** assigns an opening chord from the lowest pitch to
 the highest. After that, each sounding note stays on its voice. This matters
 when you have a different sound patched to each output.

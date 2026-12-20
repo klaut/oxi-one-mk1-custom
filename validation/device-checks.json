@@ -70,9 +70,16 @@
     }
   },
   "physical_checks": {
-    "front_panel_version_and_date": "pending",
-    "eurorack_hold_and_routing": "pending",
-    "save_power_cycle_reload": "pending"
+    "front_panel_version_and_date": "Owner confirmed 6.0.8-custom.22 and Dec 20 2026 on the MkI after restart.",
+    "eurorack_poly_sort": "Owner listening pass with Plaits and Befaco Out. Voice 3 held steady, Voice 2 played the expected three pitches and Stop silenced the output.",
+    "eurorack_cv4_reassignment": "Owner listening pass. Voice 3 held through the unused CV 4 routing change and released on Stop.",
+    "eurorack_gate4_reassignment": "Owner listening pass. Voice 3 held through the separate unused Gate 4 routing change and released on Stop.",
+    "live_poly_sustain": "Owner listening pass. On Voice 3, G held without a pitch change or retrigger through the E release and higher A, then stopped on release.",
+    "live_poly_four_voice_waiting": "Owner listening pass with six held pitches. Voice 3 stayed on G as B then D were added. Releasing G, D and B produced D, B and silence.",
+    "live_poly_crossing_pitches": "Owner listening pass. Voice 3 held A through both replacements and went silent when A was released while C and B remained held.",
+    "live_poly_single_voice_waiting": "Owner listening pass. G held while E and C were added. Releasing G, C and E produced C, E and silence. A fresh note sounded immediately.",
+    "chord_mode": "Owner listening pass on pair 1 for live chord changes, overlapping pads and complete release. No separate listening result for sequenced Chord or rolled chord timing.",
+    "save_power_cycle_reload": "Owner confirmed the saved Poly test project loaded automatically after a full power cycle. SORT and all four CV/Gate pairs were retained. After explicit reload, internal-clock playback on Voice 1 sounded as expected and Stop silenced the output."
   },
   "limits": "USB MIDI cannot establish physical gate behavior, pitch voltage or interrupt timing. The raw captures and personal backups remain local.",
   "supporting_records_sha256": {

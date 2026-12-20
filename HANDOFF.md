@@ -3,7 +3,10 @@
 Custom22 builds on [Custom21](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.21).
 The two changes concern sustained CV/Gate voices in Poly and Chord, and
 the records used to release notes after editing output assignments.
-[Playing examples](CUSTOM22.md) describe what you should hear.
+The [Live CV and Gate voice allocation spec](LIVE-VOICE-ALLOCATION-SPEC.md)
+describes the automatic SORT behavior. [Both examples](test_live_allocation.py)
+run directly against the downloadable SysEx. See [all changes](CUSTOM22.md)
+for the separate output reassignment fix.
 
 ## Source map
 
