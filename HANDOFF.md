@@ -9,6 +9,8 @@ small ELF relocator and native-code test harness. OXI’s original application
 source is not included. The official MkI image is an explicit external input;
 the optional MkII reference is only for comparative tests.
 
+The [Custom22 candidate](CUSTOM22.md) has a separate review and hardware checklist. The release evidence below covers Custom21.
+
 ## Review map
 
 | Area | Entry points |

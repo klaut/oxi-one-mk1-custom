@@ -33,6 +33,46 @@ def merge_ranges(ranges):
     return result
 
 
+def link_allocation(ranges, *, slots="voice_slots.c", sort_sources=("voice_sorted.c", "voice_sorted_bridges.S"),
+                    defines=(), extra_externals=()):
+    """Pack the complete allocator so no branch can retain a stale address."""
+    objects = [(n, compile_thumb(ROOT / "patch" / n, defines=defines)) for n in
+               (slots, "custom21_reset.S", *sort_sources,
+                "unison_release.S", "custom21_capacity.S", "custom21_transitions.S")]
+    objects += [(f"voice_slot_bridges_{b}.S", compile_thumb(ROOT / "patch/voice_slot_bridges.S",
+                defines=(f"BRIDGE={b}",))) for b in (1, 2, 3, 4, 6)]
+    externals = dict(EXTERNALS, **UNISON_EXTERNALS)
+    externals.update({"native_note_on": 0x08019529, "native_note_off": 0x08018fb9,
+        "native_gate": 0x08016a45, "native_indexed_on": 0x08019563,
+        "native_indexed_off": 0x08018fd7, "note_off_return": 0x08019081,
+        "domino_on_adapter": 0x08078329, "domino_off_adapter": 0x08078349,
+        "native_sequence_stop": 0x080316c3, "native_setting": 0x0801627d,
+        "native_cv_release": 0x080169b9, "native_assignment_continue": 0x08019f6d})
+    externals.update(extra_externals)
+    result = link(objects, ranges, externals=externals,
+                  small_section_search=1000000, small_section_threshold=256)
+    hooks = [(a, symbol) for a, _, _, symbol in BLOCKS if symbol]
+    hooks += [(CAPACITY[0], "voice_capacity"), (0x08019554, "voice_sorted_on_bridge"),
+              (0x08018fcc, "voice_sorted_off_bridge"), (0x08038ee4, "voice_sorted_stop"),
+              (0x08016488, "voice_sorted_setting"), (0x0801936e, "unison_cv_fallback"),
+              (0x08019492, "unison_gate_fallback"), (0x08019f68, "custom21_assignment"),
+              (0x08034760, "custom21_load_mode")]
+    return result, hooks
+
+
+def apply_allocation(source, ranges, result, hooks):
+    image = bytearray(source)
+    for a, b in ranges:
+        image[a-BASE:b-BASE] = (b"\x00\xbf" * ((b-a+1)//2))[:b-a]
+    for chunk in result.chunks:
+        a, data = chunk["address"] - BASE, chunk["data"]
+        image[a:a+len(data)] = data
+    for address, symbol in hooks:
+        image[address-BASE:address-BASE+4] = thumb_branch(address, result.symbols[symbol] & ~1,
+                                                       link=address == 0x08034760)
+    return image
+
+
 def build_custom21(original):
     if sha(original) != SOURCE_SYX_SHA:
         raise ValueError("Custom21 requires the pinned, unmodified Custom20 MkI package")
@@ -53,38 +93,11 @@ def build_custom21(original):
     ranges += [(CAPACITY[0] + 4, CAPACITY[1]), (0x0801648c, 0x08016494)]
     ranges += [tuple(int(v, 16) for v in r) for r in manifest["free_ranges"]]
     ranges = merge_ranges(ranges)
-    objects = [(n, compile_thumb(ROOT / "patch" / n)) for n in
-               ("voice_slots.c", "custom21_reset.S", "voice_sorted.c", "voice_sorted_bridges.S",
-                "unison_release.S", "custom21_capacity.S", "custom21_transitions.S")]
-    objects += [(f"voice_slot_bridges_{b}.S", compile_thumb(ROOT / "patch/voice_slot_bridges.S",
-                defines=(f"BRIDGE={b}",))) for b in (1, 2, 3, 4, 6)]
-    externals = dict(EXTERNALS, **UNISON_EXTERNALS)
-    externals.update({"native_note_on": 0x08019529, "native_note_off": 0x08018fb9,
-        "native_gate": 0x08016a45, "native_indexed_on": 0x08019563,
-        "native_indexed_off": 0x08018fd7, "note_off_return": 0x08019081,
-        "domino_on_adapter": 0x08078329, "domino_off_adapter": 0x08078349,
-        "native_sequence_stop": 0x080316c3, "native_setting": 0x0801627d,
-        "native_cv_release": 0x080169b9, "native_assignment_continue": 0x08019f6d})
-    result = link(objects, ranges, externals=externals,
-                  small_section_search=1000000, small_section_threshold=256)
-    hooks = [(a, symbol) for a, _, _, symbol in BLOCKS if symbol]
-    hooks += [(CAPACITY[0], "voice_capacity"), (0x08019554, "voice_sorted_on_bridge"),
-              (0x08018fcc, "voice_sorted_off_bridge"), (0x08038ee4, "voice_sorted_stop"),
-              (0x08016488, "voice_sorted_setting"), (0x0801936e, "unison_cv_fallback"),
-              (0x08019492, "unison_gate_fallback"), (0x08019f68, "custom21_assignment"),
-              (0x08034760, "custom21_load_mode")]
+    result, hooks = link_allocation(ranges)
     for address, expected in ((0x08019f68, "2de9f04f"), (0x08034760, "d6f84434")):
         if source[address-BASE:address-BASE+4] != bytes.fromhex(expected):
             raise ValueError(f"Transition boundary changed at {address:#x}")
-    image = bytearray(source)
-    for a, b in ranges:
-        image[a-BASE:b-BASE] = (b"\x00\xbf" * ((b-a+1)//2))[:b-a]
-    for chunk in result.chunks:
-        a, data = chunk["address"] - BASE, chunk["data"]
-        image[a:a+len(data)] = data
-    for address, symbol in hooks:
-        image[address-BASE:address-BASE+4] = thumb_branch(address, result.symbols[symbol] & ~1,
-                                                       link=address == 0x08034760)
+    image = apply_allocation(source, ranges, result, hooks)
     image[LABEL_ADDRESS-BASE:LABEL_ADDRESS-BASE+LABEL_CAPACITY] = LABEL.ljust(LABEL_CAPACITY, b"\0")
     image[PROTOCOL_LENGTH-BASE] = len(LABEL)
     allowed = merge_ranges(ranges + [(a,a+4) for a,_ in hooks] +

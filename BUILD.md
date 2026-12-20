@@ -4,6 +4,8 @@ Use the root `build.py`. It creates an isolated source copy, starts with an empt
 intermediate-firmware directory, and rebuilds every dependency. It does not read
 the downloadable Custom21 file or any previously built custom firmware.
 
+For the optional Custom22 build and its separate checks, see the [candidate guide](CUSTOM22.md). The commands below build the published Custom21 release.
+
 ## Requirements
 
 The verified environment is macOS on Apple silicon, Python **3.13.14**, and

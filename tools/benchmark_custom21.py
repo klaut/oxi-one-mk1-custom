@@ -67,15 +67,16 @@ def transition_pass(image):
     return rows
 
 
-def benchmark(image,manifest,parent):
-    result = base_benchmark(image,manifest,candidate_label="custom21")
+def benchmark(image, manifest, parent, *, previous_image=None):
+    revision = manifest["revision"]
+    result = base_benchmark(image, manifest, candidate_label=revision)
     result["sorted_allocation"] = sorted_resources(image)
     rows = {}
-    for label,firmware in (("custom20",parent),("custom21",image)):
+    for label,firmware in (("custom20",parent),(revision,image)):
         a,b = transition_pass(firmware),transition_pass(firmware)
         assert a == b, f"Nonrepeatable {label} transition workload"
         rows[label] = a
-    for name,row in rows["custom21"].items():
+    for name,row in rows[revision].items():
         before = rows["custom20"][name]
         assert row["peak_stack_bytes"] <= before["peak_stack_bytes"]+64
         if name.startswith("assignment_"):
@@ -91,4 +92,21 @@ def benchmark(image,manifest,parent):
     result["transition_workloads"] = {"rows":rows,"identical_fresh_passes":2,
         "additional_stack_bound_bytes":64,"new_persistent_RAM_bytes":0,
         "metric":"Reached instructions and bounded stack depth, not cycles, CPU percentage or physical jitter"}
+    if previous_image is not None:
+        current = result["sorted_allocation"]
+        previous = sorted_resources(previous_image)
+        assert sorted_resources(image) == current
+        assert sorted_resources(previous_image) == previous
+        for old, new in zip(previous["workloads"], current["workloads"], strict=True):
+            assert new["peak_stack_bytes"] <= old["peak_stack_bytes"]
+            assert new["max_event_instructions"] < old["max_event_instructions"]
+            assert sum(new["event_instructions"]) < sum(old["event_instructions"])
+        result["custom21_sorted_allocation"] = previous
+        result["worker_instructions"] = {}
+        for policy in (0, 3):
+            # Include the cost of the output boundary even when SORT is idle.
+            for label, firmware in (("custom21", previous_image), (revision, image)):
+                machine = NativeModeFixture(firmware, 1, 0, policy)
+                row = measured(machine, lambda: machine.call(0x08018778))
+                result["worker_instructions"][f"{label}_policy_{policy}"] = row
     return result

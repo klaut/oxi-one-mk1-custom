@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild Custom21 in a fresh directory using only the official MkI input.
+"""Rebuild Custom21 or the opt-in Custom22 candidate from an official MkI input.
 
-The original, audited builders are preserved verbatim under tools/. This entry
+The firmware patch builders live under tools/. This entry
 point supplies their complete dependency chain instead of cached custom images.
 No command in this file opens MIDI ports or communicates with a device.
 """
@@ -20,6 +20,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 RELEASE_FILE = "OXI_ONE_MkI_6.0.8-custom.21.syx"
+CANDIDATE_FILE = "OXI_ONE_MkI_6.0.8-custom.22.syx"
 
 
 def sha(data):
@@ -48,7 +49,7 @@ def require_hash(data, expected, label):
         raise ValueError(f"{label} SHA-256 mismatch; expected {expected}")
 
 
-def worker(run_tests):
+def worker(run_tests, candidate=False):
     """Executed from the isolated source copy, in a separate Python process."""
     sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
     from oxi_syx import Firmware
@@ -94,13 +95,17 @@ def worker(run_tests):
     custom19 = save("custom_19", build_custom19(custom18))
     custom20 = save("custom_20", build_custom20(custom19))
     final = save("custom_21", build_custom21(custom20))
+    if candidate:
+        from build_custom22 import build_custom22
+        final = save("custom_22", build_custom22(final))
+    stage = "custom_22" if candidate else "custom_21"
     report = {
         "successful": True,
-        "release": lock["release"],
+        "release": lock["candidate" if candidate else "release"],
         "built_at_utc": datetime.now(timezone.utc).isoformat(),
         "official_syx_sha256": sha(original),
         "output_syx_sha256": sha(final),
-        "image_sha256": lock["stages"]["custom_21"]["image_sha256"],
+        "image_sha256": lock["stages"][stage]["image_sha256"],
         "clean_intermediates": True,
         "firmware_build_inputs": ["official MkI 6.0.8 SysEx"],
         "published_release_used_as_build_input": False,
@@ -140,12 +145,17 @@ def worker(run_tests):
         lower = decoded / "oxi_one_mkii_2_2_10.bin"
         if not lower.exists():
             lower.write_bytes(reference)
-        subprocess.run([sys.executable, "-B", str(ROOT / "tools/audit_custom21.py")],
-                       check=True, cwd=ROOT)
-        audit = json.loads((ROOT / "analysis/custom21-validation.json").read_text())
-        resources = json.loads((ROOT / "analysis/custom21-benchmark.json").read_text())
+        command = [sys.executable, "-B", str(ROOT / "tools/audit_custom21.py")]
+        if candidate:
+            command.append("--candidate")
+        subprocess.run(command, check=True, cwd=ROOT)
+        report_name = stage.replace("_", "")
+        audit = json.loads((ROOT / f"analysis/{report_name}-validation.json").read_text())
+        resources = json.loads((ROOT / f"analysis/{report_name}-benchmark.json").read_text())
         if not (audit["successful"] and audit["resource_checks_passed"]
-                and audit["sources_unchanged_during_audit"] and audit["tests_run"] == 122
+                and audit["sources_unchanged_during_audit"] and audit["tests_run"] == (133 if candidate else 122)
+                and audit["image_sha256"] == resources["image_sha256"] == report["image_sha256"]
+                and audit["output_syx_sha256"] == report["output_syx_sha256"]
                 and resources["successful"]):
             raise ValueError("Full acceptance suite or resource checks failed")
         report["acceptance"] = {
@@ -164,12 +174,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--official", type=Path, help="Unmodified official MkI 6.0.8 .syx")
     parser.add_argument("--out", type=Path, default=Path("build"), help="New or empty output directory")
-    parser.add_argument("--test", action="store_true", help="Also run all 122 acceptance tests and resources")
+    parser.add_argument("--candidate", action="store_true", help="Build the uninstalled Custom22 candidate")
+    parser.add_argument("--test", action="store_true", help="Also run the full acceptance and resource checks")
     parser.add_argument("--reference-mkii", type=Path, help="Official MkII 2.2.10 .syx or decoded .bin, tests only")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
-        worker(args.test)
+        worker(args.test, args.candidate)
         return
     if args.official is None:
         parser.error("--official is required")
@@ -207,6 +218,8 @@ def main():
     if reference is not None:
         (work / "firmware/decoded/OXI_ONE_MKII_2_2_10.bin").write_bytes(reference)
     command = [sys.executable, "-B", str(work / "build.py"), "--worker"]
+    if args.candidate:
+        command.append("--candidate")
     if args.test:
         command.append("--test")
     environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
@@ -220,16 +233,19 @@ def main():
             log.flush()
         if process.wait():
             raise SystemExit("Build or tests failed; see build.log. No release was exported.")
-    built = work / "firmware/experimental/oxi_one_6_0_8_custom_21.syx"
-    require_hash(built.read_bytes(), lock["stages"]["custom_21"]["syx_sha256"], "Final Custom21")
-    shutil.copyfile(built, out / RELEASE_FILE)
-    shutil.copyfile(built.with_suffix(".json"), out / "Custom21-manifest.json")
+    stage = "custom_22" if args.candidate else "custom_21"
+    revision = "Custom22" if args.candidate else "Custom21"
+    filename = CANDIDATE_FILE if args.candidate else RELEASE_FILE
+    built = work / f"firmware/experimental/oxi_one_6_0_8_{stage}.syx"
+    require_hash(built.read_bytes(), lock["stages"][stage]["syx_sha256"], f"Final {revision}")
+    shutil.copyfile(built, out / filename)
+    shutil.copyfile(built.with_suffix(".json"), out / f"{revision}-manifest.json")
     shutil.copyfile(work / "clean-build.json", out / "clean-build.json")
-    (out / "SHA256SUMS").write_text(sha(built.read_bytes()) + "  " + RELEASE_FILE + "\n")
+    (out / "SHA256SUMS").write_text(sha(built.read_bytes()) + "  " + filename + "\n")
     if args.test:
-        for name in ("custom21-validation.json", "custom21-benchmark.json"):
+        for name in (f"{revision.lower()}-validation.json", f"{revision.lower()}-benchmark.json"):
             shutil.copyfile(work / "analysis" / name, out / name)
-    print(f"Verified {RELEASE_FILE}; results in {out}")
+    print(f"Verified {filename}; results in {out}")
 
 
 if __name__ == "__main__":

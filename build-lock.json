@@ -102,6 +102,11 @@
     "domino_parity_3": {
       "syx_sha256": "20c95ad7afc9000296b2165609f50eed59d507581b9d2370a7be447a974154d8",
       "image_sha256": "ef215df484bf34ba13671e3a5f8604d01e8ca7ac07873d8fbb75c8bedb2c7c32"
+    },
+    "custom_22": {
+      "syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
+      "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240"
     }
-  }
+  },
+  "candidate": "6.0.8-custom.22"
 }

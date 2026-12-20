@@ -21,6 +21,9 @@ voice_capacity:
     ldrb r0, [r0, #1]
     cmp r0, #6
     bhi 6f
+#ifdef STABLE_SORT
+    mov r12, r0
+#endif
     mov r6, r5
     movs r0, #0
     movs r1, #8
@@ -46,6 +49,41 @@ voice_capacity:
     ldrb r3, [r4, #16]
     cmp r3, r0
     beq 6f
+#ifdef STABLE_SORT
+    /* SORT shares one ledger across both sides. Changing just the CV
+     * capacity cannot invalidate the notes that still own live gates. */
+    strb r0, [r4, #16]
+    mov r0, r12
+    bl sort_enabled
+    beq 6f
+    ldrb r0, [r4, #16]
+    /* Only preserve initialized legacy slots. An invalid capacity must
+     * never index beyond the eight slots. The recency bytes must be 0..7. */
+    cmp r3, #8
+    bhi 8f
+    ldr r2, [r4, #8]
+    ldr r6, [r4, #12]
+    orrs r2, r6
+    tst r2, #0xf8f8f8f8
+    bne 8f
+    ldrb r2, [r4, #17]
+    cmp r2, r3
+    bhi 8f
+    cbz r2, 8f
+5:  cmp r3, r0
+    bls 7f
+    subs r3, #1
+    ldrsb r6, [r4, r3]
+    strb r1, [r4, r3]
+    cmp r6, #0
+    bpl 5b
+    subs r2, #1
+    bne 5b
+7:  strb r2, [r4, #17]
+    cbnz r2, 6f
+8:  mov r0, r4
+    bl voice_idle
+#else
     strh r0, [r4, #16]  /* Capacity 0..8 and zero active count. */
     movs r0, #0
     movs r1, #0
@@ -56,6 +94,7 @@ voice_capacity:
     adds r1, #1
     subs r2, #1
     bpl 5b
+#endif
 6:  adds r4, #18
     adds r7, #1
     cmp r7, #4
@@ -65,3 +104,19 @@ voice_capacity:
     bne 1b
     pop {r3-r7, pc}
 .ltorg
+
+#ifdef STABLE_SORT
+.section .text.voice_idle,"ax",%progbits
+.global voice_idle
+.thumb_func
+voice_idle:
+    movs r1, #0
+    strb r1, [r0, #17]
+    movs r2, #7
+1:  strb r1, [r0]
+    strb r2, [r0, #8]
+    adds r0, #1
+    subs r2, #1
+    bpl 1b
+    bx lr
+#endif

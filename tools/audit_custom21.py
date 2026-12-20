@@ -1,4 +1,4 @@
-"""Full Custom21 acceptance, resource checks and evidence-gated local packaging.
+"""Full Custom21 or Custom22 acceptance, resource checks and evidence-gated local packaging.
 
 Historical sources and firmware remain unchanged. No device I/O or publishing.
 """
@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/"tools"),str(ROOT/"tests")]
 import audit_custom20 as previous
 from audit_repository_qa import source_hashes
-from build_custom21 import build_custom21, build_from_official, SOURCE, OUTPUT, LABEL, DATE, BASE, sha
+import build_custom21 as release
+from build_custom21 import SOURCE, OUTPUT, BASE, sha
 from build_domino_patch import build as build_old
 from build_unison_candidate import PARENT as UNISON_REFERENCE, PARENT_IMAGE_SHA256 as UNISON_REFERENCE_SHA
 from benchmark_custom21 import benchmark
@@ -56,10 +57,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package-verified",action="store_true",
         help="Package already-passed unchanged evidence, without unnecessarily rerunning it")
+    parser.add_argument("--candidate", action="store_true", help="Audit Custom22 alongside Custom20 controls")
     args = parser.parse_args()
+    if args.candidate and args.package_verified:
+        parser.error("--package-verified applies only to Custom21")
+    # Keep the faulty Custom20 control for CV-05 and stale repeat releases.
+    # All current checks run against the candidate, including identity and UI.
+    target = release
+    if args.candidate:
+        import build_custom22 as target
+        from test_custom22 import StableVoiceTests, SUPERSEDED_SORT
+    revision = "custom22" if args.candidate else "custom21"
+    validation = ROOT / f"analysis/{revision}-validation.json"
+    benchmark_file = ROOT / f"analysis/{revision}-benchmark.json"
     sources = source_hashes()
     parent_syx = SOURCE.read_bytes()
-    syx,image,manifest = build_custom21(parent_syx)
+    previous_image = None
+    if args.candidate:
+        syx, image, manifest = target.build_custom22(target.SOURCE.read_bytes())
+        previous_image = Firmware.parse(target.SOURCE.read_bytes(), "mki").image
+    else:
+        syx, image, manifest = release.build_custom21(parent_syx)
     parent = Firmware.parse(parent_syx,"mki").image
     if args.package_verified:
         report = package_verified(syx,image,manifest)
@@ -77,9 +95,10 @@ def main():
         cls.linked,cls.r7,cls.manifest = linked,r7,r7_manifest
         cls.custom = (ROOT/"firmware/experimental/oxi_one_6_0_8_custom_12.bin").read_bytes()
         cls.mkii = (ROOT/"firmware/decoded/OXI_ONE_MKII_2_2_10.bin").read_bytes()
+        cls.previous_image = previous_image
         cls.coverage = {}
 
-    class Custom21UnisonTests(previous.UnisonCandidateTests):
+    class UnisonTests(previous.UnisonCandidateTests):
         test_exact_build_container_and_unchanged_parent_custom12 = None
 
         def test_original_failure_through_real_worker_and_stop(self):
@@ -94,16 +113,18 @@ def main():
                 "release": "6.0.8-opt.1", "image_sha256": sha(reference),
                 "reason": "Custom20 is already repaired; this negative control requires the original faulty image"}
 
-    class Custom21IdentityTests(previous.CustomReleaseTests):
+    class IdentityTests(previous.CustomReleaseTests):
         @classmethod
         def setUpClass(cls):
             cls.source = (ROOT/"firmware/experimental/oxi_one_6_0_8_domino_cv_r11.bin").read_bytes()
             cls.image,cls.coverage = image,{}
-            cls.spec = {"label":LABEL,"date":DATE,"app_label":True}
+            cls.spec = {"label":target.LABEL,"date":target.DATE,"app_label":True}
 
     classes = (previous.DominoLegatoReferenceTests,previous.DominoParityUITests,
         previous.Custom19RegressionTests,previous.Custom19RetainedTests,previous.GateSelectionTests,
-        Custom21UnisonTests,previous.SortedVoiceTests)
+        UnisonTests,previous.SortedVoiceTests)
+    if args.candidate:
+        classes += (StableVoiceTests,)
     mode_classes = (Custom20ModeTests,Custom20ModePatternTests)
 
     def prepare_modes(cls):
@@ -121,16 +142,32 @@ def main():
                 names = [n for n in names if n not in previous.repairs.REPLACED_COMPARISONS]
             if cls is previous.GateSelectionTests:
                 names.remove("test_exact_function_label_isolation_reproducibility_and_model_guards")
+            if args.candidate and cls is previous.SortedVoiceTests:
+                # Keep all old assertions on the exact release they describe.
+                # StableVoiceTests supplies the new candidate contracts.
+                if not SUPERSEDED_SORT.issubset(names):
+                    raise ValueError("Historical SORT tests changed")
+                class PitchRankControls(previous.SortedVoiceTests):
+                    @classmethod
+                    def setUpClass(cls):
+                        cls.image, cls.coverage = previous_image, {}
+                suite.addTests(PitchRankControls(n) for n in sorted(SUPERSEDED_SORT))
+                names = [n for n in names if n not in SUPERSEDED_SORT]
             suite.addTests(cls(n) for n in names)
         for cls in mode_classes:
             stack.enter_context(patch.object(cls,"setUpClass",classmethod(prepare_modes)))
             suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(cls))
-        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(Custom21TransitionTests))
-        suite.addTests(Custom21IdentityTests(n) for n in previous.IDENTITY_NAMES)
-        stack.enter_context(patch.object(previous.Custom19RetainedTests,"builder",staticmethod(build_from_official)))
-        stack.enter_context(patch.object(previous.Custom19RetainedTests,"label",LABEL))
-        stack.enter_context(patch.object(previous.regressions,"LABEL",LABEL))
-        stack.enter_context(patch.object(previous.regressions,"DATE",DATE))
+        transitions = unittest.defaultTestLoader.getTestCaseNames(Custom21TransitionTests)
+        if args.candidate:
+            stack.enter_context(patch.object(Custom21TransitionTests, "setUpClass", classmethod(prepare)))
+            # The replacement verifies the Custom21 -> Custom22 boundary.
+            transitions.remove("test_pinned_build_roundtrip_bounds_reproducibility_and_unchanged_domino")
+        suite.addTests(Custom21TransitionTests(n) for n in transitions)
+        suite.addTests(IdentityTests(n) for n in previous.IDENTITY_NAMES)
+        stack.enter_context(patch.object(previous.Custom19RetainedTests,"builder",staticmethod(target.build_from_official)))
+        stack.enter_context(patch.object(previous.Custom19RetainedTests,"label",target.LABEL))
+        stack.enter_context(patch.object(previous.regressions,"LABEL",target.LABEL))
+        stack.enter_context(patch.object(previous.regressions,"DATE",target.DATE))
         stack.enter_context(patch.object(previous.voices.VoiceAllocationTests,
             "test_setting_has_three_choices_and_no_pitch_rank_mode",previous.current_voice_menu))
         stack.enter_context(patch.object(previous.voices.VoiceAllocationTests,
@@ -138,23 +175,28 @@ def main():
         stack.enter_context(patch.object(previous.live.DominoLiveKeyboardTests,
             "test_live_voice_stealing_mapping_and_allocation_match_stock",previous.check_repaired_live_policy))
         result = unittest.TextTestRunner(verbosity=2).run(suite)
-    report = {"successful":result.wasSuccessful(),"date":"2026-10-10","release":manifest["release"],
+    report = {"successful":result.wasSuccessful() and not result.skipped,
+        "date":"2026-12-20" if args.candidate else "2026-10-10","release":manifest["release"],
         "tests_run":result.testsRun,"image_sha256":sha(image),"output_syx_sha256":sha(syx),
         "candidate_packaged":False,"installed":False,"hardware_verified":False,"device_io":False,
         "sources":sources,"coverage":{cls.__name__:cls.coverage for cls in
-            (*classes,*mode_classes,Custom21TransitionTests,Custom21IdentityTests)},
+            (*classes,*mode_classes,Custom21TransitionTests,IdentityTests)},
         "reused_mode_fixture_aliases":{"custom19":{"actual":"Custom20","image_sha256":sha(parent)},
-                                     "custom20":{"actual":"Custom21","image_sha256":sha(image)}},
+                                     "custom20":{"actual":manifest["release"],"image_sha256":sha(image)}},
         "historical_assertions":"Same declared Unison/menu contexts as Custom20 acceptance; new exact-input guards and both bug acceptance controls are separate.",
         "failures":[{"test":str(t),"traceback":e} for t,e in result.failures+result.errors],
         "limits":"Bounded native execution with documented peripheral, scan, clock, CRC and storage substitutions. No physical CV/Gate, full interrupt timing, power-cycle, installation or device evidence."}
-    VALIDATION.write_text(json.dumps(report,indent=2)+"\n")
-    if not result.wasSuccessful(): raise SystemExit(1)
-    resources = benchmark(image,manifest,parent)
-    BENCHMARK.write_text(json.dumps(resources,indent=2)+"\n")
+    if args.candidate:
+        report["custom21_pitch_rank_controls"] = {
+            "image_sha256":sha(previous_image), "names":sorted(SUPERSEDED_SORT),
+            "coverage":PitchRankControls.coverage}
+    validation.write_text(json.dumps(report,indent=2)+"\n")
+    if not report["successful"]: raise SystemExit(1)
+    resources = benchmark(image, manifest, parent, previous_image=previous_image)
+    benchmark_file.write_text(json.dumps(resources,indent=2)+"\n")
     report["resource_checks_passed"] = resources["successful"]
     report["sources_unchanged_during_audit"] = source_hashes() == sources
-    VALIDATION.write_text(json.dumps(report,indent=2)+"\n")
+    validation.write_text(json.dumps(report,indent=2)+"\n")
     if not resources["successful"] or not report["sources_unchanged_during_audit"]: raise SystemExit(1)
     print(json.dumps({k:report[k] for k in ("successful","tests_run","release","image_sha256",
         "output_syx_sha256","candidate_packaged","resource_checks_passed")},indent=2))

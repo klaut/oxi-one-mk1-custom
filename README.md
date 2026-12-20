@@ -165,6 +165,8 @@ These fixes apply as soon as you install Custom21:
 
 The source in this folder is the code for the changes. The build adds it to the original MkI 6.0.8 firmware file, which you download from OXI. OXI's full firmware source is not included.
 
+The default build produces Custom21. The optional [Custom22 test build](CUSTOM22.md) keeps held notes on their CV/Gate outputs in SORT. It still needs testing on a MkI.
+
 ### 1. Get the tools and files
 
 Use an **Apple silicon Mac** with:
