@@ -1,54 +1,53 @@
 # OXI ONE MkI — Custom24
 
-Custom24 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware **6.0.8**. It adds Domino step controls, four Domino voices over CV/Gate, more Chord scales, and a new way to assign CV/Gate voices. It also fixes several note and gate issues.
+Custom24 is an unofficial update for the **OXI ONE MkI**, based on OXI firmware **6.0.8**. It adds more ways to edit Domino patterns, lets Domino play up to four notes over CV/Gate and expands Chord mode to 31 scales.
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
 
-**New in Custom24** — Choose which synth plays each note of a step in Poly, Chord or Domino. The [Voices page](#choose-a-voice-for-each-note) lets you change the sound of a chord without changing its notes. Custom24 also fixes descending Chord strums and two Domino settings that reset when you pressed Play. [See all changes since Custom22](CUSTOM24.md).
+**New in Custom24** — [Choose which synth plays each note](#choose-a-voice-for-each-note) in Poly, Chord and Domino. You can also copy a single note, shift a melody or double its length in Domino. [See all changes and fixes](CUSTOM24.md).
 
-- [Download the firmware](#download-the-firmware)
-- [Install it on your MkI](#install-it-on-your-mki)
+- [Download](#download-the-firmware) and [install the update](#install-it-on-your-mki)
 - [Choose a voice for each note](#choose-a-voice-for-each-note)
-- [New features and controls](#new-features-and-controls)
+- [Copy and move notes](#copy-and-move-notes)
+- [Domino notes](#domino-note-steps), [triggers](#domino-trigger-steps) and [chords](#domino-monopoly-note-entry)
+- [HARMON](#domino-harmon), [Chord scales](#31-scales-in-chord-mode) and [SORT](#sort)
 - [Fixes and playback changes](#fixes-and-playback-changes)
 - [Build from source](#build-from-source-mac)
 - [Go back to official firmware](#go-back-to-official-firmware)
 
 ## Download the firmware
 
-Download **[OXI_ONE_MkI_6.0.8-custom.24.syx](OXI_ONE_MkI_6.0.8-custom.24.syx)**. This is the file you install on the MkI. It sits beside this README in the main folder.
+Open **[OXI_ONE_MkI_6.0.8-custom.24.syx](OXI_ONE_MkI_6.0.8-custom.24.syx)** and click **Download raw file**. Keep the `.syx` file extension. You can check the download against the [SHA-256 checksum](SHA256SUMS).
 
-Open the link, then click **Download raw file** on GitHub. Keep the `.syx` file ending. The [SHA-256 checksum](SHA256SUMS) lets you verify your download.
+You’ll also need a USB data cable and [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0). Look under **Assets** for the app.
 
-Have these ready before starting.
-
-- A USB data cable.
-- [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0). Open **Assets** on that page to find the app download.
-- The original **`oxi_one_6_0_8.syx`** from [OXI's 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8). Keep it in case you want to go back to official firmware.
-
-You can install the ready-made file above or [build your own copy](#build-from-source-mac).
+Keep a copy of the original **`oxi_one_6_0_8.syx`** from [OXI’s 6.0.8 release](https://gitlab.com/manuwind5/oxi-beta/-/releases/6.0.8) in case you want to go back.
 
 ## Install it on your MkI
 
 ### Back up your projects
 
-Save your current project on the OXI. Connect it by USB and use OXI App to back up your projects. Check that the backup files are on your computer.
+1. Save your current project on the OXI.
+2. Connect the OXI to your computer by USB. Use OXI App to back up your projects.
+3. Check that the backup files are on your computer. **Keep these original backups.**
 
-**Keep your original backups.** Custom24 opens Custom22 patterns. Once you save a pattern with a manual voice choice, older firmware may no longer load it. If you want to go back to Custom22, [make a separate copy](#using-a-pattern-with-custom22). To go back to official 6.0.8, use your original backups. Official firmware cannot read Domino patterns saved with custom settings.
+Custom24 opens patterns from Custom22. If you save a pattern after choosing a voice for a note, older firmware may no longer open it. You can [make a separate copy for Custom22](#using-a-pattern-with-custom22).
+
+Official 6.0.8 cannot read Domino patterns saved with custom settings. Use your original backups if you return to official firmware.
 
 ### Load the update
-
-These steps use **OXI App 2.1.0**.
 
 1. Stop playback. Unplug the CV/Gate and MIDI cables. Leave USB connected.
 2. In OXI App, choose **OXI ONE → Firmware**.
 3. Click **⋯** beside the installed version, then **Update Firmware from File**.
-4. Open **`OXI_ONE_MkI_6.0.8-custom.24.syx`**.
-5. Follow the app's prompts. Keep power and USB connected until the MkI has finished the update and restarted.
-6. On the MkI, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**.
-7. Check for **SW: 6.0.8-custom.24** and **Dec 20 2026** on the screen.
+4. Open **`OXI_ONE_MkI_6.0.8-custom.24.syx`** and follow the prompts.
+5. Keep power and USB connected until the MkI finishes updating and restarts.
 
-OXI App shows only **6.0.8**, so check the full version on the MkI itself. Load the project you want to play, check its output assignments, then reconnect your instruments.
+### Check the version
+
+On the MkI, press **Shift + Back**. Use knob 1 to open **System → FW & HW Version**. Look for **SW: 6.0.8-custom.24** and **Dec 20 2026**. OXI App only shows **6.0.8**.
+
+Load your project, check which outputs it uses and reconnect your instruments.
 
 If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable.
 
@@ -56,58 +55,101 @@ If OXI App cannot find the MkI, close other apps that use its MIDI ports and che
 
 ### Choose a voice for each note
 
-The **Voices** page lets you choose which synth plays each note of a step in Poly, Chord or Domino. **CV** sets the pitch. **Gate** tells the synth when to play and how long to hold the note.
+The **Voices** page lets you choose which synth plays each note in **Poly, Chord and Domino**.
 
-- **Shift + LFO** opens the CV/Gate grid. This is where you assign a voice to the outputs connected to your synth. The project remembers these connections.
-- **Voices** lets you send a note to that voice. The pattern remembers your choice for each step.
+This works over **CV/Gate**. CV sets the pitch. Gate tells the synth when to play and how long to hold the note. MIDI notes and channels stay the same.
 
-**Voice choices only affect CV/Gate.** If your sequencer sends MIDI on channel 5, choosing V2 still sends the same notes on channel 5.
+Give the two outputs connected to your synth the same **voice number**. Then pick that number for a note. For example, if your bass synth uses **Voice 2**, choose **V2** to send it a note. **Auto** lets the OXI choose.
 
 #### Play the lowest note on a bass synth
 
-Connect **CV 2** to the bass synth's pitch input and **Gate 2** to its gate input.
+Choose a **Chord** pattern with at least one chord.
 
-1. Stop playback. Open **Shift + Back → Analog → CV & Gate voice allocation** and choose **SORT**.
-2. Press **Shift + LFO**. Choose your Chord sequencer for both **CV 2** and **Gate 2**.
-3. Set CV 2 to **Pitch** and Gate 2 to **Gate**. Use knob 1 to select **Voice 2** for each output.
-4. Press **Back**. Hold a chord step until its controls appear. Keep holding the step and tap **16/◀** once to open **Voices**.
-5. Turn the first knob to **V2**. Leave the other notes on **Auto**. Release the step and press Play.
+**Set up the bass synth**
 
-The bass synth now plays the lowest note on that step. The other notes use the remaining voices. To let the OXI choose again, click the first knob on the Voices page to return to **Auto**.
+1. Stop playback. Connect **CV 2** to the synth’s pitch input and **Gate 2** to its gate input.
+2. Press **Shift + Back**. Go to **Analog → CV & Gate voice allocation** and choose **SORT**.
+3. Press **Shift + LFO**. Set both outputs to your Chord sequencer. Use knob 1 to choose the voice for each output.
 
-The voice and output numbers can be different. If you move the cables to **CV 4** and **Gate 4**, assign those outputs to **Voice 2** in the grid. You can leave the pattern as it is. See the [MkI manual](https://drive.google.com/file/d/18S9YaR88RzGbJc3eaflH6dNYpyFURrpj/view?usp=drive_link) for the grid layout.
+| Output | Setting | Voice |
+| --- | --- | --- |
+| CV 2 | Pitch | Voice 2 |
+| Gate 2 | Gate | Voice 2 |
+
+**Choose the note**
+
+1. Press **Back**. Hold a chord step until its controls appear.
+2. Keep holding the step and tap **16/◀** once to open **Voices**.
+3. Turn the first knob to **V2**. Look for **CV2 G2** on the screen. Leave the other notes on **Auto**.
+4. Release the step and press **Play**. Your bass synth now plays the lowest note on that step.
+
+**CV2 G2** means the note goes to CV 2 and Gate 2. To let the OXI choose again, open **Voices** and click the first knob.
+
+**Save your choices**
+
+- **Save the pattern** to keep your note choices. Tap **Save** and double-tap a slot in your sequencer’s row. This replaces the pattern in that slot.
+- **Load it again** by tapping **Load**, then tapping the same slot once.
+- **Save the project** to keep your CV/Gate settings.
 
 #### Where to find Voices
 
-| Mode | While holding the step | What each knob selects |
+With [SORT](#sort) selected, hold a step until its controls appear. Keep holding it while you edit.
+
+| Mode | Open Voices | Knobs from left to right |
 | --- | --- | --- |
-| Poly | Tap **16/◀** once | A note, from lowest to highest |
-| Chord | Tap **16/◀** once | A position in the chord, from lowest to highest |
-| Domino | Hold a note step and tap **16/◀** until **Voices 6/6** appears | A note, in the order you entered it |
+| Poly or Chord | Tap **16/◀** once | Lowest note to highest |
+| Domino | On a note step, tap **16/◀** until **Voices 6/6** appears | The order you entered the notes |
 
-In Poly and Chord, tap **16/◀** again if there are more than four notes. In Chord mode, changing the inversion can change which note is lowest. The first knob still controls the lowest note.
+Turn the knob under a note to choose a voice. Click it to return to **Auto**.
 
-Turn a knob to choose a voice. The screen shows its outputs. For example, **CV4 G4** means CV 4 and Gate 4. Click the knob to return to **Auto**. To swap two voices, set one to Auto first. The knobs skip voices already assigned on that step.
+- In Poly and Chord, tap **16/◀** again to see notes beyond the first four.
+- In Chord mode, knob 1 controls the lowest note even if you change the inversion.
+- To swap two voices, set one note to **Auto** first. This frees its voice for the other note.
 
-If a voice is still playing a held note, the display says **busy**. The new note can start if the voice becomes free before the note ends. If you see **Use SORT**, select SORT to hear your saved choices.
+<details>
+<summary>If a note doesn’t play</summary>
 
-**Save and recall.** Tap **Save** and double-tap the pattern slot in your sequencer's row. This replaces the pattern in that slot. To load it again, tap **Load** and tap the same slot once.
+| Screen | What it means |
+| --- | --- |
+| **Use SORT** | Choose **SORT** as shown [above](#play-the-lowest-note-on-a-bass-synth) to hear your choices. |
+| **No CV**, **No Gate** or **Unrouted** | Check that both outputs use the same sequencer and voice in **Shift + LFO**. |
+| **V2 busy** | Another note is using Voice 2. The new note can still start if the voice becomes free before the note ends. |
+
+The voice number and output numbers can differ. If you move the cables to CV 4 and Gate 4, assign those outputs to Voice 2 in **Shift + LFO**. Your pattern can stay the same.
+
+See the [MkI manual](https://drive.google.com/file/d/18S9YaR88RzGbJc3eaflH6dNYpyFURrpj/view?usp=drive_link), pages 98–100, for the CV/Gate grid.
+
+</details>
 
 #### Copy and move notes
 
-Copying a step keeps its voice choices. In Poly, hold **Copy** and tap a note. Then hold **Paste** and tap its new step and pitch. In Chord you copy the whole chord. If you convert a sequence to another mode, the new sequence starts on Auto.
+Copying a step keeps its voice choices. Converting a sequence to another mode sets the new sequence to **Auto**.
 
-**Copy one Domino note.** Hold a note step and open **Voices 6/6**. Hold **Copy** and click the knob under the note. Release everything. Hold **Paste** and tap the destination step. The other notes and triggers stay in place. If the voice is already taken, the pasted note uses Auto.
+- **Poly** — Hold **Copy** and tap a note. Hold **Paste** and tap the pad for its new step and pitch.
+- **Chord** — Copy the whole chord.
 
-**Shift or duplicate a Domino melody.** Hold **Shift** and press the left or right arrow to move the notes while the triggers stay in place. **Shift + Copy** adds a copy of the notes and their voice choices to the end of the melody, up to 64 note steps.
+**Copy one note in Domino**
+
+1. Hold a note step and tap **16/◀** until **Voices 6/6** appears.
+2. Keep holding the step. Hold **Copy** and click the knob under the note you want.
+3. Release everything. Hold **Paste** and tap the step where you want to add the note.
+
+The other notes stay in place. If the voice is taken, the new note uses **Auto**.
+
+**Change a Domino melody without changing the rhythm**
+
+- **Shift + ←** or **Shift + →** moves the notes one step left or right. Notes wrap around at the ends.
+- **Shift + Copy** adds a copy of the melody and its voice choices at the end, up to 64 note steps.
 
 #### Using a pattern with Custom22
 
-Set every note in the pattern to **Auto** and save it to a new slot. That copy uses the Custom22 pattern format. You can also [make a Custom22 copy on your computer](BUILD.md#make-a-copy-for-custom22).
+Set every note to **Auto** and save the pattern to a new slot. Custom22 can open that copy. You can also [make a Custom22 copy on your computer](BUILD.md#make-a-copy-for-custom22).
 
 ### Domino note steps
 
-Hold a **note pad** to open its controls. Keep the pad held and press **16/◀** to move to the next page. There are six pages. The four knobs match the fields from left to right. Press a knob to reset its field.
+In Domino, **notes** tell the OXI what to play. **Triggers** tell it when to play.
+
+Hold a note pad to see its controls. Keep holding it and tap **16/◀** to change pages. Turn a knob to change the value above it. Click to reset it.
 
 | Page | Knob 1 | Knob 2 | Knob 3 | Knob 4 |
 | --- | --- | --- | --- | --- |
@@ -118,34 +160,41 @@ Hold a **note pad** to open its controls. Keep the pad held and press **16/◀**
 | **AccOpts 5/6** | Trig | AProb | Untrig | Global |
 | **[Voices 6/6](#choose-a-voice-for-each-note)** | Note 1 | Note 2 | Note 3 | Note 4 |
 
-**Step** has the usual velocity, pitch, gate and chance controls. Use Gate to choose TIE or the new LEG mode:
+**Step** sets velocity, pitch, note length and the chance that the step plays. To join two steps, turn **Gate** past 99% on the first step.
 
-- **TIE:** turn **knob 3 (Gate)** past the normal gate lengths. It holds the chord into the next note step. If the chord changes, all its notes get a new attack.
-- **LEG:** turn Gate one choice past TIE. Pitches shared by both chords stay held while the other notes join or leave.
+- **TIE** holds the chord into the next step. If the chord changes, all the notes play again.
+- **LEG** holds any notes the two chords share. Only new notes start. Turn **Gate** one step past **TIE** to select it.
 
-Set TIE or LEG on the note that leads into the next one.
+**Repeat** plays the same note or chord several times. Set **Rept** to 3 to hear three hits in total.
 
-**Repeat** plays the same note or chord more than once. **Rept** sets the total number of hits, from 1 to 15. **Durat** sets the time span of the group. **C0** shapes the velocity of the hits. **C1** shapes their spacing and gate length.
+| Control | What it changes |
+| --- | --- |
+| Rept | Total hits, from 1 to 15 |
+| Durat | How long the group of hits lasts |
+| C0 | How the velocity changes from hit to hit |
+| C1 | The spacing and gate length of the hits |
 
-**Motion** adds these controls:
+**Motion** changes how a note plays.
 
-- **Offst:** move the end of the gate earlier or later.
-- **CvGld:** add CV pitch glide to the first hit. Later repeats have no glide.
-- **Rng:** add random pitch changes to Voice 1 on later repeats. Positive values move up; negative values move up or down. Set it to **0** to turn it off.
-- **Rpt%:** set a chance or condition for the extra repeats. It does not affect the first hit.
+- **Offst** ends the gate earlier or later.
+- **CvGld** adds a pitch glide over CV to the first hit only.
+- **Rng** randomly changes the pitch of the first note on later hits. Positive values shift it up. Negative values can shift it either way. Set it to 0 to turn this off.
+- **Rpt%** sets the chance or condition for extra hits. The first hit is unaffected.
 
-**Accum** adds a pitch shift as the pattern plays. The Accum knob sets the shift in scale steps; **0** turns it off. **Upper** and **Lower** set the limits. **Mode** sets what happens at a limit: **Wrap** loops, **Bounce** turns back, **Reset** jumps to the other end, and **Clamp** stays at the limit. **RWrap**, **RBounc** and **RReset** add random movement.
+**Accum** shifts the pitch as the pattern plays. Set **Accum** to +1 to climb one scale step at a time, or 0 to turn it off. **Upper** and **Lower** set the limits.
 
-**AccOpts** controls how that pitch shift is used:
+**Mode** chooses what happens at a limit. **Wrap** loops around, **Bounce** reverses direction, **Reset** jumps to the opposite limit and **Clamp** stays at the limit. **RWrap**, **RBounc** and **RReset** add randomness.
 
-- **Trig:** **All** shifts on notes and repeats. **Step** shifts on note steps only. **Repeat** shifts on later repeat hits. **Silent** tracks the shift but does not apply it to the notes you hear.
-- **AProb:** set the chance or condition for a new shift.
-- **Untrig:** **On** keeps the last shift when the AProb rule skips a change. **Off** plays that note with no added shift.
-- **Global:** **On** shares one shift and its limits across the note lane. **Off** gives each step its own shift and limits.
+**AccOpts** controls when the pitch changes.
+
+- **Trig** applies the shift to every hit (**All**), the first hit of each step (**Step**) or later hits (**Repeat**). **Silent** keeps track of the shift without changing the pitch you hear.
+- **AProb** sets the chance or condition for a new shift.
+- **Untrig** decides what happens when a shift is skipped. **On** keeps the last shift. **Off** plays the original pitch.
+- **Global** lets all note steps share one running pitch shift and the same limits. Turn it off to give each step its own.
 
 ### Domino trigger steps
 
-Hold a **trigger pad** to open its controls. Keep the pad held and press **16/◀** to move to the next page. There are three pages. The knobs match the fields from left to right. Press a knob to reset its field.
+Hold a trigger pad and tap **16/◀** to change pages. Turn a knob to edit a value. Click to reset it.
 
 | Page | Knob 1 | Knob 2 | Knob 3 | Knob 4 |
 | --- | --- | --- | --- | --- |
@@ -153,87 +202,122 @@ Hold a **trigger pad** to open its controls. Keep the pad held and press **16/�
 | **Repeat 2/3** | Rept | Durat | C0 | C1 |
 | **Motion 3/3** | Offst | Tie | — | Rpt% |
 
-**Step** keeps the usual trigger chance control on **knob 4 (Prob)**.
+**Prob** sets the chance that the trigger plays.
 
-**Repeat** adds triggers that move through the note lane. **Rept** sets the total number of hits, from 1 to 15. **Durat** sets their time span. **C0** shapes velocity. **C1** shapes spacing and gate length.
+**Repeat** adds extra triggers. Each one advances to the next note step. The four knobs work like the [note repeat controls](#domino-note-steps).
 
-**Motion** adds these controls:
+For example, start with three notes in a row, C, E and G.
 
-- **Offst:** move the trigger earlier or later.
-- **Tie:** hold the current note or chord across the next trigger. That next trigger keeps the same note-lane position. Set Tie on the trigger that leads into it.
-- **Rpt%:** set a chance or condition for the extra triggers.
+- Set **Rept** to 3 on the first **note** to hear **C, C, C**.
+- Set **Rept** to 3 on the first **trigger** instead to hear **C, E, G**.
 
-All new step settings are saved with the pattern. They support copy, paste, Undo and Redo.
+**Motion** controls timing, ties and repeats.
+
+- **Offst** moves the trigger earlier or later.
+- **Tie** holds the current note or chord through the next trigger without advancing to another note. Set it on the first trigger.
+- **Rpt%** sets the chance or condition for extra triggers.
+
+Save the pattern to keep your edits. You can also copy, paste, undo and redo them.
 
 ### Domino Mono/Poly note entry
 
-Hold **Shift** and press the selected **sequencer button** until **Setup 3/3** appears. Turn **knob 1 (Voice)** to choose Mono or Poly.
+Choose **Mono** to replace a note when you enter a new one. Choose **Poly** to build a chord of up to four notes. Switching between them leaves existing chords in place.
 
-This **Voice** setting controls how you enter notes. To choose which synth plays them, use the [Voices page](#choose-a-voice-for-each-note).
+1. Hold **Shift** and press the selected sequencer button until **Setup 3/3** appears.
+2. Turn **knob 1 (Voice)** to **Mono** or **Poly**.
+3. Hold a step and tap keys, or hold a chord and tap a step.
 
-**Mono** replaces the note in a step. **Poly** adds notes to form a chord of up to four voices. To enter notes, hold a step and tap keyboard notes, or hold a chord and tap a step. Changing Mono/Poly leaves existing chords in place.
+The **Voice** setting here controls note entry. The [Voices page](#choose-a-voice-for-each-note) controls which synth plays each note.
 
 ### Four Domino voices over CV/Gate
 
-Press **Shift + LFO** to open the routing grid. Choose your Domino sequencer, then **Pitch** for a CV output and **Gate** for a gate output. Use **knob 1** to choose a voice from **1–4**.
+You can play up to four notes at once over CV/Gate in Domino. Official 6.0.8 sends the whole chord over MIDI but only the first note over CV/Gate.
 
-Give each voice its own output pair. Set each CV and its matching Gate to the same sequencer and voice number. In official 6.0.8, Domino sent the full chord over MIDI but only Voice 1 over CV/Gate.
+Give each synth its own pair of outputs and a voice number from 1 to 4.
+
+1. Press **Shift + LFO**. Choose your Domino sequencer for both outputs.
+2. Set the CV output to **Pitch** and the gate output to **Gate**.
+3. Use knob 1 to select the same voice number for both.
 
 ### Domino HARMON
 
-Hold **Shift** and turn **knob 3 (Scale)** left past Chromatic to **HARMON**. Then use **Shift + knob 4** to choose a source sequencer in **Chord** or **Poly** mode.
+**HARMON** lets Domino follow another sequencer’s chords.
 
-Domino follows the harmony of that sequencer. Keep the source active. If scale confirmation is enabled, hold Shift and press knob 3 to apply your choice.
+1. Hold **Shift** and turn **knob 3 (Scale)** left past Chromatic to **HARMON**.
+2. Hold **Shift** and turn **knob 4** to choose a **Chord** or **Poly** sequencer.
+3. If scale confirmation is on, hold **Shift** and click **knob 3**. Keep the other sequencer active.
 
 ### 31 scales in Chord mode
 
-In Chord mode, hold **Shift** and turn **knob 3 (Scale)**. The list now has **31 scales**, up from 12, and continues past Melodic. Use **Shift + knob 4** to set the root. If scale confirmation is enabled, hold Shift and press knob 3 to apply the scale.
+Chord mode now has 31 scales, up from 12. The default chords fit the scale. Some **Type** choices can add notes outside it.
 
-The default chords fit the chosen scale. Some **Type** choices can still add notes outside it.
+Hold **Shift** and turn **knob 3 (Scale)** past Melodic to see the extra scales. Use **Shift + knob 4** to set the root. If scale confirmation is on, hold **Shift** and click **knob 3**.
 
 ### SORT
 
-In **Poly** and **Chord**, with all notes on **Auto**, SORT assigns the notes of an opening chord to CV/Gate voices from low to high. Voice 1 gets the lowest note. Once a note is sounding, it stays on its own oscillator as you add or release other notes. This works for live playing and overlapping sequenced notes.
+In Poly and Chord, **SORT** keeps held notes on the same synth as you add or release other notes. It also lets you [choose a voice for each note](#choose-a-voice-for-each-note).
 
 Stop playback. Press **Shift + Back**, open **Analog → CV & Gate voice allocation** and choose **SORT**. Switching into or out of SORT releases held notes on all four sequencers.
 
-Play **C, E and G** together. They go to Voices 1, 2 and 3. Release E and play A above G. A takes the free Voice 2. C and G keep playing on Voices 1 and 3 without retriggering.
+Try this in **Poly** or **Chord** with all notes on **Auto**.
 
-**Playing one note at a time.** SORT groups notes that arrive before the first CV/Gate update or key release. Later notes take the lowest-numbered free voice, even if you play a lower note. Release everything and the next note starts on Voice 1.
+| What you play | Voice 1 | Voice 2 | Voice 3 |
+| --- | --- | --- | --- |
+| C, E and G | C | E | G |
+| Release E | C | — | G |
+| Play A above G | C | A | G |
 
-**When all voices are busy.** With one output, the first note keeps playing while you hold it. When you free a voice, the lowest waiting pitch takes it. SORT remembers up to eight different pitches. If you play a ninth, free a slot and play that note again. Repeating the same pitch uses one voice and the first release frees it.
+The OXI assigns the first chord from low to high. A takes the voice that E just freed. C and G keep playing without restarting. This works when you play live or when notes overlap in a pattern.
 
-If you use the [Voices page](#choose-a-voice-for-each-note), SORT gives each assigned note its chosen voice first. It then assigns the Auto notes in pitch order in Poly and Chord, or in the order you entered them in Domino. See the [live playing examples](LIVE-VOICE-ALLOCATION-SPEC.md).
+- **One note at a time.** New notes take the lowest-numbered free voice, even if the new pitch is lower. Release everything and the next note starts on Voice 1.
+- **All voices busy.** Held notes keep playing. The lowest waiting note plays when a voice becomes free.
+- **Manual choices.** SORT gives those notes their chosen voices first. The remaining notes get free voices from low to high in Poly and Chord, or in the order you entered them in Domino.
 
-**LRU, LOW and Unison** are still in the same menu. With Unison, one held note plays on all assigned voices. More notes spread across those voices.
+<details>
+<summary>Playing several notes at once</summary>
+
+- SORT groups notes played together until the first CV/Gate update or key release.
+- It tracks up to eight different pitches, including waiting notes. If you play a ninth, release one and play the ninth again.
+- Playing the same pitch twice uses one voice. The first release frees it.
+
+[More examples](LIVE-VOICE-ALLOCATION-SPEC.md)
+
+</details>
+
+You can also choose **LRU**, **LOW** or **Unison** in the same menu. These settings ignore your voice choices until you switch back to SORT. In Unison, one note plays on all assigned voices. More notes spread across them.
 
 ## Fixes and playback changes
 
 **Fixed in Custom24**
 
-- **Domino Accum.** Pressing Play used to turn Global off and clear the shared Upper limit. Both now keep their settings. If you set a melody to climb two semitones and start over, it still does that after you stop and restart playback.
-- **Descending Chord strums.** After loading a Chord pattern over Domino, a downward strum could play unrelated pitches. A pattern that started with a downward strum could also end its first chord on the wrong note. Both cases now play the correct notes from high to low.
+- **Domino Accum.** Pressing Play used to turn **Global** off and reset the **Upper** limit. Both settings now stay as you left them.
+- **Descending strums in Chord mode.** Downward strums now play the correct notes from high to low, including on the first step and after switching from Domino.
 
-**Earlier fixes included in this version**
+<details>
+<summary>Earlier fixes included in Custom24</summary>
 
-- **Domino chords:** upper voices change during TIE even when the lowest note stays the same.
-- **Domino MIDI pitch:** transpose keeps the full pitch shift, including downward shifts and whole octaves.
-- **Domino MOD lanes:** shifting a MOD lane leaves the other note data in place.
-- **Unison note release:** outputs return to notes that are still held. Each sequencer closes its gates when its last note is released. Releasing a note on one sequencer leaves the others alone.
-- **Changing outputs.** Moving a sounding gate to another sequencer stops the old note. Moving an unused output now leaves the other voices able to release normally, including on Stop. This works with SORT, LRU, LOW and Unison. CV and Gate can still be assigned separately.
-- **Loading Domino patterns:** changing from another mode no longer sends stray MIDI note-off messages.
-- **Repeats:** pitch, velocity and gate length follow the repeat settings.
-- **Gate knob:** slow turns go past 99% and select TIE and LEG in that order.
+- **Domino chords.** Tied chords update their upper notes even when the lowest note stays the same.
+- **Domino MIDI.** Transposing now works in both directions, including whole octaves.
+- **Domino modulation.** Shifting a MOD lane leaves the other notes in place.
+- **Unison.** When you release a note, the outputs return to notes you’re still holding. Releasing the last note closes the gates on that sequencer only.
+- **Changing outputs.** Moving an active gate to another sequencer stops its old note. Moving an unused output no longer leaves notes stuck. This works in SORT, LRU, LOW and Unison. You can still assign CV and Gate separately.
+- **Loading Domino patterns.** Switching from another mode no longer sends stray MIDI note-off messages.
+- **Repeats.** Pitch, velocity and gate length follow the repeat settings.
+- **Gate knob.** Turning slowly past 99% now selects TIE, then LEG.
+
+</details>
 
 ## Build from source (Mac)
 
-The source in this folder is the code for the changes. The build adds it to the original MkI 6.0.8 firmware file, which you download from OXI. OXI's full firmware source is not included.
+If you just want to install Custom24, [download the firmware](#download-the-firmware).
 
-The default build makes the same Custom24 file as the download. See [BUILD.md](BUILD.md) for exact input checksums and [TESTING.md](TESTING.md) for the test results.
+The build applies the changes in this repository to OXI’s original 6.0.8 firmware. It produces the same file as the download. OXI’s full firmware source is not included.
+
+See [build instructions and checksums](BUILD.md) or [test results](TESTING.md).
 
 ### 1. Get the tools and files
 
-We tested the build on an **Apple silicon Mac** with these tools.
+These instructions use an **Apple silicon Mac**.
 
 - **Xcode 27.0** from [Apple's Xcode downloads](https://developer.apple.com/xcode/resources/). Open it once to finish setup. In Terminal, run `clang --version`. The verified version is **Apple clang 21.0.0 (`clang-2100.3.34.2`)**.
 - **uv**, which sets up Python and its packages. Follow the [uv install guide](https://docs.astral.sh/uv/getting-started/installation/), then open a new Terminal window.
@@ -262,7 +346,7 @@ Each build needs a new or empty output folder. If `build` is already in use, cha
 
 ### 4. Install the result
 
-A successful build places the firmware here.
+Look for this file in your build folder.
 
 ```text
 build/OXI_ONE_MkI_6.0.8-custom.24.syx
@@ -274,14 +358,12 @@ If you see **SHA-256 mismatch**, the build found a file it did not expect. Check
 
 ## Go back to official firmware
 
-1. On the MkI, choose **LRU, LOW or Unison** in **Analog → CV & Gate voice allocation** and save the setting.
-2. Stop playback. Unplug CV/Gate and MIDI cables, leaving USB connected.
+1. Stop playback. Press **Shift + Back** and open **Analog → CV & Gate voice allocation**. Choose **LRU**, **LOW** or **Unison** and save the setting.
+2. Unplug the CV/Gate and MIDI cables. Leave USB connected.
 3. In OXI App, use **Update Firmware from File** to load the original **`oxi_one_6_0_8.syx`**.
 4. Keep power and USB connected until the update and restart finish.
 5. Check the MkI's version screen. It should show **6.0.8** with no Custom name.
 6. Restore the project backups you made while running official firmware.
-
-Use your original backups for Poly and Chord patterns with manual voices and for Domino patterns with custom settings.
 
 ### If the MkI will not start
 
