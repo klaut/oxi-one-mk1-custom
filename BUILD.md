@@ -63,7 +63,7 @@ build date is `Dec 20 2026`. Its SHA-256 is shown below.
 056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88
 ```
 
-See the [installation guide](README.md#install-it-on-your-mki) before using
+See the [installation guide](CONTROLS.md#install-it-on-your-mki) before using
 the SysEx file. Only the file at the top of the output directory is intended
 for installation. The files in `work/` include historical test cases.
 

@@ -1,53 +1,34 @@
 # OXI ONE MkI — Custom24
 
-With Custom24, you can choose which synth plays each note of a chord. In Domino, you can also copy a note, shift a melody or make it twice as long.
+Unofficial firmware based on OXI 6.0.8. **MkI only. Do not install on a MkII.** Back up your projects first.
 
-**Unofficial firmware for the OXI ONE MkI only.** Based on OXI 6.0.8. Do not install it on a MkII. Use at your own risk.
+[Download Custom24](OXI_ONE_MkI_6.0.8-custom.24.syx) · [Installation](CONTROLS.md#install-it-on-your-mki) · [Controls](CONTROLS.md)
 
-[Install](#install-it-on-your-mki) · [Voices](#choose-a-voice-for-each-note) · [Domino](#copy-and-move-notes) · [All changes](CUSTOM24.md)
+## What’s added
 
-## Install it on your MkI
+- **Voices in Poly, Chord and Domino.** Choose which synth plays each note of a step over CV/Gate. Your MIDI notes and channels stay the same.
+- **SORT in Poly and Chord.** Play a chord and the OXI assigns voices from low to high. Add or release notes and the held notes stay on the same outputs.
+- **31 scales in Chord mode.** Choose from the same scales as the other modes, up from 12.
+- **Four CV/Gate voices in Domino.** Send up to four notes of a chord to separate synths.
+- **Mono and Poly note entry in Domino.** Replace a note or add notes to build a chord.
+- **HARMON in Domino.** Follow the harmony of a Poly or Chord sequencer.
+- **Domino step controls.** Edit notes and triggers separately. Page numbers show where you are.
+- **Note and trigger repeats.** Repeat the same note or advance through the melody. Set the number of hits, timing, velocity, gate length and chance of repeats.
+- **Pitch changes in Domino.** Make a melody climb, fall, loop or reverse within a range. Add random pitch changes to repeats.
+- **Glide and timing in Domino.** Slide between pitches over CV, move triggers earlier or later and adjust when gates close.
+- **Trigger Tie and legato.** Hold a chord across a trigger or keep shared notes ringing as chords change.
+- **Domino melody editing.** Copy one note from a chord, shift the melody or duplicate it without changing the rhythm.
+- **Pattern editing and recall.** Save the new settings with your patterns. Copy, paste, undo and redo keep your voice choices.
 
-**Keep your original backups.** Older firmware may not open patterns saved with the new settings.
+## What’s fixed
 
-1. Save your work. Connect the MkI by USB and back up your projects with [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0).
-2. Open [the Custom24 firmware file](OXI_ONE_MkI_6.0.8-custom.24.syx) and click **Download raw file**.
-3. Stop playback. Unplug the MIDI and CV/Gate cables. Leave USB connected.
-4. In OXI App, open **OXI ONE → Firmware → ⋯ → Update Firmware from File**. Select the downloaded file.
-5. Keep power and USB connected until the MkI restarts.
-
-Check **Shift + Back → System → FW & HW Version** on the MkI. It should show **6.0.8-custom.24**. The app only shows **6.0.8**.
-
-## Choose a voice for each note
-
-If you use synths connected by CV/Gate, you can choose which one plays each note in **Poly, Chord and Domino**. MIDI notes and channels stay the same.
-
-### Set up your outputs
-
-1. Stop playback. Open **Shift + Back → Analog → CV & Gate voice allocation** and choose **SORT**.
-2. Press **Shift + LFO**. Select the CV and Gate outputs connected to your synth. Assign both to the same sequencer.
-3. Set the CV output to **Pitch** and the gate output to **Gate**.
-4. Use knob 1 to give both outputs the same voice number. Repeat for each synth, choosing a different number each time.
-
-### Assign a note
-
-Press **Back** to return to your pattern. Then open **Voices**.
-
-- **Poly or Chord** — Hold a step until its controls appear, then tap **16/◀** once.
-- **Domino** — Hold a note step and tap **16/◀** until **Voices 6/6** appears.
-
-Keep holding the step and turn the knob under a note to select the synth’s voice number. Release the step and save the pattern.
-
-To let the OXI choose again, click the knob under the note on the **Voices** page. It returns to **Auto**.
-
-## Copy and move notes
-
-In **Domino**, you can change the melody without changing the rhythm.
-
-- **Copy one note.** Hold a note step and open **Voices 6/6**. Hold **Copy** and click the knob under the note. Release everything, then hold **Paste** and tap the new step.
-- **Shift the melody.** Hold **Shift** and press the left or right arrow.
-- **Duplicate the melody.** Press **Shift + Copy** to add a copy at the end.
-
-## More help
-
-[All controls](CONTROLS.md) · [Troubleshooting](CONTROLS.md#if-a-note-doesnt-play) · [Return to official firmware](CONTROLS.md#go-back-to-official-firmware) · [Build from source](BUILD.md) · [Checksum](SHA256SUMS)
+- **Chord strums.** Downward strums play the right notes, including on the first step and after switching from Domino.
+- **Domino pitch settings.** Pressing Play keeps the Global setting and Upper limit.
+- **Tied Domino chords.** Upper notes change correctly even when the lowest note stays the same.
+- **Domino transposition.** MIDI transpose works in both directions, including whole octaves.
+- **Domino modulation.** Shifting a MOD lane leaves the notes in place.
+- **Domino repeats.** Pitch, velocity, gate length and timing follow the repeat settings, including after a tempo change.
+- **Domino note releases.** Changing chords, stopping playback or loading a pattern no longer leaves extra notes playing or sends stray MIDI note-offs.
+- **Domino controls.** Step pages open reliably. Turning Gate slowly past 99% selects TIE and then LEG.
+- **Unison.** Releasing a key returns to notes still held. Releasing the last key closes only that sequencer’s gates.
+- **CV/Gate routing.** Reassigning an output no longer leaves notes stuck or prevents other voices from releasing.

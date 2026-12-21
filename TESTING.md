@@ -1,6 +1,6 @@
 # Custom24 test results
 
-These checks cover the [Custom24 download](OXI_ONE_MkI_6.0.8-custom.24.syx) for the OXI ONE MkI. See the [README](README.md#choose-a-voice-for-each-note) for the controls.
+These checks cover the [Custom24 download](OXI_ONE_MkI_6.0.8-custom.24.syx) for the OXI ONE MkI. See the [guide](CONTROLS.md#voices) for the controls.
 
 ## On the MkI
 

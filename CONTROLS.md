@@ -1,10 +1,28 @@
 # OXI ONE MkI controls
 
-[Quick start](README.md) · [Voices](#voices) · [Domino](#domino-monopoly-note-entry) · [Chord scales](#31-scales-in-chord-mode) · [SORT](#sort) · [Official firmware](#go-back-to-official-firmware)
+[Install](#install-it-on-your-mki) · [Voices](#voices) · [Domino](#domino-monopoly-note-entry) · [Chord scales](#31-scales-in-chord-mode) · [SORT](#sort) · [Official firmware](#go-back-to-official-firmware)
 
 ## Voices
 
-[Set up CV/Gate and assign notes](README.md#choose-a-voice-for-each-note)
+If you use synths connected by CV/Gate, you can choose which one plays each note in **Poly, Chord and Domino**. MIDI notes and channels stay the same.
+
+### Set up your outputs
+
+1. Stop playback. Open **Shift + Back → Analog → CV & Gate voice allocation** and choose **SORT**.
+2. Press **Shift + LFO**. Select the CV and Gate outputs connected to your synth. Assign both to the same sequencer.
+3. Set the CV output to **Pitch** and the gate output to **Gate**.
+4. Use knob 1 to give both outputs the same voice number. Repeat for each synth, choosing a different number each time.
+
+### Assign a note
+
+Press **Back** to return to your pattern. Then open **Voices**.
+
+- **Poly or Chord** — Hold a step until its controls appear, then tap **16/◀** once.
+- **Domino** — Hold a note step and tap **16/◀** until **Voices 6/6** appears.
+
+Keep holding the step and turn the knob under a note to select the synth’s voice number. Release the step and save the pattern.
+
+To let the OXI choose again, click the knob under the note on the **Voices** page. It returns to **Auto**.
 
 CV sets the pitch. Gate tells the synth when to play and how long to hold the note. The voice number links the note to those outputs.
 
@@ -33,7 +51,7 @@ Turn the knob under a note to choose a voice. Click it to return to **Auto**.
 
 | Screen | What it means |
 | --- | --- |
-| **Use SORT** | Choose **SORT** in [the output settings](README.md#choose-a-voice-for-each-note) to hear your choices. |
+| **Use SORT** | Choose **SORT** in [the output settings](#set-up-your-outputs) to hear your choices. |
 | **No CV**, **No Gate** or **Unrouted** | Check that both outputs use the same sequencer and voice in **Shift + LFO**. |
 | **busy** | Another note is using the voice. The new note can still start if the voice becomes free in time. |
 
@@ -75,7 +93,7 @@ Choose **Mono** to replace a note when you enter a new one. Choose **Poly** to b
 2. Turn **knob 1 (Voice)** to **Mono** or **Poly**.
 3. Hold a step and tap keys, or hold a chord and tap a step.
 
-The **Voice** setting here controls note entry. The [Voices page](README.md#choose-a-voice-for-each-note) controls which synth plays each note.
+The **Voice** setting here controls note entry. The [Voices page](#set-up-your-outputs) controls which synth plays each note.
 
 ### Four Domino voices over CV/Gate
 
@@ -100,7 +118,7 @@ Hold a note pad to see its controls. Keep holding it and tap **16/◀** to chang
 | **Motion 3/6** | Offst | CvGld | Rng | Rpt% |
 | **Accum 4/6** | Accum | Mode | Upper | Lower |
 | **AccOpts 5/6** | Trig | AProb | Untrig | Global |
-| **[Voices 6/6](README.md#choose-a-voice-for-each-note)** | Note 1 | Note 2 | Note 3 | Note 4 |
+| **[Voices 6/6](#set-up-your-outputs)** | Note 1 | Note 2 | Note 3 | Note 4 |
 
 **Step** sets velocity, pitch, note length and the chance that the step plays. To join two steps, turn **Gate** past 99% on the first step.
 
@@ -177,7 +195,7 @@ Hold **Shift** and turn **knob 3 (Scale)** past Melodic to see the extra scales.
 
 ## SORT
 
-In Poly and Chord, **SORT** keeps held notes on the same synth as you add or release other notes. It also lets you [choose a voice for each note](README.md#choose-a-voice-for-each-note).
+In Poly and Chord, **SORT** keeps held notes on the same synth as you add or release other notes. It also lets you [choose a voice for each note](#set-up-your-outputs).
 
 Stop playback. Press **Shift + Back**, open **Analog → CV & Gate voice allocation** and choose **SORT**. Switching into or out of SORT releases held notes on all four sequencers.
 
@@ -229,9 +247,21 @@ You can also choose **LRU**, **LOW** or **Unison** in the same menu. These setti
 
 </details>
 
+## Install it on your MkI
+
+**Keep your original backups.** Older firmware may not open patterns saved with the new settings.
+
+1. Save your work. Connect the MkI by USB and back up your projects with [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0).
+2. Open [the Custom24 firmware file](OXI_ONE_MkI_6.0.8-custom.24.syx) and click **Download raw file**.
+3. Stop playback. Unplug the MIDI and CV/Gate cables. Leave USB connected.
+4. In OXI App, open **OXI ONE → Firmware → ⋯ → Update Firmware from File**. Select the downloaded file.
+5. Keep power and USB connected until the MkI restarts.
+
+Check **Shift + Back → System → FW & HW Version** on the MkI. It should show **6.0.8-custom.24**. The app only shows **6.0.8**.
+
 ## Installation help
 
-If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable. See [how to install Custom24](README.md#install-it-on-your-mki).
+If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable. See [how to install Custom24](#install-it-on-your-mki).
 
 Custom24 opens patterns from Custom22. A pattern saved with manual voice choices may need a [separate copy for Custom22](#using-a-pattern-with-custom22). Official 6.0.8 cannot read Domino patterns saved with custom settings.
 

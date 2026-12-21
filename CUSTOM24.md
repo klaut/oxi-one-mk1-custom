@@ -4,7 +4,7 @@ Custom24 is an unofficial update for the **OXI ONE MkI**, based on official firm
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
 
-Download [OXI_ONE_MkI_6.0.8-custom.24.syx](OXI_ONE_MkI_6.0.8-custom.24.syx) and install it with OXI App 2.1.0. See the [install guide and full feature list](README.md).
+Download [OXI_ONE_MkI_6.0.8-custom.24.syx](OXI_ONE_MkI_6.0.8-custom.24.syx) and install it with OXI App 2.1.0. See the [install guide](CONTROLS.md#install-it-on-your-mki) and [full feature list](README.md).
 
 Back up your projects first. Keep your original backups. Older firmware may not load patterns saved with manual voice assignments. Official 6.0.8 cannot read Domino patterns saved with the custom settings.
 
@@ -18,7 +18,7 @@ With two synths connected by **CV/Gate**, you can have one play the low note of 
 
 The new **Voices** page lets you make that choice for each step in **Poly, Chord and Domino**. Your MIDI notes and channels stay the same.
 
-[How to use the new Voices page](README.md#choose-a-voice-for-each-note)
+[How to use the new Voices page](CONTROLS.md#voices)
 
 #### Edit a melody in Domino
 
@@ -26,7 +26,7 @@ The new **Voices** page lets you make that choice for each step in **Poly, Chord
 - **Shift the melody** one step left or right. The rhythm stays the same.
 - **Duplicate the melody** by adding a copy at the end. For example, you can turn four steps into eight and then change the ending.
 
-[How to copy, shift and duplicate notes in Domino](README.md#copy-and-move-notes)
+[How to copy, shift and duplicate notes in Domino](CONTROLS.md#copy-and-move-notes)
 
 **Fixes**
 

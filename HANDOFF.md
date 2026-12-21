@@ -1,6 +1,6 @@
 # Custom24 engineering notes
 
-Start with the [Voices guide](README.md#choose-a-voice-for-each-note) for the controls and the [test results](TESTING.md) for what was verified on a MkI. The [previous release](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.22) introduced the current automatic allocation behavior.
+Start with the [Voices guide](CONTROLS.md#voices) for the controls and the [test results](TESTING.md) for what was verified on a MkI. The [previous release](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.22) introduced the current automatic allocation behavior.
 
 ## What changed
 

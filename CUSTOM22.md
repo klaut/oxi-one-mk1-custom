@@ -56,7 +56,7 @@ and Unison. CV and Gate can still be assigned independently.
 
 ## Installation and verification
 
-Use the [MkI installation guide](README.md#install-it-on-your-mki). The
+Use the [MkI installation guide](CONTROLS.md#install-it-on-your-mki). The
 expected version is **6.0.8-custom.22** and the date is **Dec 20 2026**.
 Keep your original backups for returning to official firmware.
 
