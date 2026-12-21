@@ -12,11 +12,21 @@ Changes since Custom22
 
 **New features**
 
-- **Choose which synth plays each note.** In Poly, Chord and Domino, the new [Voices page](README.md#choose-a-voice-for-each-note) lets you assign a CV/Gate voice to each note of a step. For example, you can send the lowest note of a chord to your bass synth. The MIDI notes and channel stay the same.
-- **Set up the outputs.** Choose **SORT** under **Shift + Back → Analog → CV & Gate voice allocation**. Press **Shift + LFO**. Assign the CV and Gate going to a synth to the same sequencer and voice. CV sets the pitch. Gate tells the synth when to play.
-- **Choose a voice on a step.** Hold the step and tap **16/◀** once in Poly or Chord. In Domino, hold a note step and tap **16/◀** until **Voices 6/6** appears. Turn the knob under a note to choose a voice. Click it to return to **Auto**. Save the pattern to keep your choices.
-- **Copy one Domino note.** While holding a note step on the Voices page, hold **Copy** and click the knob under the note. Release everything, then hold **Paste** and tap the destination step. The other notes stay in place.
-- **Shift or duplicate a Domino melody.** Hold **Shift** and press the left or right arrow to move the notes without moving the triggers. **Shift + Copy** adds a copy of the melody, including its voice assignments.
+#### Choose which synth plays each note
+
+With two synths connected by **CV/Gate**, you can have one play the low note of a chord and the other play the high note. On the next step, you can swap their parts.
+
+The new **Voices** page lets you make that choice for each step in **Poly, Chord and Domino**. Your MIDI notes and channels stay the same.
+
+[How to use the new Voices page](README.md#choose-a-voice-for-each-note)
+
+#### Edit a melody in Domino
+
+- **Copy one note** from a chord and add it to another step without replacing the notes already there.
+- **Shift the melody** one step left or right. The rhythm stays the same.
+- **Duplicate the melody** by adding a copy at the end. For example, you can turn four steps into eight and then change the ending.
+
+[How to copy, shift and duplicate notes in Domino](README.md#copy-and-move-notes)
 
 **Fixes**
 
