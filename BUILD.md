@@ -78,7 +78,7 @@ can also check the supplied package, source hashes and verification reports.
 .venv/bin/python -B -m unittest test_live_allocation test_voices_example -v
 ```
 
-The last command runs [both live examples](LIVE-VOICE-ALLOCATION-SPEC.md) and the [bass example](README.md#choose-a-voice-for-each-note)
+The last command runs [both live examples](LIVE-VOICE-ALLOCATION-SPEC.md) and the [voice assignment test](test_voices_example.py)
 directly against the supplied Custom24 SysEx. It uses the packages above
 and needs neither a device nor a separate copy of the official firmware.
 
