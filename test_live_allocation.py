@@ -20,8 +20,8 @@ class LiveAllocationExamples(unittest.TestCase):
     def setUpClass(cls):
         lock = json.loads((ROOT / "build-lock.json").read_bytes())
         package = (ROOT / f"OXI_ONE_MkI_{lock['release']}.syx").read_bytes()
-        if hashlib.sha256(package).hexdigest() != lock["stages"]["custom_24"]["syx_sha256"]:
-            raise ValueError("Unexpected Custom24 package")
+        if hashlib.sha256(package).hexdigest() != lock["stages"]["custom_25"]["syx_sha256"]:
+            raise ValueError("Unexpected Custom25 package")
         cls.image = Firmware.parse(package, "mki").image
 
     def check_outputs(self, machine, *voices):

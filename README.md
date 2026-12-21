@@ -2,7 +2,7 @@
 
 This is an unofficial custom firmware for OXI One MK1 based on OXI 6.0.8. **MkI only. Do not install on a MkII.** Use at your own risk and back up your projects first.
 
-[Download Custom24](OXI_ONE_MkI_6.0.8-custom.24.syx) · [Installation](CONTROLS.md#install-it-on-your-mki) · [Controls](CONTROLS.md)
+[Download Custom25](OXI_ONE_MkI_6.0.8-custom.25.syx) · [Installation](CONTROLS.md#install-it-on-your-mki) · [Controls](CONTROLS.md)
 
 ## What’s added
 

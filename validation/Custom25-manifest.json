@@ -1,0 +1,60 @@
+{
+  "release": "6.0.8-custom.25",
+  "parent_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
+  "image_bytes": 477184,
+  "image_sha256": "887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d",
+  "syx_bytes": 956940,
+  "syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f",
+  "source_sha256": {
+    "voice_pages.c": "7d2597b08aaea0ced5e6a7b0c648224e17f16e12509212545c6c6ad40ed6f611"
+  },
+  "edits": [
+    {
+      "start": "0x800f80e",
+      "bytes": 1,
+      "name": "version"
+    },
+    {
+      "start": "0x807211e",
+      "bytes": 1,
+      "name": "show two pages"
+    },
+    {
+      "start": "0x80723aa",
+      "bytes": 4,
+      "name": "voice page header"
+    },
+    {
+      "start": "0x80726ae",
+      "bytes": 1,
+      "name": "always two pages"
+    },
+    {
+      "start": "0x8074914",
+      "bytes": 152,
+      "name": ".text.voice_pages_title"
+    },
+    {
+      "start": "0x80749ac",
+      "bytes": 45,
+      "name": ".rodata.str1.1"
+    }
+  ],
+  "symbols": {
+    "format": "0x8063145",
+    "vp_title": "0x80744f1",
+    "commit": "0x8022565",
+    "active_work": "0x807482d",
+    "voice_pages_title": "0x8074915"
+  },
+  "free_in_reserve": [
+    [
+      "0x80749d9",
+      "0x8075988"
+    ]
+  ],
+  "device_version_label": "6.0.8-custom.25",
+  "app_protocol_version": "6.0.8-custom.25",
+  "device_build_date": "Dec 20 2026",
+  "output_syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f"
+}

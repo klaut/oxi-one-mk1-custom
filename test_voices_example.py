@@ -1,4 +1,4 @@
-"""Try the README bass example on the supplied firmware, with emulated controls."""
+"""Use emulated controls to assign the lowest Chord note to a bass synth."""
 
 import hashlib
 import json
@@ -20,7 +20,7 @@ class VoicesExample(unittest.TestCase):
     def setUpClass(cls):
         lock = json.loads((ROOT / "build-lock.json").read_bytes())
         data = (ROOT / f"OXI_ONE_MkI_{lock['release']}.syx").read_bytes()
-        if hashlib.sha256(data).hexdigest() != lock["stages"]["custom_24"]["syx_sha256"]:
+        if hashlib.sha256(data).hexdigest() != lock["stages"]["custom_25"]["syx_sha256"]:
             raise ValueError("Unexpected firmware")
         cls.image = Firmware.parse(data, "mki").image
 

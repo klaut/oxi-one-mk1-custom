@@ -1,10 +1,10 @@
 {
   "successful": true,
-  "release": "6.0.8-custom.24",
-  "built_at_utc": "2026-12-21T03:27:57.769220+00:00",
+  "release": "6.0.8-custom.25",
+  "built_at_utc": "2026-12-21T05:13:03.974997+00:00",
   "official_syx_sha256": "d02247daecdb1f81f7459f57bac6508da104afc367bc61aa3851d1fb187ea9ef",
-  "output_syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
-  "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
+  "output_syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f",
+  "image_sha256": "887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d",
   "clean_intermediates": true,
   "firmware_build_inputs": [
     "official MkI 6.0.8 SysEx"
@@ -65,10 +65,15 @@
       "stage": "custom_24",
       "syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
       "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88"
+    },
+    {
+      "stage": "custom_25",
+      "syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f",
+      "image_sha256": "887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d"
     }
   ],
   "sources": {
-    "build-lock.json": "bc0481f788146acd23fa12d3a2e5f07096ff8382f4c91abd0c5ab68a33efcd34",
+    "build-lock.json": "a0a6f5ab01619ff17fb4592bfeb864cf27830a6aeff4a35e71adb16d44bec639",
     "patch/chord_strum.S": "147f5045c318b59b49c7de55a6b94ae8d66766c7f33cc07783927d5e5591a1b8",
     "patch/code_space_copy_probe.S": "e4a8887d292010a09f5473f96f131a6fbfa21fa0ebfef01f5ff29691a628c2e9",
     "patch/custom21_capacity.S": "38b47faf7121bd1922fa405713d5179af544818976937cccafeb356fb0db95a6",
@@ -109,6 +114,7 @@
     "patch/voice_capacity.c": "6b175f6c4b30ee4f610923df4cc8d26d866e0ee32944537d0fb4edf40e992e1d",
     "patch/voice_editor.c": "6e56c32007c9db850d99891282a4618b12a27359869163a17d2ce7ae475952de",
     "patch/voice_editor_hooks.S": "d5db6f8f90564c88c28693a3bdcad396ebb80c5d7518bcb378dd0f36689063d5",
+    "patch/voice_pages.c": "7d2597b08aaea0ced5e6a7b0c648224e17f16e12509212545c6c6ad40ed6f611",
     "patch/voice_pattern.c": "8745acbcc9d9f2f194fdcdb870d8f9e2e8272efba0ab6b6160f5ee10ec4ecc79",
     "patch/voice_pattern_hooks.S": "532c57509b011939b54af4ab5a5dc9b9f269b49a2e93c40f03752e8ef4767685",
     "patch/voice_playback.c": "5a8c58d51533ac316a762d5c951d9c29c035cd088b5e82e2c44313aeaf2138f8",
@@ -176,6 +182,7 @@
     "tests/test_unison_regressions.py": "b28b421ba4102d4e864634bc6a57ced9e21f333578c68f78dfc09149372fa4d6",
     "tests/test_voice_allocation.py": "05d89624757a510ac7ea33d8fec5ede0aa2e0908abf942b6b7c3f71551475615",
     "tests/test_voice_editor.py": "c5b51b0df60f37271faa238b351eb8370e30a1d02dcf4ac7eba4b0582ad57df2",
+    "tests/test_voice_pages.py": "1499879d90510c66be69fcc208d269dcb9b291ef8aecfbab9c29cfc318d7ffde",
     "tests/test_voice_pattern.py": "d28c56761dcb92cd20296b3b44efe2b748454a699c04ed65fe7cb37c96156957",
     "tests/test_voice_performance.py": "be8fca379ffd93fca287387aca93bf8304e26d5b828b27993c3ef50fb99eecd8",
     "tests/test_voice_playback.py": "5307f044e59022880ce384c8eebbd41e818b2e8195b46427c72ac59e4eb2cb2a",
@@ -189,7 +196,7 @@
     "tools/audit_custom19.py": "9cd192cb808d5bf0c3576e099659f86243e7e1034bce365b0b260bf167180e6f",
     "tools/audit_custom20.py": "02ca9a94f4a4d026d44e90ae6e15f24541d8d09a1e5f78df8b05c5528fcee1a7",
     "tools/audit_custom21.py": "f7e49f3c3825c094609aa7a07269685cdb72191b65fed1a5eaccf9e0f0374db2",
-    "tools/audit_custom24_ram.py": "7573a717afecaf878ffefc7ea4fe8e7e1f4984cec23349c43dab00f758d60385",
+    "tools/audit_custom25_ram.py": "b4507181fe2ac7cea5eb2bb3f557e3295099ff7fc006296449e25cfae529059d",
     "tools/audit_domino_parity2.py": "d4a06ea3d116d3414ef8c2c2697fed908d8f1afe008a8c5c406072dbb688bedd",
     "tools/audit_domino_parity8.py": "2bff7c054124fbe778646897738c2c41c5bab399e9bea0916494c32f030b1d45",
     "tools/audit_repository_qa.py": "3ea69de2bf318634b2d9152edd26644b8ce1bab0875acb841d8b639a5d283a41",
@@ -210,6 +217,7 @@
     "tools/build_custom22.py": "8c4ced88ec2f127d80c89ac17eac97ba4a1d6e14c78076190afa996ff49f0ea9",
     "tools/build_custom23.py": "6001b2a424841b63e68b0774837029f961066d4e0590301cebe33658c92b27ca",
     "tools/build_custom24.py": "e02815f62a42becc7b5d6a6f8f93d67a24c2d888a688ec5f4ecbdc3cbe8cbcfa",
+    "tools/build_custom25.py": "e5aef0406a98cc85c3ca6e36d7f289dc6d99697a5671e488b056d4febbaebf09",
     "tools/build_custom_release.py": "ed289f369f864b9aaec890f7cae3fdb50265bde7c1c930e1134a69de1b8f9cf5",
     "tools/build_domino_extended.py": "b74a23c86ca5cac01be32f79a31950bedb68b67556c1c61f9c8612a6edb5e619",
     "tools/build_domino_parity.py": "d65c5a9ad3ec4a24a029458cea162f323905317f2ec938168f83d611e9954ec2",
@@ -257,6 +265,7 @@
     "tools/review_domino_trigger_gate.py": "ce810f8265be22239eb777833ec5b055366f8164d7ff5c05c45cd98be9a736a3",
     "tools/test_custom24_candidate.py": "e1eb846f197a6b8a2e100cd252557823ef56e2c68f0433265b621376513b8852",
     "tools/test_custom24_chords.py": "423759d900ff2843cc6d488046287700b71dca2baf40ebb2e2b59c8f0eae949e",
+    "tools/test_custom25_candidate.py": "95bb092d77e9f18da4f4c4653cda6a89dbb9b30b4bed3d0d9d3792835f07b0b9",
     "tools/thumb_link.py": "d5b383e070e24dd99aa80dbb488064bb227f5654731b8f6911b8831ee8faff9f",
     "tools/unison_acceptance.py": "6da56b628b7bd87966df0df3fb3580fe3e79f45ce23c489ce90d1023d04a5563",
     "tools/voice_midi_check.py": "a81207c7bc887c2c434a93dad30bc0efe0265174052db80e7332e7dd75560bc9",
@@ -264,7 +273,7 @@
     "tools/voice_qa_clock.py": "07c276ff60e28888d04814fde8070d7e4f4d6961259ff116f0429efac9e8f903",
     "tools/voices/probe_domino_first_play.py": "468fa345124783bdbbe4a9dba02c31660594abbdbbb4b6b0e78ac3afbaff894b"
   },
-  "build_script_sha256": "f5549c71ed51603429a2e79c075eef7f750ce0011184a7acfeee522613a493d2",
+  "build_script_sha256": "719eeb274de47eba95037bc0ba0a45dbf993c28234612b7502c0ff619ccaf086",
   "python": "3.13.14",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
@@ -276,7 +285,7 @@
   "device_io": false,
   "acceptance": {
     "successful": true,
-    "tests_run": 60,
+    "tests_run": 66,
     "ram_import_restore_pairs": 36,
     "custom22_control_tests": 133,
     "custom22_resource_checks_passed": true,

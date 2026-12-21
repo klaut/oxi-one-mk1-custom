@@ -1,4 +1,4 @@
-"""Check the supplied Custom24 package and reports without vendor files or MIDI."""
+"""Check the supplied Custom25 package and reports without vendor files or MIDI."""
 import gzip
 import json
 from pathlib import Path
@@ -27,7 +27,7 @@ class ReleaseTests(unittest.TestCase):
         cls.manifest = report(f"{build.RELEASE_NAME}-manifest.json")
 
     def test_download_and_checksum_match_default_build(self):
-        self.assertEqual(self.release, "6.0.8-custom.24")
+        self.assertEqual(self.release, "6.0.8-custom.25")
         self.assertEqual(build.RELEASE_FILE, self.name)
         self.assertEqual(build.sha(self.package), self.expected["syx_sha256"])
         self.assertEqual((ROOT / "SHA256SUMS").read_text(),
@@ -69,13 +69,13 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(record["image_sha256"], self.expected["image_sha256"])
         current = report("clean-build.json")["acceptance"]
         self.assertTrue(current["successful"])
-        self.assertEqual(current["tests_run"], 60)
+        self.assertEqual(current["tests_run"], 66)
         self.assertEqual(current["ram_import_restore_pairs"], 36)
         self.assertEqual(len(report("ram-import.json")["cases"]), 36)
         self.assertEqual(report("ram-import.json")["syx_sha256"], self.expected["syx_sha256"])
         device = report("device-checks.json")
         self.assertEqual(device["four_parts"]["matched_events"], 392)
-        self.assertEqual(device["cold_restart"]["matching_blocks"], 5)
+        self.assertEqual(device["cold_restart"]["matching_blocks"], 2)
         self.assertTrue(device["stop_silent"])
         # Historical resource results apply to the previous release only.
         control = self.lock["stages"]["custom_22"]
@@ -106,7 +106,7 @@ class ReleaseTests(unittest.TestCase):
             for name in ("test_release.py", "test_live_allocation.py", "test_voices_example.py")
         })
         self.assertCountEqual(summary["reports_sha256"], [
-            "clean-build.json", "Custom24-manifest.json", "build.log", "Custom22-manifest.json",
+            "clean-build.json", "Custom25-manifest.json", "build.log", "Custom22-manifest.json",
             "ram-import.json", "device-checks.json",
             "custom22-validation.json.gz", "custom22-benchmark.json.gz",
             "entrypoint-checks.json", "custom22/compare.py",

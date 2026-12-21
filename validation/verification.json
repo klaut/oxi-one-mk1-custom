@@ -1,30 +1,30 @@
 {
-  "release": "6.0.8-custom.24",
-  "output_syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
-  "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
+  "release": "6.0.8-custom.25",
+  "output_syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f",
+  "image_sha256": "887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d",
   "successful": true,
   "scope": "Offline build and tests. See device-checks.json for the MkI checks.",
-  "verified_at_utc": "2026-12-21T03:43:28.536648+00:00",
+  "verified_at_utc": "2026-12-21T05:28:36.703670+00:00",
   "default_and_full_builds_identical": true,
-  "source_manifest_sha256": "b704ca7d5803fed2f6f4634cdb1ad412f53a4850340c3c5d8291009ec42984c4",
-  "build_script_sha256": "f5549c71ed51603429a2e79c075eef7f750ce0011184a7acfeee522613a493d2",
+  "source_manifest_sha256": "710e4b229fd9f6f8f74bf8e1dfd0b9819a458c072d768eaf866477c700f0c9a7",
+  "build_script_sha256": "719eeb274de47eba95037bc0ba0a45dbf993c28234612b7502c0ff619ccaf086",
   "test_sources": {
-    "test_release.py": "0673f54fd0f57ee91705ef657b6f5cfbb91a0883b26e1afeeaa7214b763c00ef",
-    "test_live_allocation.py": "f64992e935483b390a92efbd6d7bf998298414f339a81f9cd5063a6066a9b353",
-    "test_voices_example.py": "e3121918c6fa54492c3ad78faefa4459116e849a9748b941711068b3f43d3d51"
+    "test_release.py": "6017bf624cfa0adb0e4d1751765dca997f6ac49598169a290fa40c08d700fb4b",
+    "test_live_allocation.py": "9d09c3430c5e049fe608c8a6f99ea7a04d1f83489b7b9bfe48f0c51168379139",
+    "test_voices_example.py": "5e60fb6c2ff69cfe6fe54a86a2404560437abdd17af571aa4f477b96c2ca2d99"
   },
   "reports_sha256": {
     "Custom22-manifest.json": "95f0580f5b26755e56d437be5ff6a15edd3c75af36e9ed6fa69d0bfef4aa13a9",
-    "Custom24-manifest.json": "e01d7c93e0d4d516d56166acf431c9d11411f16937404e9d0c7073171342845d",
-    "build.log": "45f4a6f0e075331250556410cb8876fe401acea40a567a467a8fc960a6031855",
-    "clean-build.json": "39241a63776dd5bcea3a0372290fce9765eb0be9db551894942e75d02edb2f25",
+    "Custom25-manifest.json": "277cf7e88d1b79933c908a50095bcf938715422237f603bbdacedcb4a57ca6da",
+    "build.log": "601bf240b1ad04e15ac45d901d4afd70a102af88f33a536bfd48f283c402e09d",
+    "clean-build.json": "9af42ec9cb50c5430e679e9cedbdb2d1e67f2b1bf63259360602158dc236617f",
     "custom22/compare.py": "0b9995cbd166554a46548a721790644f66cd6bc3c5f50c505bf6f8186c4621fd",
     "custom22/comparison.json": "9700b1901f2eedc19456073bfb3917091859d383e70bda32fb48940635a2b688",
     "custom22/stop-comparison.json": "b48dcc219cea64d5b46c322eabbe3518437b49a2b497b536369acbf72f25752d",
     "custom22-benchmark.json.gz": "045f6598098e0e9a1634cc0688ea6e26f5b492d579f345304928a5217dd32146",
-    "custom22-validation.json.gz": "30e4630dbb1a00fa82e198601b481d7a1c059ea7f5c72b9704541c605c31d57c",
-    "device-checks.json": "64117d6e6dcebee7cbd0d84e57ff950bee6071c21746ab410d609e9212934539",
-    "entrypoint-checks.json": "20c59d869923dd846023892403084a58ca8e75d5e68c489dce9da9246d4f2d4d",
-    "ram-import.json": "9a8b02ef1753608c4c83a2f146300d05e1a385d440d041f0e51499b7a279bddb"
+    "custom22-validation.json.gz": "8969f820f91c90221b9ca4e2d33f666d9d6732a0d9914d12f64665966de40cf2",
+    "device-checks.json": "382cc0b1ecc51fb16cf984d2b25cee033e23a4b509dad88705bd84eedeb08718",
+    "entrypoint-checks.json": "948ba18f822e8deede8cf5d6e86a50ae0f572e385ee4e32ac026fbc4b73d6448",
+    "ram-import.json": "3ceaffcc906fa8a6c5b392cdb1708edced355e5714ef5c8da889c424e5db5835"
   }
 }

@@ -11,6 +11,8 @@ OXI_ONE_MkI_6.0.8-custom.23.syx c7e1a84c466d4bfe5232524ee17c1c3433a4e8f24fb8a921
 PASS custom_23: c7e1a84c466d4bfe5232524ee17c1c3433a4e8f24fb8a92151933c4b9b4572e9
 OXI_ONE_MkI_6.0.8-custom.24.syx c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f
 PASS custom_24: c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f
+OXI_ONE_MkI_6.0.8-custom.25.syx 9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f
+PASS custom_25: 9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f
 PASS domino_cv_r8: 1be277d07d53e5eb657c2e899af7e43c7461715c647957fe22328220613cd0a6
 PASS domino_cv_r9: 7741e726e5500af878d30cab7746e9b634b03b32d11bd31bb8a258e4ac0ecdaf
 PASS domino_cv_r10: c0134bd3d9e8f2c7c05345ac30c166d4b5ad91299460f94d6b4f6231ad43c25f
@@ -163,7 +165,7 @@ test_actual_version_reply_branch_selects_matching_payload_and_length (__main__.m
 test_real_response_encoder_sends_full_label_with_correct_framing (__main__.main.<locals>.IdentityTests.test_real_response_encoder_sends_full_label_with_correct_framing) ... ok
 
 ----------------------------------------------------------------------
-Ran 133 tests in 699.355s
+Ran 133 tests in 699.766s
 
 OK
 {
@@ -175,23 +177,23 @@ OK
   "candidate_packaged": false,
   "resource_checks_passed": true
 }
-test_automatic_poly_seventh_regression (test_voice_qa.EditorRegression.test_automatic_poly_seventh_regression) ... ok
-test_chord_inversion_shrink_expand_delete (test_voice_qa.EditorRegression.test_chord_inversion_shrink_expand_delete) ... ok
-test_clipboard_capacity_and_bounds (test_voice_qa.EditorRegression.test_clipboard_capacity_and_bounds) ... ok
-test_domino_copy_one_pitch_merge_move_and_undo (test_voice_qa.EditorRegression.test_domino_copy_one_pitch_merge_move_and_undo) ... ok
-test_domino_keyboard_capture_and_pitch_change (test_voice_qa.EditorRegression.test_domino_keyboard_capture_and_pitch_change) ... ok
-test_domino_note_compaction_mono_replacement_and_delete (test_voice_qa.EditorRegression.test_domino_note_compaction_mono_replacement_and_delete) ... ok
-test_full_second_page_final_step_and_dormant_modes (test_voice_qa.EditorRegression.test_full_second_page_final_step_and_dormant_modes) ... ok
-test_held_step_sorted_notes_skip_click_undo_save_and_reopen (test_voice_qa.EditorRegression.test_held_step_sorted_notes_skip_click_undo_save_and_reopen) ... ok
-test_individual_poly_relative_paste_conflict_and_move (test_voice_qa.EditorRegression.test_individual_poly_relative_paste_conflict_and_move) ... ok
-test_native_copy_shift_wrap_transpose_duplicate_and_guards (test_voice_qa.EditorRegression.test_native_copy_shift_wrap_transpose_duplicate_and_guards) ... ok
-test_no_chord_type_or_trigger_page_takeover (test_voice_qa.EditorRegression.test_no_chord_type_or_trigger_page_takeover) ... ok
-test_poly_lower_insert_remove_reuse_steal_and_octave (test_voice_qa.EditorRegression.test_poly_lower_insert_remove_reuse_steal_and_octave) ... ok
-test_scanned_step_copy_changed_source_and_page (test_voice_qa.EditorRegression.test_scanned_step_copy_changed_source_and_page) ... ok
-test_sequence_copy_and_chord_to_poly_warning (test_voice_qa.EditorRegression.test_sequence_copy_and_chord_to_poly_warning) ... ok
-test_short_release_does_not_toggle_or_transpose (test_voice_qa.EditorRegression.test_short_release_does_not_toggle_or_transpose) ... ok
-test_split_duplicate_and_missing_routes (test_voice_qa.EditorRegression.test_split_duplicate_and_missing_routes) ... ok
-test_ties_and_edit_from_continuation (test_voice_qa.EditorRegression.test_ties_and_edit_from_continuation) ... ok
+test_automatic_poly_seventh_regression (test_voice_pages.Editor.test_automatic_poly_seventh_regression) ... ok
+test_chord_inversion_shrink_expand_delete (test_voice_pages.Editor.test_chord_inversion_shrink_expand_delete) ... ok
+test_clipboard_capacity_and_bounds (test_voice_pages.Editor.test_clipboard_capacity_and_bounds) ... ok
+test_domino_copy_one_pitch_merge_move_and_undo (test_voice_pages.Editor.test_domino_copy_one_pitch_merge_move_and_undo) ... ok
+test_domino_keyboard_capture_and_pitch_change (test_voice_pages.Editor.test_domino_keyboard_capture_and_pitch_change) ... ok
+test_domino_note_compaction_mono_replacement_and_delete (test_voice_pages.Editor.test_domino_note_compaction_mono_replacement_and_delete) ... ok
+test_full_second_page_final_step_and_dormant_modes (test_voice_pages.Editor.test_full_second_page_final_step_and_dormant_modes) ... ok
+test_held_step_sorted_notes_skip_click_undo_save_and_reopen (test_voice_pages.Editor.test_held_step_sorted_notes_skip_click_undo_save_and_reopen) ... ok
+test_individual_poly_relative_paste_conflict_and_move (test_voice_pages.Editor.test_individual_poly_relative_paste_conflict_and_move) ... ok
+test_native_copy_shift_wrap_transpose_duplicate_and_guards (test_voice_pages.Editor.test_native_copy_shift_wrap_transpose_duplicate_and_guards) ... ok
+test_no_chord_type_or_trigger_page_takeover (test_voice_pages.Editor.test_no_chord_type_or_trigger_page_takeover) ... ok
+test_poly_lower_insert_remove_reuse_steal_and_octave (test_voice_pages.Editor.test_poly_lower_insert_remove_reuse_steal_and_octave) ... ok
+test_scanned_step_copy_changed_source_and_page (test_voice_pages.Editor.test_scanned_step_copy_changed_source_and_page) ... ok
+test_sequence_copy_and_chord_to_poly_warning (test_voice_pages.Editor.test_sequence_copy_and_chord_to_poly_warning) ... ok
+test_short_release_does_not_toggle_or_transpose (test_voice_pages.Editor.test_short_release_does_not_toggle_or_transpose) ... ok
+test_split_duplicate_and_missing_routes (test_voice_pages.Editor.test_split_duplicate_and_missing_routes) ... ok
+test_ties_and_edit_from_continuation (test_voice_pages.Editor.test_ties_and_edit_from_continuation) ... ok
 test_domino_boundaries_and_repeat_state (test_voice_qa.NewChecks.test_domino_boundaries_and_repeat_state) ... ok
 test_domino_global_musical_result_and_fresh_restart (test_voice_qa.NewChecks.test_domino_global_musical_result_and_fresh_restart) ... ok
 test_mixed_capacity_permutations (test_voice_qa.NewChecks.test_mixed_capacity_permutations) ... ok
@@ -230,19 +232,20 @@ test_sparse_mixed_steps_and_switches (test_voice_qa.Regression.test_sparse_mixed
 test_undo_redo_and_sequence_isolation (test_voice_qa.Regression.test_undo_redo_and_sequence_isolation) ... ok
 test_chord_strum_stop_and_pitch_ownership (test_voice_performance.Performance.test_chord_strum_stop_and_pitch_ownership) ... ok
 test_global_from_panel_through_serialization_and_play (test_voice_performance.Performance.test_global_from_panel_through_serialization_and_play) ... ok
+test_discard_on_new_schedule_and_arp (test_custom24_chords.Strum.test_discard_on_new_schedule_and_arp) ... ok
+test_lengths_inversions_and_edits (test_custom24_chords.Strum.test_lengths_inversions_and_edits) ... ok
+test_modulation_across_zero (test_custom24_chords.Strum.test_modulation_across_zero) ... ok
+test_not_stored (test_custom24_chords.Strum.test_not_stored) ... ok
+test_ties_repeats_and_probability (test_custom24_chords.Strum.test_ties_repeats_and_probability) ... ok
+test_always_two_pages_without_pattern_edits (test_voice_pages.FixedPages.test_always_two_pages_without_pattern_edits) ... ok
+test_full_capacity_reverse_order_and_reload (test_voice_pages.FixedPages.test_full_capacity_reverse_order_and_reload) ... ok
+test_last_note_on_second_page (test_voice_pages.FixedPages.test_last_note_on_second_page) ... ok
+test_release_image_and_output_limits (test_voice_pages.FixedPages.test_release_image_and_output_limits) ... ok
+test_three_notes_on_high_voices (test_voice_pages.FixedPages.test_three_notes_on_high_voices) ... ok
+test_use_sort_and_second_page_release (test_voice_pages.FixedPages.test_use_sort_and_second_page_release) ... ok
 
 ----------------------------------------------------------------------
-Ran 55 tests in 140.807s
-
-OK
-test_discard_on_new_schedule_and_arp (__main__.Strum.test_discard_on_new_schedule_and_arp) ... ok
-test_lengths_inversions_and_edits (__main__.Strum.test_lengths_inversions_and_edits) ... ok
-test_modulation_across_zero (__main__.Strum.test_modulation_across_zero) ... ok
-test_not_stored (__main__.Strum.test_not_stored) ... ok
-test_ties_repeats_and_probability (__main__.Strum.test_ties_repeats_and_probability) ... ok
-
-----------------------------------------------------------------------
-Ran 5 tests in 21.661s
+Ran 66 tests in 172.672s
 
 OK
 36 extended imports and legacy restorations passed

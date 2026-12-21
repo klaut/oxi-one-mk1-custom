@@ -1,7 +1,7 @@
 {
   "scope": "Exercise volatile import on the decoded MkI candidate. No hardware access.",
-  "syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
-  "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
+  "syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f",
+  "image_sha256": "887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d",
   "cases": [
     {
       "mode": 1,

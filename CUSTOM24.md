@@ -4,7 +4,7 @@ Custom24 is an unofficial update for the **OXI ONE MkI**, based on official firm
 
 **For MkI only. Do not install it on a MkII. Use at your own risk.**
 
-Download [OXI_ONE_MkI_6.0.8-custom.24.syx](OXI_ONE_MkI_6.0.8-custom.24.syx) and install it with OXI App 2.1.0. See the [install guide](CONTROLS.md#install-it-on-your-mki) and [full feature list](README.md).
+Download [OXI_ONE_MkI_6.0.8-custom.24.syx](https://github.com/klaut/oxi-one-mk1-custom/releases/download/v6.0.8-custom.24/OXI_ONE_MkI_6.0.8-custom.24.syx) and install it with OXI App 2.1.0. See the [install guide](CONTROLS.md#install-it-on-your-mki) and [full feature list](README.md).
 
 Back up your projects first. Keep your original backups. Older firmware may not load patterns saved with manual voice assignments. Official 6.0.8 cannot read Domino patterns saved with the custom settings.
 

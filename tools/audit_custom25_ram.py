@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools/voices"), str(ROOT / "tools"), str(ROOT / "tests")]
 import probe_domino_first_play  # Select the Voices fixture before loading the mode tests.
 assert probe_domino_first_play.FirstPlayFixture.watch_domino_flag
-from build_custom24 import verified, PACKAGE
+from build_custom25 import verified, PACKAGE
 from build_rhythm_space import sha, require
 from test_voice_playback import MODES, SWAP, machine, save, get
 from voice_pattern_io import legacy_copy, decode
@@ -48,7 +48,7 @@ def main():
         cases=cases,
         checks="Exact extended load and legacy restore, assignment row and serialized bytes, unchanged step and auxiliary buffers of other sequencers.",
     )
-    out = ROOT / "analysis/custom24-qa"
+    out = ROOT / "analysis/custom25-qa"
     out.mkdir(exist_ok=True)
     (out / "ram-import.json").write_text(json.dumps(result, indent=2) + "\n")
     print(len(cases), "extended imports and legacy restorations passed")

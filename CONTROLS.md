@@ -37,8 +37,17 @@ With [SORT](#sort) selected, hold a step until its controls appear. Keep holding
 
 Turn the knob under a note to choose a voice. Click it to return to **Auto**.
 
-- In Poly and Chord, tap **16/◀** again to see notes beyond the first four.
-- In Chord mode, knob 1 controls the lowest note even if you change the inversion.
+In Poly and Chord, keep holding the step and tap **16/◀** to cycle through both pages.
+
+| Tap | Poly | Chord |
+| --- | --- | --- |
+| 1 | Notes 1–4 | Notes 1–4 |
+| 2 | Notes 5–7 | Notes 5–8 |
+| 3 | Back to the step editor | Back to the step editor |
+
+Unused slots stay blank. If the step has four notes or fewer, the whole second page is blank. Turning or clicking a knob under a blank slot does nothing.
+
+- In Chord mode, knob 1 on the first page controls the lowest note even if you change the inversion.
 - To swap two voices, set one note to **Auto** first. This frees its voice for the other note.
 
 ### Save and recall
@@ -234,7 +243,7 @@ You can also choose **LRU**, **LOW** or **Unison** in the same menu. These setti
 - **Descending strums in Chord mode.** Downward strums now play the correct notes from high to low, including on the first step and after switching from Domino.
 
 <details>
-<summary>Earlier fixes included in Custom24</summary>
+<summary>Earlier fixes</summary>
 
 - **Domino chords.** Tied chords update their upper notes even when the lowest note stays the same.
 - **Domino MIDI.** Transposing now works in both directions, including whole octaves.
@@ -252,18 +261,18 @@ You can also choose **LRU**, **LOW** or **Unison** in the same menu. These setti
 **Keep your original backups.** Older firmware may not open patterns saved with the new settings.
 
 1. Save your work. Connect the MkI by USB and back up your projects with [OXI App 2.1.0](https://github.com/OXI-Instruments/OXI-Desktop-APP/releases/tag/2.1.0).
-2. Open [the Custom24 firmware file](OXI_ONE_MkI_6.0.8-custom.24.syx) and click **Download raw file**.
+2. Open [the Custom25 firmware file](OXI_ONE_MkI_6.0.8-custom.25.syx) and click **Download raw file**.
 3. Stop playback. Unplug the MIDI and CV/Gate cables. Leave USB connected.
 4. In OXI App, open **OXI ONE → Firmware → ⋯ → Update Firmware from File**. Select the downloaded file.
 5. Keep power and USB connected until the MkI restarts.
 
-Check **Shift + Back → System → FW & HW Version** on the MkI. It should show **6.0.8-custom.24**. The app only shows **6.0.8**.
+Check **Shift + Back → System → FW & HW Version** on the MkI. It should show **6.0.8-custom.25**. The app only shows **6.0.8**.
 
 ## Installation help
 
-If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable. See [how to install Custom24](#install-it-on-your-mki).
+If OXI App cannot find the MkI, close other apps that use its MIDI ports and check the USB cable. See [how to install Custom25](#install-it-on-your-mki).
 
-Custom24 opens patterns from Custom22. A pattern saved with manual voice choices may need a [separate copy for Custom22](#using-a-pattern-with-custom22). Official 6.0.8 cannot read Domino patterns saved with custom settings.
+Custom25 opens patterns from Custom22 and Custom24. A pattern saved with manual voice choices may need a [separate copy for Custom22](#using-a-pattern-with-custom22). Official 6.0.8 cannot read Domino patterns saved with custom settings.
 
 ## Go back to official firmware
 

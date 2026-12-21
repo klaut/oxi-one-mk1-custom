@@ -1,9 +1,9 @@
-# Rebuild Custom24
+# Rebuild Custom25
 
 Run [build.py](build.py) from the repository root. The default command produces
-`OXI_ONE_MkI_6.0.8-custom.24.syx`. It builds the patches against the original
+`OXI_ONE_MkI_6.0.8-custom.25.syx`. It builds the patches against the original
 OXI ONE MkI firmware in a new directory. It runs offline without the
-downloadable Custom24 file. It never opens MIDI ports or installs firmware.
+downloadable Custom25 file. It never opens MIDI ports or installs firmware.
 
 ## Requirements
 
@@ -43,9 +43,9 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 | Output in `build/` | Contents |
 | --- | --- |
-| `OXI_ONE_MkI_6.0.8-custom.24.syx` | Installable MkI file, 956,940 bytes |
+| `OXI_ONE_MkI_6.0.8-custom.25.syx` | Installable MkI file, 956,940 bytes |
 | `SHA256SUMS` | Checksum for the SysEx file |
-| `Custom24-manifest.json` | Final strum patch, version, checksums and remaining space |
+| `Custom25-manifest.json` | Voices page patch, version, checksums and remaining space |
 | `clean-build.json` | Tool versions, inputs, hashes and build stages |
 | `build.log` | Complete output from the build and any requested tests |
 | `work/` | Isolated sources, generated intermediates and detailed reports |
@@ -53,14 +53,14 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The expected SysEx SHA-256 matches the [download checksum](SHA256SUMS).
 
 ```text
-c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f
+9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f
 ```
 
-The decoded image is 477,184 bytes. Its label is `6.0.8-custom.24` and the
+The decoded image is 477,184 bytes. Its label is `6.0.8-custom.25` and the
 build date is `Dec 20 2026`. Its SHA-256 is shown below.
 
 ```text
-056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88
+887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d
 ```
 
 See the [installation guide](CONTROLS.md#install-it-on-your-mki) before using
@@ -79,7 +79,7 @@ can also check the supplied package, source hashes and verification reports.
 ```
 
 The last command runs [both live examples](LIVE-VOICE-ALLOCATION-SPEC.md) and the [voice assignment test](test_voices_example.py)
-directly against the supplied Custom24 SysEx. It uses the packages above
+directly against the supplied Custom25 SysEx. It uses the packages above
 and needs neither a device nor a separate copy of the official firmware.
 
 ## Run the full tests
@@ -100,7 +100,7 @@ decoded reference is `ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176
 .venv/bin/python -B validation/custom22/compare.py build-tested
 ```
 
-The first command builds Custom24, runs its 55 regression tests, five Chord tests and 36 import and restore checks. It also runs 133 tests and resource checks on the earlier Custom22 build and its historical controls. The files `custom22-validation.json` and `custom22-benchmark.json` describe those earlier controls. The second command compares HARMON and SORT on the reference builds.
+The first command builds Custom25, runs its 66 regression tests and 36 import and restore checks. It also runs 133 tests and resource checks on the earlier Custom22 build and its historical controls. The files `custom22-validation.json` and `custom22-benchmark.json` describe those earlier controls. The second command compares HARMON and SORT on the reference builds.
 
 The build stops before exporting firmware if a required test or checksum fails. See [TESTING.md](TESTING.md) for what was checked on the MkI.
 
@@ -117,14 +117,14 @@ Keep your original project. Use the copy with Custom22. To go back to official 6
 ## How the build works
 
 The builder verifies the inputs in [SOURCE_SHA256SUMS](SOURCE_SHA256SUMS),
-copies them to a fresh directory and runs these eleven stages.
+copies them to a fresh directory and runs these twelve stages.
 
 ```text
 official MkI 6.0.8 → r7 → r11 → Custom12 comparison
-official MkI 6.0.8 + Custom12 comparison → Parity8 → Custom18 → Custom19 → Custom20 → Custom21 → Custom22 → Custom23 → Custom24
+official MkI 6.0.8 + Custom12 comparison → Parity8 → Custom18 → Custom19 → Custom20 → Custom21 → Custom22 → Custom23 → Custom24 → Custom25
 ```
 
-Custom23 is an intermediate build for the Voices page and the Domino fix. Custom24 adds the descending strum fix. The output folder contains only the final installable file at the top level.
+Custom23 is an intermediate build for the Voices page and the Domino fix. Custom24 fixes descending strums. Custom25 updates the Voices pages in Poly and Chord. The output folder contains only the final installable file at the top level.
 
 The test build adds 17 historical stages covering r8–r10, Custom11, Opt1,
 Unison1, Parity1–7 and Custom14–17. All custom firmware is generated locally.

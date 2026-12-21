@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Custom24 from an official MkI input.
+"""Rebuild Custom25 from an official MkI input.
 
 The firmware patch builders live under tools/. This entry
 point supplies their complete dependency chain instead of cached custom images.
@@ -19,9 +19,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-RELEASE_STAGE = "custom_24"
-RELEASE_NAME = "Custom24"
-RELEASE_FILE = "OXI_ONE_MkI_6.0.8-custom.24.syx"
+RELEASE_STAGE = "custom_25"
+RELEASE_NAME = "Custom25"
+RELEASE_FILE = "OXI_ONE_MkI_6.0.8-custom.25.syx"
 
 
 def sha(data):
@@ -110,7 +110,9 @@ def worker(run_tests):
                        cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     import build_custom23
     import build_custom24
-    for stage, builder in (("custom_23", build_custom23), (RELEASE_STAGE, build_custom24)):
+    import build_custom25
+    for stage, builder in (("custom_23", build_custom23), ("custom_24", build_custom24),
+                           (RELEASE_STAGE, build_custom25)):
         builder.main()
         manifest = json.loads(builder.RECORD.read_bytes())
         manifest.update(device_version_label=manifest["release"], app_protocol_version=manifest["release"],
@@ -175,13 +177,13 @@ def worker(run_tests):
                 and audit["output_syx_sha256"] == sha(custom22)
                 and resources["successful"]):
             raise ValueError("Full acceptance suite or resource checks failed")
-        for script in ("test_custom24_candidate", "test_custom24_chords", "audit_custom24_ram"):
+        for script in ("test_custom25_candidate", "audit_custom25_ram"):
             subprocess.run([sys.executable, "-B", str(ROOT / "tools" / (script + ".py"))],
                            check=True, cwd=ROOT)
         if source_inputs(ROOT) != report["sources"]:
             raise ValueError("Changed source during test")
         report["acceptance"] = {
-            "successful": True, "tests_run": 60, "ram_import_restore_pairs": 36,
+            "successful": True, "tests_run": 66, "ram_import_restore_pairs": 36,
             "custom22_control_tests": audit["tests_run"],
             "custom22_resource_checks_passed": True,
             "reference_mkii_image_sha256": sha(reference),

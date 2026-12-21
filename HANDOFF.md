@@ -1,8 +1,12 @@
-# Custom24 engineering notes
+# Custom25 engineering notes
 
-Start with the [Voices guide](CONTROLS.md#voices) for the controls and the [test results](TESTING.md) for what was verified on a MkI. The [previous release](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.22) introduced the current automatic allocation behavior.
+Start with the [Voices guide](CONTROLS.md#voices) for the controls and the [test results](TESTING.md) for what was verified on a MkI. [Custom22](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.22) introduced the current automatic allocation behavior.
 
-## What changed
+## What changed in Custom25
+
+Poly and Chord now let you reach both Voices pages, even on a step with four notes or fewer. The [builder](tools/build_custom25.py) changes the page count and calls the [title renderer](patch/voice_pages.c). The [page tests](tests/test_voice_pages.py) check the note ranges, blank slots, editing, recall and playback. The pattern format and MIDI output are unchanged.
+
+## Changes retained from Custom24
 
 | Area | Source |
 | --- | --- |

@@ -1,51 +1,62 @@
 {
-  "release": "6.0.8-custom.24",
-  "output_syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
-  "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
-  "date": "2026-12-20",
+  "release": "6.0.8-custom.25",
+  "output_syx_sha256": "9cccf5eda5fde344390839365f225c3d909d26d45759e4fde5d67fd7c2e43a0f",
+  "image_sha256": "887633bea151b5855cef5d770603aec17596e62b2d91546300f345c85ac05e4d",
   "device": "OXI ONE MkI",
   "usb_identity_confirmed": true,
   "modes_tested": 7,
   "standard_clips_passed": 18,
-  "descending_strum_runs_passed": 6,
+  "usb_playback": {
+    "runs": 48,
+    "notes": 2931,
+    "releases": 2931,
+    "max_error_ms": 3.827,
+    "tolerance_ms": 5
+  },
   "four_parts": {
     "matched_events": 392,
     "notes": 196,
     "releases": 196,
-    "max_error_ms": 1.32
+    "max_error_ms": 1.336
   },
   "analog_listening": {
-    "scope": "One CV and Gate pair. Pitch, rests and releases checked by ear.",
-    "domino": "Assigned notes changed pitch and ended cleanly.",
-    "poly": "Held note stayed steady through overlapping changes and released before a higher note.",
+    "scope": "One CV and Gate pair. Pitch changes, rests and releases checked by ear.",
+    "domino": "Five short notes followed by silence.",
+    "poly": "A sustained low note and a shorter, higher note separated by a rest.",
+    "chord": "Eight short notes starting high. The first step routed its sixth note to the monitored pair.",
     "simultaneous_usb_midi": {
       "poly": {
-        "matched_events": 342,
-        "notes": 171,
-        "releases": 171,
-        "max_error_ms": 3.237
+        "matched_events": 300,
+        "notes": 150,
+        "releases": 150,
+        "max_error_ms": 1.595
+      },
+      "chord": {
+        "matched_events": 202,
+        "notes": 101,
+        "releases": 101,
+        "max_error_ms": 1.435
       },
       "domino": {
         "matched_events": 392,
         "notes": 196,
         "releases": 196,
-        "max_error_ms": 1.473
+        "max_error_ms": 1.447
       }
     }
   },
   "stop_silent": true,
   "front_panel": [
-    "Poly",
-    "Chord",
-    "Domino",
-    "Auto reset",
-    "Voice and output labels"
+    "Both pages in Poly and Chord",
+    "Blank second page with three notes",
+    "Third tap returns to the step editor",
+    "Chord assignment saved and recalled"
   ],
   "cold_restart": {
-    "owner_confirmed": true,
-    "matching_blocks": 5,
-    "comparison": "Project header and first pattern on each of four sequencers"
+    "matching_blocks": 2,
+    "comparison": "Project header and saved Chord pattern immediately before and after a power cycle."
   },
+  "panel_save": "Two other byte values changed on first save, excluding checksums. Their meaning is unknown. Both persisted after restoring the assignment. All 108 MIDI events matched in offline playback.",
   "desktop_restore": true,
-  "limits": "USB timing at 60 BPM. No voltage measurements or separate Chord listening check."
+  "limits": "USB MIDI timing measured at the computer. One output pair checked by ear. No voltage measurements."
 }
