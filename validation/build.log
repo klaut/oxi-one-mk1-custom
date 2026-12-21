@@ -7,6 +7,10 @@ PASS custom_19: f2a90600918ddf24865c1450a6e4b42b4fc76b9c8056913baee20f43310015d5
 PASS custom_20: ddbc1d19efb303b2d193748d880a9378a9485a5bebc417b2010568eeacecf0d5
 PASS custom_21: 88e0d41ed04d930e16d5c630a8c8e97ea64b0531b031955eb541b922ce1c3905
 PASS custom_22: 3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e
+OXI_ONE_MkI_6.0.8-custom.23.syx c7e1a84c466d4bfe5232524ee17c1c3433a4e8f24fb8a92151933c4b9b4572e9
+PASS custom_23: c7e1a84c466d4bfe5232524ee17c1c3433a4e8f24fb8a92151933c4b9b4572e9
+OXI_ONE_MkI_6.0.8-custom.24.syx c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f
+PASS custom_24: c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f
 PASS domino_cv_r8: 1be277d07d53e5eb657c2e899af7e43c7461715c647957fe22328220613cd0a6
 PASS domino_cv_r9: 7741e726e5500af878d30cab7746e9b634b03b32d11bd31bb8a258e4ac0ecdaf
 PASS domino_cv_r10: c0134bd3d9e8f2c7c05345ac30c166d4b5ad91299460f94d6b4f6231ad43c25f
@@ -159,7 +163,7 @@ test_actual_version_reply_branch_selects_matching_payload_and_length (__main__.m
 test_real_response_encoder_sends_full_label_with_correct_framing (__main__.main.<locals>.IdentityTests.test_real_response_encoder_sends_full_label_with_correct_framing) ... ok
 
 ----------------------------------------------------------------------
-Ran 133 tests in 688.755s
+Ran 133 tests in 699.355s
 
 OK
 {
@@ -171,3 +175,74 @@ OK
   "candidate_packaged": false,
   "resource_checks_passed": true
 }
+test_automatic_poly_seventh_regression (test_voice_qa.EditorRegression.test_automatic_poly_seventh_regression) ... ok
+test_chord_inversion_shrink_expand_delete (test_voice_qa.EditorRegression.test_chord_inversion_shrink_expand_delete) ... ok
+test_clipboard_capacity_and_bounds (test_voice_qa.EditorRegression.test_clipboard_capacity_and_bounds) ... ok
+test_domino_copy_one_pitch_merge_move_and_undo (test_voice_qa.EditorRegression.test_domino_copy_one_pitch_merge_move_and_undo) ... ok
+test_domino_keyboard_capture_and_pitch_change (test_voice_qa.EditorRegression.test_domino_keyboard_capture_and_pitch_change) ... ok
+test_domino_note_compaction_mono_replacement_and_delete (test_voice_qa.EditorRegression.test_domino_note_compaction_mono_replacement_and_delete) ... ok
+test_full_second_page_final_step_and_dormant_modes (test_voice_qa.EditorRegression.test_full_second_page_final_step_and_dormant_modes) ... ok
+test_held_step_sorted_notes_skip_click_undo_save_and_reopen (test_voice_qa.EditorRegression.test_held_step_sorted_notes_skip_click_undo_save_and_reopen) ... ok
+test_individual_poly_relative_paste_conflict_and_move (test_voice_qa.EditorRegression.test_individual_poly_relative_paste_conflict_and_move) ... ok
+test_native_copy_shift_wrap_transpose_duplicate_and_guards (test_voice_qa.EditorRegression.test_native_copy_shift_wrap_transpose_duplicate_and_guards) ... ok
+test_no_chord_type_or_trigger_page_takeover (test_voice_qa.EditorRegression.test_no_chord_type_or_trigger_page_takeover) ... ok
+test_poly_lower_insert_remove_reuse_steal_and_octave (test_voice_qa.EditorRegression.test_poly_lower_insert_remove_reuse_steal_and_octave) ... ok
+test_scanned_step_copy_changed_source_and_page (test_voice_qa.EditorRegression.test_scanned_step_copy_changed_source_and_page) ... ok
+test_sequence_copy_and_chord_to_poly_warning (test_voice_qa.EditorRegression.test_sequence_copy_and_chord_to_poly_warning) ... ok
+test_short_release_does_not_toggle_or_transpose (test_voice_qa.EditorRegression.test_short_release_does_not_toggle_or_transpose) ... ok
+test_split_duplicate_and_missing_routes (test_voice_qa.EditorRegression.test_split_duplicate_and_missing_routes) ... ok
+test_ties_and_edit_from_continuation (test_voice_qa.EditorRegression.test_ties_and_edit_from_continuation) ... ok
+test_domino_boundaries_and_repeat_state (test_voice_qa.NewChecks.test_domino_boundaries_and_repeat_state) ... ok
+test_domino_global_musical_result_and_fresh_restart (test_voice_qa.NewChecks.test_domino_global_musical_result_and_fresh_restart) ... ok
+test_mixed_capacity_permutations (test_voice_qa.NewChecks.test_mixed_capacity_permutations) ... ok
+test_setup_and_known_unlatched_release_on_direct_override (test_voice_qa.NewChecks.test_setup_and_known_unlatched_release_on_direct_override) ... ok
+test_static_midi_routing_and_releases (test_voice_qa.NewChecks.test_static_midi_routing_and_releases) ... ok
+test_all_only_velocity_gate_includes_auto_notes (test_voice_qa.Playback.test_all_only_velocity_gate_includes_auto_notes) ... ok
+test_all_three_note_choices_and_arrival_orders (test_voice_qa.Playback.test_all_three_note_choices_and_arrival_orders) ... ok
+test_arpeggio_source_after_sort_and_octave (test_voice_qa.Playback.test_arpeggio_source_after_sort_and_octave) ... ok
+test_build_guards (test_voice_qa.Playback.test_build_guards) ... ok
+test_chord_inversion_and_poly_storage_identity (test_voice_qa.Playback.test_chord_inversion_and_poly_storage_identity) ... ok
+test_domino_accum_moves_the_repeated_root_on_v4 (test_voice_qa.Playback.test_domino_accum_moves_the_repeated_root_on_v4) ... ok
+test_domino_leg_shared_tie_and_replacement (test_voice_qa.Playback.test_domino_leg_shared_tie_and_replacement) ... ok
+test_domino_transposed_repeats_and_trigger_advance (test_voice_qa.Playback.test_domino_transposed_repeats_and_trigger_advance) ... ok
+test_explicit_wait_priority_attributes_limit_and_stale_off (test_voice_qa.Playback.test_explicit_wait_priority_attributes_limit_and_stale_off) ... ok
+test_four_concurrent_sequences_with_shared_pitches (test_voice_qa.Playback.test_four_concurrent_sequences_with_shared_pitches) ... ok
+test_full_poly_chord_domino_all_sequencers (test_voice_qa.Playback.test_full_poly_chord_domino_all_sequencers) ... ok
+test_live_handlers_wait_and_expiry (test_voice_qa.Playback.test_live_handlers_wait_and_expiry) ... ok
+test_rejected_attacks_never_reserve (test_voice_qa.Playback.test_rejected_attacks_never_reserve) ... ok
+test_scanned_knobs_pattern_reload_native_play_and_midi (test_voice_qa.Playback.test_scanned_knobs_pattern_reload_native_play_and_midi) ... ok
+test_scanned_reassignment_cancels_wait_without_moving_other_voices (test_voice_qa.Playback.test_scanned_reassignment_cancels_wait_without_moving_other_voices) ... ok
+test_setting_transition_releases_and_restores_program (test_voice_qa.Playback.test_setting_transition_releases_and_restores_program) ... ok
+test_simultaneous_deadlines_do_not_pulse_waiters (test_voice_qa.Playback.test_simultaneous_deadlines_do_not_pulse_waiters) ... ok
+test_simultaneous_reservations_then_delayed_attack (test_voice_qa.Playback.test_simultaneous_reservations_then_delayed_attack) ... ok
+test_split_duplicate_sparse_velocity_inversion_and_all (test_voice_qa.Playback.test_split_duplicate_sparse_velocity_inversion_and_all) ... ok
+test_stop_mute_load_and_reset_with_waiting_note (test_voice_qa.Playback.test_stop_mute_load_and_reset_with_waiting_note) ... ok
+test_tied_poly_chord_and_edit_next_attack (test_voice_qa.Playback.test_tied_poly_chord_and_edit_next_attack) ... ok
+test_unrouted_manual_does_not_fall_back (test_voice_qa.Playback.test_unrouted_manual_does_not_fall_back) ... ok
+test_all_auto_and_existing_patterns (test_voice_qa.Regression.test_all_auto_and_existing_patterns) ... ok
+test_full_patterns_and_recall (test_voice_qa.Regression.test_full_patterns_and_recall) ... ok
+test_native_staging_buffer_and_legacy_domino (test_voice_qa.Regression.test_native_staging_buffer_and_legacy_domino) ... ok
+test_playback_and_stop (test_voice_qa.Regression.test_playback_and_stop) ... ok
+test_project_copy_in_memory (test_voice_qa.Regression.test_project_copy_in_memory) ... ok
+test_ram_guards_and_dormant_playback (test_voice_qa.Regression.test_ram_guards_and_dormant_playback) ... ok
+test_reject_before_state_change (test_voice_qa.Regression.test_reject_before_state_change) ... ok
+test_sparse_mixed_steps_and_switches (test_voice_qa.Regression.test_sparse_mixed_steps_and_switches) ... ok
+test_undo_redo_and_sequence_isolation (test_voice_qa.Regression.test_undo_redo_and_sequence_isolation) ... ok
+test_chord_strum_stop_and_pitch_ownership (test_voice_performance.Performance.test_chord_strum_stop_and_pitch_ownership) ... ok
+test_global_from_panel_through_serialization_and_play (test_voice_performance.Performance.test_global_from_panel_through_serialization_and_play) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 140.807s
+
+OK
+test_discard_on_new_schedule_and_arp (__main__.Strum.test_discard_on_new_schedule_and_arp) ... ok
+test_lengths_inversions_and_edits (__main__.Strum.test_lengths_inversions_and_edits) ... ok
+test_modulation_across_zero (__main__.Strum.test_modulation_across_zero) ... ok
+test_not_stored (__main__.Strum.test_not_stored) ... ok
+test_ties_repeats_and_probability (__main__.Strum.test_ties_repeats_and_probability) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 21.661s
+
+OK
+36 extended imports and legacy restorations passed

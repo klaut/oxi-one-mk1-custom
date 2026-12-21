@@ -1,14 +1,25 @@
-# Custom22 engineering notes
+# Custom24 engineering notes
 
-Custom22 builds on [Custom21](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.21).
-The two changes concern sustained CV/Gate voices in Poly and Chord, and
-the records used to release notes after editing output assignments.
-The [Live CV and Gate voice allocation spec](LIVE-VOICE-ALLOCATION-SPEC.md)
-describes the automatic SORT behavior. [Both examples](test_live_allocation.py)
-run directly against the downloadable SysEx. See [all changes](CUSTOM22.md)
-for the separate output reassignment fix.
+Start with the [Voices guide](README.md#choose-a-voice-for-each-note) for the controls and the [test results](TESTING.md) for what was verified on a MkI. The [previous release](https://github.com/klaut/oxi-one-mk1-custom/tree/v6.0.8-custom.22) introduced the current automatic allocation behavior.
 
-## Source map
+## What changed
+
+| Area | Source |
+| --- | --- |
+| Step controls, clipboard and Undo | [Editor](patch/voice_editor.c) and [tests](tests/test_voice_editor.py) |
+| Pattern storage and export | [Pattern format](patch/voice_pattern.c), [Poly encoding](patch/voice_poly_codec.c) and [project tool](tools/voice_pattern_io.py) |
+| Sequenced CV and Gate playback | [Playback](patch/voice_playback.c) and [tests](tests/test_voice_playback.py) |
+| Domino Global and Upper at Start | [Start fix](tools/build_voice_qa.py) |
+| Downward Chord strums | [Scheduler](patch/chord_strum.S) and [tests](tools/test_custom24_chords.py) |
+| Rhythm table storage | [Index](patch/rhythm_index.S) and [layout checks](tools/build_rhythm_space.py) |
+
+Patterns with manual choices store a voice number for each assigned note. The extended Poly, Chord and Domino records use 8,148, 3,224 and 2,908 bytes respectively. Auto-only patterns keep their earlier format. After loading a pattern, the playback code uses the current CV/Gate routing. It leaves MIDI channels alone.
+
+Domino now resets the running pitch shift on Start without clearing the shared limit or the Global switch. The descending strum fix prepares each chord before the scheduler counts its notes. This prevents it from reading pitches left in memory by a previously loaded Domino pattern.
+
+## Earlier changes retained from Custom22
+
+### Source map
 
 | Area | Files |
 | --- | --- |
@@ -22,7 +33,7 @@ for the separate output reassignment fix.
 | Container and linker checks | [oxi_syx.py](tools/oxi_syx.py), [thumb_link.py](tools/thumb_link.py) |
 | Acceptance, measurements and comparisons | [audit_custom21.py](tools/audit_custom21.py), [benchmark_custom21.py](tools/benchmark_custom21.py), [compare.py](validation/custom22/compare.py) |
 
-## How held voices stay in place
+### How held voices stay in place
 
 SORT reuses the two 18-byte allocation records per sequencer. The high bit
 of the gate count marks the opening group. The output worker clears it
@@ -39,7 +50,7 @@ An attack on an existing pitch updates that slot. The first matching release
 frees it. See the [voice tests](tests/test_custom22.py) for the duplicate,
 overflow and independent CV/Gate cases.
 
-## How routing edits preserve releases
+### How routing edits preserve releases
 
 Custom21 already released each changed physical output using its previous
 owner and gate polarity. A separate capacity update could erase the records
@@ -58,14 +69,6 @@ regions, symbols and free space. Historical fields describe parent stages.
 
 ## Reproduce and review
 
-Run the [root build and tests](BUILD.md). Custom22 is the default. The
-shared audit runner still uses its internal `--candidate` switch to select
-Custom22. The root build selects it automatically for `--test`. Five tests
-that expect voices to move with pitch are run on Custom21 as historical
-controls. Custom20 reproduces the earlier assignment and mode-load faults.
+Use the [build entry point](BUILD.md). The Custom22 suite runs against its historical inputs. The Voices tests run in separate Python processes. A separate [test fixture](tools/voices/probe_domino_first_play.py) leaves the Domino memory observer off for ordinary mode tests. With Unicorn 2.1.4, the observer changes Poly note entry during emulation. The [comparison](tools/probe_poly_seventh.py) checks both settings on the same image.
 
-[TESTING.md](TESTING.md) separates the offline reports from the installed
-MkI observations. Installer and hardware flags in generated build reports
-describe only what that build process did. The [device summary](validation/device-checks.json)
-records the separate hardware session. Project backups, personal patterns,
-raw device logs and vendor inputs stay outside the release.
+The build logs describe offline execution. See the [device summary](validation/device-checks.json) for the hardware results.

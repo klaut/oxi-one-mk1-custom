@@ -3,7 +3,7 @@
   "tests_run": 5,
   "command": ".venv/bin/python -B -m unittest test_build_entrypoint -v",
   "test_source_sha256": "8885147fd0abbdf929ed42128b7d736a6444042ed575fc034a3e5ee13828ec17",
-  "build_script_sha256": "47061e1a30bb7b5ddbbb464af6788cbbbc5cfeb4718bdc34a76fdaf2c7175efe",
+  "build_script_sha256": "f5549c71ed51603429a2e79c075eef7f750ce0011184a7acfeee522613a493d2",
   "checks": [
     "test_manifest_cannot_copy_paths_outside_checkout",
     "test_missing_reference_does_not_silently_reduce_test_suite",

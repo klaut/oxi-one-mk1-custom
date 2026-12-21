@@ -1,4 +1,4 @@
-"""Check the supplied Custom22 package and reports without vendor files or MIDI."""
+"""Check the supplied Custom24 package and reports without vendor files or MIDI."""
 import gzip
 import json
 from pathlib import Path
@@ -27,7 +27,7 @@ class ReleaseTests(unittest.TestCase):
         cls.manifest = report(f"{build.RELEASE_NAME}-manifest.json")
 
     def test_download_and_checksum_match_default_build(self):
-        self.assertEqual(self.release, "6.0.8-custom.22")
+        self.assertEqual(self.release, "6.0.8-custom.24")
         self.assertEqual(build.RELEASE_FILE, self.name)
         self.assertEqual(build.sha(self.package), self.expected["syx_sha256"])
         self.assertEqual((ROOT / "SHA256SUMS").read_text(),
@@ -62,20 +62,34 @@ class ReleaseTests(unittest.TestCase):
 
     def test_reports_belong_to_the_download(self):
         audit = report("custom22-validation.json.gz")
-        for record in (self.manifest, audit, report("clean-build.json"),
+        for record in (self.manifest, report("clean-build.json"),
                        report("verification.json"), report("device-checks.json")):
             self.assertEqual(record["release"], self.release)
             self.assertEqual(record["output_syx_sha256"], self.expected["syx_sha256"])
             self.assertEqual(record["image_sha256"], self.expected["image_sha256"])
+        current = report("clean-build.json")["acceptance"]
+        self.assertTrue(current["successful"])
+        self.assertEqual(current["tests_run"], 60)
+        self.assertEqual(current["ram_import_restore_pairs"], 36)
+        self.assertEqual(len(report("ram-import.json")["cases"]), 36)
+        self.assertEqual(report("ram-import.json")["syx_sha256"], self.expected["syx_sha256"])
+        device = report("device-checks.json")
+        self.assertEqual(device["four_parts"]["matched_events"], 392)
+        self.assertEqual(device["cold_restart"]["matching_blocks"], 5)
+        self.assertTrue(device["stop_silent"])
+        # Historical resource results apply to the previous release only.
+        control = self.lock["stages"]["custom_22"]
+        self.assertEqual(audit["output_syx_sha256"], control["syx_sha256"])
+        self.assertEqual(audit["image_sha256"], control["image_sha256"])
         self.assertTrue(audit["successful"] and audit["sources_unchanged_during_audit"])
         self.assertTrue(audit["resource_checks_passed"])
         self.assertEqual(audit["tests_run"], 133)
         self.assertEqual(audit["failures"], [])
         resources = report("custom22-benchmark.json.gz")
         self.assertTrue(resources["successful"])
-        self.assertEqual(resources["image_sha256"], self.expected["image_sha256"])
+        self.assertEqual(resources["image_sha256"], control["image_sha256"])
         comparison = report("custom22/comparison.json")
-        self.assertEqual(comparison["images"][build.RELEASE_STAGE], self.expected["image_sha256"])
+        self.assertEqual(comparison["images"]["custom_22"], control["image_sha256"])
         self.assertEqual(comparison["shared_harmonizer_checks_per_image"], 1080)
         self.assertEqual(len(comparison["first_clock_attacks_equal"]), 30)
 
@@ -86,8 +100,14 @@ class ReleaseTests(unittest.TestCase):
                          build.sha((ROOT / "SOURCE_SHA256SUMS").read_bytes()))
         self.assertEqual(report("entrypoint-checks.json")["test_source_sha256"],
                          build.sha((ROOT / "test_build_entrypoint.py").read_bytes()))
+        self.assertEqual(summary["build_script_sha256"], build.sha((ROOT / "build.py").read_bytes()))
+        self.assertEqual(summary["test_sources"], {
+            name: build.sha((ROOT / name).read_bytes())
+            for name in ("test_release.py", "test_live_allocation.py", "test_voices_example.py")
+        })
         self.assertCountEqual(summary["reports_sha256"], [
-            "clean-build.json", "Custom22-manifest.json", "build.log",
+            "clean-build.json", "Custom24-manifest.json", "build.log", "Custom22-manifest.json",
+            "ram-import.json", "device-checks.json",
             "custom22-validation.json.gz", "custom22-benchmark.json.gz",
             "entrypoint-checks.json", "custom22/compare.py",
             "custom22/comparison.json", "custom22/stop-comparison.json",

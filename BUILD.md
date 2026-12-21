@@ -1,9 +1,9 @@
-# Rebuild Custom22
+# Rebuild Custom24
 
 Run [build.py](build.py) from the repository root. The default command produces
-`OXI_ONE_MkI_6.0.8-custom.22.syx`. It builds the patches against the original
+`OXI_ONE_MkI_6.0.8-custom.24.syx`. It builds the patches against the original
 OXI ONE MkI firmware in a new directory. It runs offline without the
-downloadable Custom22 file. It never opens MIDI ports or installs firmware.
+downloadable Custom24 file. It never opens MIDI ports or installs firmware.
 
 ## Requirements
 
@@ -43,9 +43,9 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 | Output in `build/` | Contents |
 | --- | --- |
-| `OXI_ONE_MkI_6.0.8-custom.22.syx` | Installable MkI file, 956,940 bytes |
+| `OXI_ONE_MkI_6.0.8-custom.24.syx` | Installable MkI file, 956,940 bytes |
 | `SHA256SUMS` | Checksum for the SysEx file |
-| `Custom22-manifest.json` | Patch regions, symbols, version and space usage |
+| `Custom24-manifest.json` | Final strum patch, version, checksums and remaining space |
 | `clean-build.json` | Tool versions, inputs, hashes and build stages |
 | `build.log` | Complete output from the build and any requested tests |
 | `work/` | Isolated sources, generated intermediates and detailed reports |
@@ -53,14 +53,14 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The expected SysEx SHA-256 matches the [download checksum](SHA256SUMS).
 
 ```text
-3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e
+c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f
 ```
 
-The decoded image is 477,184 bytes. Its label is `6.0.8-custom.22` and the
+The decoded image is 477,184 bytes. Its label is `6.0.8-custom.24` and the
 build date is `Dec 20 2026`. Its SHA-256 is shown below.
 
 ```text
-d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240
+056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88
 ```
 
 See the [installation guide](README.md#install-it-on-your-mki) before using
@@ -75,11 +75,11 @@ can also check the supplied package, source hashes and verification reports.
 ```sh
 .venv/bin/python -B -m unittest test_build_entrypoint -v
 .venv/bin/python -B -m unittest test_release -v
-.venv/bin/python -B -m unittest test_live_allocation -v
+.venv/bin/python -B -m unittest test_live_allocation test_voices_example -v
 ```
 
-The last command runs [both voice allocation examples](LIVE-VOICE-ALLOCATION-SPEC.md#two-ways-to-change-c-e-and-g)
-directly against the supplied Custom22 SysEx. It uses the packages above
+The last command runs [both live examples](LIVE-VOICE-ALLOCATION-SPEC.md) and the [bass example](README.md#choose-a-voice-for-each-note)
+directly against the supplied Custom24 SysEx. It uses the packages above
 and needs neither a device nor a separate copy of the official firmware.
 
 ## Run the full tests
@@ -100,27 +100,31 @@ decoded reference is `ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176
 .venv/bin/python -B validation/custom22/compare.py build-tested
 ```
 
-The first command rebuilds Custom22 and its historical test controls, runs
-the 133 integrated tests and checks resource use. A missing reference or a
-failed check stops the test build before it exports a release file. It writes
-`custom22-validation.json` and `custom22-benchmark.json` beside the firmware
-on success. The second command independently compares HARMON and SORT across
-builds and prints the result as JSON. It also works with the ordinary
-`build/` directory from the first example.
+The first command builds Custom24, runs its 55 regression tests, five Chord tests and 36 import and restore checks. It also runs 133 tests and resource checks on the earlier Custom22 build and its historical controls. The files `custom22-validation.json` and `custom22-benchmark.json` describe those earlier controls. The second command compares HARMON and SORT on the reference builds.
 
-Use this entry point for the firmware tests. The historical fixtures exercise
-different firmware versions, including versions with known faults. The
-integrated runner assigns each check to the appropriate image.
+The build stops before exporting firmware if a required test or checksum fails. See [TESTING.md](TESTING.md) for what was checked on the MkI.
+
+## Make a copy for Custom22
+
+The [pattern tool](tools/voice_pattern_io.py) works on a project file from OXI App. It creates a new file, keeps the notes and Domino settings and removes manual voice choices. It refuses to replace an existing file.
+
+```sh
+.venv/bin/python -B tools/voice_pattern_io.py MyProject.oxipro --export-custom22 MyProject-Custom22.oxipro
+```
+
+Keep your original project. Use the copy with Custom22. To go back to official 6.0.8, use your backups from official firmware.
 
 ## How the build works
 
 The builder verifies the inputs in [SOURCE_SHA256SUMS](SOURCE_SHA256SUMS),
-copies them to a fresh directory and runs these nine stages.
+copies them to a fresh directory and runs these eleven stages.
 
 ```text
 official MkI 6.0.8 → r7 → r11 → Custom12 comparison
-official MkI 6.0.8 + Custom12 comparison → Parity8 → Custom18 → Custom19 → Custom20 → Custom21 → Custom22
+official MkI 6.0.8 + Custom12 comparison → Parity8 → Custom18 → Custom19 → Custom20 → Custom21 → Custom22 → Custom23 → Custom24
 ```
+
+Custom23 is an intermediate build for the Voices page and the Domino fix. Custom24 adds the descending strum fix. The output folder contains only the final installable file at the top level.
 
 The test build adds 17 historical stages covering r8–r10, Custom11, Opt1,
 Unison1, Parity1–7 and Custom14–17. All custom firmware is generated locally.

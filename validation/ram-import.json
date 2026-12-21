@@ -1,0 +1,224 @@
+{
+  "scope": "Exercise volatile import on the decoded MkI candidate. No hardware access.",
+  "syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
+  "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
+  "cases": [
+    {
+      "mode": 1,
+      "sequencer": 1,
+      "chunk": 32,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 1,
+      "chunk": 64,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 1,
+      "chunk": 256,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 2,
+      "chunk": 32,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 2,
+      "chunk": 64,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 2,
+      "chunk": 256,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 3,
+      "chunk": 32,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 3,
+      "chunk": 64,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 3,
+      "chunk": 256,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 4,
+      "chunk": 32,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 4,
+      "chunk": 64,
+      "bytes": 8148
+    },
+    {
+      "mode": 1,
+      "sequencer": 4,
+      "chunk": 256,
+      "bytes": 8148
+    },
+    {
+      "mode": 2,
+      "sequencer": 1,
+      "chunk": 32,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 1,
+      "chunk": 64,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 1,
+      "chunk": 256,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 2,
+      "chunk": 32,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 2,
+      "chunk": 64,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 2,
+      "chunk": 256,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 3,
+      "chunk": 32,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 3,
+      "chunk": 64,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 3,
+      "chunk": 256,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 4,
+      "chunk": 32,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 4,
+      "chunk": 64,
+      "bytes": 3224
+    },
+    {
+      "mode": 2,
+      "sequencer": 4,
+      "chunk": 256,
+      "bytes": 3224
+    },
+    {
+      "mode": 6,
+      "sequencer": 1,
+      "chunk": 32,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 1,
+      "chunk": 64,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 1,
+      "chunk": 256,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 2,
+      "chunk": 32,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 2,
+      "chunk": 64,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 2,
+      "chunk": 256,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 3,
+      "chunk": 32,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 3,
+      "chunk": 64,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 3,
+      "chunk": 256,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 4,
+      "chunk": 32,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 4,
+      "chunk": 64,
+      "bytes": 2908
+    },
+    {
+      "mode": 6,
+      "sequencer": 4,
+      "chunk": 256,
+      "bytes": 2908
+    }
+  ],
+  "checks": "Exact extended load and legacy restore, assignment row and serialized bytes, unchanged step and auxiliary buffers of other sequencers."
+}

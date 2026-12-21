@@ -35,6 +35,11 @@ def pinned_images():
 
 
 class NativeModeFixture(TransitionFixture):
+    # The Domino-specific observer changes Poly's conditional stores in
+    # Unicorn 2.1.4. Mode comparisons only consume the completed state.
+    # See probe_poly_seventh.py for the paired control on identical bytes.
+    watch_domino_flag = False
+
     def __init__(self, image, mode, sequence=0, allocation=0, voices=8):
         super().__init__(image, sequence, allocation)
         self.initialize_mode(mode)

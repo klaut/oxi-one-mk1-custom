@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Custom22 from an official MkI input.
+"""Rebuild Custom24 from an official MkI input.
 
 The firmware patch builders live under tools/. This entry
 point supplies their complete dependency chain instead of cached custom images.
@@ -19,9 +19,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-RELEASE_STAGE = "custom_22"
-RELEASE_NAME = "Custom22"
-RELEASE_FILE = "OXI_ONE_MkI_6.0.8-custom.22.syx"
+RELEASE_STAGE = "custom_24"
+RELEASE_NAME = "Custom24"
+RELEASE_FILE = "OXI_ONE_MkI_6.0.8-custom.24.syx"
 
 
 def sha(data):
@@ -97,7 +97,25 @@ def worker(run_tests):
     custom19 = save("custom_19", build_custom19(custom18))
     custom20 = save("custom_20", build_custom20(custom19))
     custom21 = save("custom_21", build_custom21(custom20))
-    final = save(RELEASE_STAGE, build_custom22(custom21))
+    custom22 = save("custom_22", build_custom22(custom21))
+
+    # The next stages check both the freshly built package and its manifest.
+    # Keep those intermediate files inside the isolated work directory.
+    import build_rhythm_space as rhythm
+    rhythm.PARENT.parent.mkdir(parents=True)
+    rhythm.PACKAGE.write_bytes(custom22)
+    shutil.copyfile(experimental / "oxi_one_6_0_8_custom_22.json", rhythm.PARENT)
+    for name in ("rhythm_space", "voice_pattern", "voice_editor", "voice_playback", "voice_qa"):
+        subprocess.run([sys.executable, "-B", str(ROOT / "tools" / f"build_{name}.py")],
+                       cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    import build_custom23
+    import build_custom24
+    for stage, builder in (("custom_23", build_custom23), (RELEASE_STAGE, build_custom24)):
+        builder.main()
+        manifest = json.loads(builder.RECORD.read_bytes())
+        manifest.update(device_version_label=manifest["release"], app_protocol_version=manifest["release"],
+                        device_build_date="Dec 20 2026", output_syx_sha256=manifest["syx_sha256"])
+        final = save(stage, (builder.PACKAGE.read_bytes(), builder.IMAGE.read_bytes(), manifest))
     report = {
         "successful": True,
         "release": lock["release"],
@@ -147,19 +165,25 @@ def worker(run_tests):
         # The shared audit runner calls its Custom22 suite "--candidate".
         command = [sys.executable, "-B", str(ROOT / "tools/audit_custom21.py"), "--candidate"]
         subprocess.run(command, check=True, cwd=ROOT)
-        report_name = RELEASE_NAME.lower()
+        report_name = "custom22"
         audit = json.loads((ROOT / f"analysis/{report_name}-validation.json").read_text())
         resources = json.loads((ROOT / f"analysis/{report_name}-benchmark.json").read_text())
         if not (audit["successful"] and audit["resource_checks_passed"]
                 and audit["sources_unchanged_during_audit"] and audit["tests_run"] == 133
-                and audit["release"] == report["release"]
-                and audit["image_sha256"] == resources["image_sha256"] == report["image_sha256"]
-                and audit["output_syx_sha256"] == report["output_syx_sha256"]
+                and audit["release"] == "6.0.8-custom.22"
+                and audit["image_sha256"] == resources["image_sha256"] == lock["stages"]["custom_22"]["image_sha256"]
+                and audit["output_syx_sha256"] == sha(custom22)
                 and resources["successful"]):
             raise ValueError("Full acceptance suite or resource checks failed")
+        for script in ("test_custom24_candidate", "test_custom24_chords", "audit_custom24_ram"):
+            subprocess.run([sys.executable, "-B", str(ROOT / "tools" / (script + ".py"))],
+                           check=True, cwd=ROOT)
+        if source_inputs(ROOT) != report["sources"]:
+            raise ValueError("Changed source during test")
         report["acceptance"] = {
-            "successful": True, "tests_run": audit["tests_run"],
-            "resource_checks_passed": True,
+            "successful": True, "tests_run": 60, "ram_import_restore_pairs": 36,
+            "custom22_control_tests": audit["tests_run"],
+            "custom22_resource_checks_passed": True,
             "reference_mkii_image_sha256": sha(reference),
             "historical_test_fixture_stages": stages[len(report["stages"]):],
             "limits": "Bounded native execution; not physical CV calibration or full-device timing.",
@@ -236,7 +260,7 @@ def main():
     shutil.copyfile(work / "clean-build.json", out / "clean-build.json")
     (out / "SHA256SUMS").write_text(sha(built.read_bytes()) + "  " + RELEASE_FILE + "\n")
     if args.test:
-        for name in (f"{RELEASE_NAME.lower()}-validation.json", f"{RELEASE_NAME.lower()}-benchmark.json"):
+        for name in ("custom22-validation.json", "custom22-benchmark.json"):
             shutil.copyfile(work / "analysis" / name, out / name)
     print(f"Verified {RELEASE_FILE}; results in {out}")
 

@@ -1,141 +1,30 @@
 {
+  "release": "6.0.8-custom.24",
+  "output_syx_sha256": "c7894abfa5dd61d17fa841f098210e11eebf8f822765e79413957bd5301e7a9f",
+  "image_sha256": "056616ddc8a13ff4790fe2a6b7758e697188a489226ebcc9cec27f6b77c48f88",
   "successful": true,
-  "scope": "Offline verification only. See device-checks.json for physical test status.",
-  "verified_at_utc": "2026-12-20T22:36:51.683686+00:00",
-  "release": "6.0.8-custom.22",
-  "output_syx_sha256": "3c417e549c5f9df45b3b396d8b0701742ac314761f6f49fb2ab69d564adaa32e",
-  "image_sha256": "d133d7b36fa09470f516612e2604309134410b4fdb5e7a7f4234b84946c86240",
-  "build_script_sha256": "47061e1a30bb7b5ddbbb464af6788cbbbc5cfeb4718bdc34a76fdaf2c7175efe",
-  "source_manifest_sha256": "6cecb056619dfa7c2ea25263704942b6b3205a51a9ee98dc7582e8c1264f494a",
-  "clean_build": {
-    "separate_source_only_copy": true,
-    "fresh_python_environment": true,
-    "previous_custom_firmware_used_as_input": false,
-    "only_firmware_build_input": "official MkI 6.0.8 SysEx",
-    "release_stages_verified": 9,
-    "historical_test_control_stages_verified": 17,
-    "source_inputs_verified": 165,
-    "path_with_spaces": true,
-    "default_and_test_builds_identical_to_device_package": true
+  "scope": "Offline build and tests. See device-checks.json for the MkI checks.",
+  "verified_at_utc": "2026-12-21T03:43:28.536648+00:00",
+  "default_and_full_builds_identical": true,
+  "source_manifest_sha256": "b704ca7d5803fed2f6f4634cdb1ad412f53a4850340c3c5d8291009ec42984c4",
+  "build_script_sha256": "f5549c71ed51603429a2e79c075eef7f750ce0011184a7acfeee522613a493d2",
+  "test_sources": {
+    "test_release.py": "0673f54fd0f57ee91705ef657b6f5cfbb91a0883b26e1afeeaa7214b763c00ef",
+    "test_live_allocation.py": "f64992e935483b390a92efbd6d7bf998298414f339a81f9cd5063a6066a9b353",
+    "test_voices_example.py": "e3121918c6fa54492c3ad78faefa4459116e849a9748b941711068b3f43d3d51"
   },
-  "acceptance": {
-    "tests_run": 133,
-    "failures": 0,
-    "historical_sort_controls": 5,
-    "audited_sources_unchanged": 152,
-    "entrypoint_checks": 5,
-    "reference_mkii_image_sha256": "ce2f546b31bee0745849f9463a70af6879962970f87f4fb4b3acd67176042413",
-    "official_harmon_degree_checks_per_image": 1080,
-    "matching_first_clock_cases": 30,
-    "stable_voices": {
-      "capacity": {
-        "cases": 64,
-        "waiting": "lowest held, preserve attributes"
-      },
-      "continuity": {
-        "cases": 24,
-        "held_CV_gate_bytes_unchanged": true
-      },
-      "bounds": {
-        "unique_keys": 8,
-        "ninth_ignored": true,
-        "first_release": true
-      },
-      "build": {
-        "reproduced": true,
-        "retained_Domino_bytes": true,
-        "free_bytes": 82
-      },
-      "initial_group": {
-        "cases": 192,
-        "cutoff": "first worker or release"
-      },
-      "capacity_edits": {
-        "cases_per_version": 56,
-        "Custom21_failures": 24,
-        "Custom22_failures": 0
-      },
-      "live": {
-        "Poly_key_releases": true,
-        "Chord_generated": true,
-        "slots": 4
-      },
-      "overlapping_playback": {
-        "cases": 8,
-        "unchanged_outer_voices": true
-      },
-      "partial_release_after_assignment": 16,
-      "seeded_events": 1920,
-      "routes": {
-        "cases": 96,
-        "ALL_with_voice_one_released": true
-      },
-      "velocity_ALL": true
-    }
-  },
-  "resources": {
-    "successful": true,
-    "workloads_per_image_per_pass": 40,
-    "identical_fresh_passes_per_image": 2,
-    "transition_workloads_per_image": {
-      "custom20": 7,
-      "custom22": 7
-    },
-    "custom21_sort": {
-      "workloads": 6,
-      "total_event_instructions": 165508,
-      "max_event_instructions": 3475,
-      "peak_stack_bytes": 264
-    },
-    "custom22_sort": {
-      "workloads": 6,
-      "total_event_instructions": 72054,
-      "max_event_instructions": 2394,
-      "peak_stack_bytes": 248
-    },
-    "idle_output": {
-      "custom21_policy_0": {
-        "instructions": 1264,
-        "peak_stack_bytes": 84
-      },
-      "custom22_policy_0": {
-        "instructions": 1270,
-        "peak_stack_bytes": 84
-      },
-      "custom21_policy_3": {
-        "instructions": 1264,
-        "peak_stack_bytes": 84
-      },
-      "custom22_policy_3": {
-        "instructions": 1296,
-        "peak_stack_bytes": 84
-      }
-    },
-    "free_bytes": 82,
-    "additional_heap_bytes": 0,
-    "physical_timing_verified": false
-  },
-  "environment": {
-    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
-    "python": "3.13.14",
-    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
-    "dependencies": {
-      "capstone": "5.0.9",
-      "unicorn": "2.1.4",
-      "pyelftools": "0.33"
-    }
-  },
-  "device_io_during_clean_build": false,
-  "device_results": "device-checks.json",
   "reports_sha256": {
-    "clean-build.json": "e56e9cc7fada492f09ea3dcae8f07774470f01e88f797450c71a4140c8d56be6",
     "Custom22-manifest.json": "95f0580f5b26755e56d437be5ff6a15edd3c75af36e9ed6fa69d0bfef4aa13a9",
-    "build.log": "7f03e96e76858a5b719784a0da7877de3e60964523d35543261159be19935fcb",
-    "custom22-validation.json.gz": "28a51a74e57851bf53d914ca59afd441a5d76aedcaa4e14b379293daf81e7fd2",
-    "custom22-benchmark.json.gz": "045f6598098e0e9a1634cc0688ea6e26f5b492d579f345304928a5217dd32146",
-    "entrypoint-checks.json": "7ab869d310e074972af25485f3ffa4c48a193c202c4eec438ecd3b4a11e48fa3",
+    "Custom24-manifest.json": "e01d7c93e0d4d516d56166acf431c9d11411f16937404e9d0c7073171342845d",
+    "build.log": "45f4a6f0e075331250556410cb8876fe401acea40a567a467a8fc960a6031855",
+    "clean-build.json": "39241a63776dd5bcea3a0372290fce9765eb0be9db551894942e75d02edb2f25",
     "custom22/compare.py": "0b9995cbd166554a46548a721790644f66cd6bc3c5f50c505bf6f8186c4621fd",
     "custom22/comparison.json": "9700b1901f2eedc19456073bfb3917091859d383e70bda32fb48940635a2b688",
-    "custom22/stop-comparison.json": "b48dcc219cea64d5b46c322eabbe3518437b49a2b497b536369acbf72f25752d"
+    "custom22/stop-comparison.json": "b48dcc219cea64d5b46c322eabbe3518437b49a2b497b536369acbf72f25752d",
+    "custom22-benchmark.json.gz": "045f6598098e0e9a1634cc0688ea6e26f5b492d579f345304928a5217dd32146",
+    "custom22-validation.json.gz": "30e4630dbb1a00fa82e198601b481d7a1c059ea7f5c72b9704541c605c31d57c",
+    "device-checks.json": "64117d6e6dcebee7cbd0d84e57ff950bee6071c21746ab410d609e9212934539",
+    "entrypoint-checks.json": "20c59d869923dd846023892403084a58ca8e75d5e68c489dce9da9246d4f2d4d",
+    "ram-import.json": "9a8b02ef1753608c4c83a2f146300d05e1a385d440d041f0e51499b7a279bddb"
   }
 }
